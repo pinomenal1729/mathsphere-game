@@ -8,16 +8,16 @@ const Save=(()=>{
   const fresh=()=>({v:2,xp:0,once:{},step:{},mastery:{},badges:{},adv:{},used:{},hall:0,old:0});
   let S=fresh();
   const save=()=>put(KEY,JSON.stringify(S));
-  /* Everything that gives points has a name, and a name pays only one time, so a reload or an easy question played again gives nothing. */
-  function earn(name,n){if(S.once[name])return 0;S.once[name]=1;S.xp=Math.max(0,S.xp+Math.round(n));save();return Math.round(n)}
-  function lose(name,n){if(S.once[name])return 0;S.once[name]=1;const a=S.xp;S.xp=Math.max(0,S.xp+Math.round(n));save();return S.xp-a}
+  /* Everything that gives points has a name (its points are kept beside it), and a name pays only one time, so a reload or an easy question played again gives nothing. */
+  function earn(name,n){if(S.once[name])return 0;n=Math.round(n);S.once[name]=n||1e-9;S.xp=Math.max(0,S.xp+n);save();return n}
+  function lose(name,n){if(S.once[name])return 0;const a=S.xp;S.xp=Math.max(0,S.xp+Math.round(n));S.once[name]=S.xp-a||1e-9;save();return S.xp-a}
   function load(){
     const raw=parse(get(KEY),null);S=fresh();
     if(raw&&raw.v===2){for(const k in S)if(typeof raw[k]===typeof S[k]&&raw[k]!==null)S[k]=raw[k];S.xp=Math.max(0,Math.round(+S.xp)||0)}
     else{ /* version 1 had no points: give them for the things already done, and keep the islands open */
       const cards=parse(get('ganit-cards'),{}),found=(get('ganit-found')||'').split(',').filter(Boolean),st=Math.max(0,Math.min(9,+get('ganit-stage')||0));
-      for(const w in cards)if(cards[w]>2)S.once['card:'+w]=1,S.xp+=R.xp.card;
-      for(const f of found){const[k]=f.split(':');const n={who:R.xp.meet,lab:R.xp.lab,num:R.xp.number}[k];if(n&&!S.once[f]){S.once[f]=1;S.xp+=n}}
+      for(const w in cards)if(cards[w]>2)S.once['card:'+w]=R.xp.card,S.xp+=R.xp.card;
+      for(const f of found){const[k]=f.split(':');const n={who:R.xp.meet,lab:R.xp.lab,num:R.xp.number}[k];if(n&&!S.once[f]){S.once[f]=n;S.xp+=n}}
       S.old=Math.min(8,st);save()}
     return S}
   const speedBonus=(left,limit)=>limit>0?Math.round(R.xp.speed*Math.max(0,Math.min(1,left/limit))):0;

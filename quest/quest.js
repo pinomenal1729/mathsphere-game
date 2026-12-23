@@ -77,7 +77,7 @@ const Quest=G=>{
 
  /* ---------- points on the screen ---------- */
  let gt=0,rk=null;
- function gain(parts,n){if(rk===null)rk=0;const w=W(),r=Save.rank(),box=$('gain');G.words();if(n){box.replaceChildren(el('b','',(n>0?'+':'−')+Math.abs(n)+' '+w.xp),el('span','',parts.map(p=>`${w.parts[p[0]]||p[0]} ${p[1]>0?'+':'−'}${Math.abs(p[1])}`).join(' · ')));box.className=n>0?'up':'down';box.hidden=false;box.style.animation='none';void box.offsetWidth;box.style.animation='';clearTimeout(gt);gt=setTimeout(()=>box.hidden=true,3600);$('xp').classList.remove('hit');void $('xp').offsetWidth;$('xp').classList.add('hit')}
+ function gain(parts,n){if(rk===null)rk=Save.rank(Save.S.xp-n).i;const w=W(),r=Save.rank(),box=$('gain');G.words();if(n){box.replaceChildren(el('b','',(n>0?'+':'−')+Math.abs(n)+' '+w.xp),el('span','',parts.map(p=>`${w.parts[p[0]]||p[0]} ${p[1]>0?'+':'−'}${Math.abs(p[1])}`).join(' · ')));box.className=n>0?'up':'down';box.hidden=false;box.style.animation='none';void box.offsetWidth;box.style.animation='';clearTimeout(gt);gt=setTimeout(()=>box.hidden=true,3600);$('xp').classList.remove('hit');void $('xp').offsetWidth;$('xp').classList.add('hit')}
   hud();if(r.i>rk&&n>0){rk=r.i;setTimeout(()=>{G.sound('card');G.toast(w.rankUp+' '+(L()?r.hi:r.en),5)},1400)}else rk=r.i;news()}
  function news(){while(Save.news.length){const id=Save.news.shift(),b=RULES.badges.find(b=>b[0]===id);if(b)setTimeout(()=>{G.sound('card');G.toast('🏅 '+W().badge+' '+(L()?b[2]:b[1]),5)},2200)}}
  /* give points one time for something with a name */
@@ -134,7 +134,7 @@ const Quest=G=>{
   G.sound('wrong');S.done=2;Ask.solve(q);draw()}
  function ended(){const r=Save.attempt(S.i,S.right,S.L.length,{untimed:S.off});S.k='end';S.r=r;if(r.pass){G.sound('win');G.opened(S.i,r.first);if(r.xp)gain([['island',r.xp]],r.xp)}else{G.sound('look');G.gems(S.i,S.right);G.pi('again')}news();draw()}
  let beat=-1;
- function clock(){const on=S&&S.k==='play'&&S.limit>0&&!S.done;timer.hidden=!on;if(!on)return;const k=S.left/S.limit;$('lqb_').style.transform=`scaleX(${Math.max(0,k)})`;timer.className=k<.25?'low':'';const s=Math.ceil(S.left);$('lqtt').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('lqtp').textContent=S.paused?'▶':'⏸';$('lqtp').setAttribute('aria-label',S.paused?W().cont:W().pause)}
+ function clock(){const on=S&&S.k==='play'&&S.limit>0&&!S.done;timer.hidden=!on;if(!on)return;const k=S.left/S.limit;$('lqb_').style.transform=`scaleX(${Math.max(0,k)})`;timer.className=k<.25?'low':'';const s=Math.ceil(S.left);$('lqtt').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('lqtp').innerHTML=`<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="${S.paused?'M5 3L17 10 5 17Z':'M5 3H8.6V17H5ZM11.4 3H15V17H11.4Z'}"/></svg>`;$('lqtp').setAttribute('aria-label',S.paused?W().cont:W().pause)}
  const pause=()=>{if(S&&S.k==='play'&&!S.done&&!S.paused){S.paused=true;draw()}};
  function stop(){timer.hidden=true}
  /* called every frame; it does not run while the page is hidden, so the clock waits too */
