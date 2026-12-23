@@ -36,4 +36,4 @@ To run it on your computer: `python3 -m http.server`, then open http://localhost
 - Title letters: Baloo 2 (SIL Open Font License 1.1)
 - Computer voices: Kokoro (Apache 2.0)
 
-The mathematicians' faces are guesses, and their speeches were written for this game.
+The people are artistic reconstructions: the mathematicians' faces are guesses, and their speeches were written for this game.

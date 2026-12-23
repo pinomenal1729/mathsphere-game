@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,'/tmp/pp')
+import sys;sys.path.insert(0,'/tmp/mk')
 from core import *
 import base64,io
 from PIL import Image,ImageFilter
@@ -6,7 +6,7 @@ v0,vt,F=load()
 rng=np.random.default_rng(4)
 # ---------- skeleton ----------
 sk=json.load(open(M+'default.mhskel'));B=sk['bones'];J=sk['joints']
-KEEP=['root','spine04','spine02','neck01','head','jaw','orbicularis03.L','orbicularis03.R','clavicle.L','upperarm01.L','lowerarm01.L','wrist.L','clavicle.R','upperarm01.R','lowerarm01.R','wrist.R','upperleg01.L','lowerleg01.L','foot.L','upperleg01.R','lowerleg01.R','foot.R']
+KEEP=['root','spine04','spine02','neck01','head','jaw','orbicularis03.L','orbicularis03.R','clavicle.L','upperarm01.L','lowerarm01.L','wrist.L','clavicle.R','upperarm01.R','lowerarm01.R','wrist.R','upperleg01.L','lowerleg01.L','foot.L','upperleg01.R','lowerleg01.R','foot.R']+[f'finger{f}-{j}.{s}' for s in 'LR' for f in range(1,6) for j in((2,3) if f==1 else (1,2))]
 def anc(b,s=KEEP):
     while b not in s:b=B[b]['parent']
     return KEEP.index(b)
@@ -18,6 +18,17 @@ for b,l in raw.items():
     if b.startswith('finger'):
         w=np.zeros(19158);w[i]=a[:,1];Wf[b]=w
 s=W.sum(1,keepdims=True);W=np.where(s>0,W/np.maximum(s,1e-9),0);W[s[:,0]==0,0]=1
+# soft weights round the finger joints
+HN=[i for i,k in enumerate(KEEP) if k.startswith('finger') or k.startswith('wrist')]
+adj={}
+for f in F['body']:
+    q=[a[0] for a in f]
+    if abs(v0[q[0]][0])>4.2:
+        for i in range(len(q)):adj.setdefault(q[i],set()).update((q[i-1],q[(i+1)%len(q)]))
+for _ in range(1):
+    n=W.copy()
+    for i,a in adj.items():n[i]=.7*W[i]+.3*W[list(a)].mean(0)
+    W=n
 # lids: only the upper lid closes
 # ---------- choose vertices ----------
 def fc(f):return v0[[a[0] for a in f]].mean(0)
@@ -26,8 +37,8 @@ def uvc(f):return vt[[a[1] for a in f]].mean(0)
 for f in F['body']:
     c=fc(f);u=uvc(f)
     if u[0]>.63 and u[1]>.145:k='head'
-    elif (u[0]>.75 and u[1]<.145) or (u[0]<.155 and u[1]>.53 and u[1]<.64):k='cav'
-    elif u[1]<.2 and u[0]>.36:k='hand'
+    elif (u[0]>.75 and u[1]<.145 and abs(c[0])<1) or (u[0]<.155 and u[1]>.53 and u[1]<.64 and abs(c[0])<1):k='cav'
+    elif (u[1]<.2 and u[0]>.36) or abs(c[0])>4.9:k='hand'
     elif u[1]<.18 and u[0]<.37:k='foot'
     elif abs(c[0])>1.75 and c[1]>1:k='arm'
     elif c[1]>5.6:k='neck'
@@ -112,11 +123,11 @@ def paint(p,seed):
     img*=(1+.018*noise(14,seed)+.014*noise(3,seed+1)+.02*noise(.7,seed+2))[...,None]
     red=tone*np.array([1.08,.78,.74]);mix(np.clip(C*.35+N*.4,0,.5)*p.get('flush',1),red);ex,ey=eye[0],eye[1]
     d=np.hypot((A-ex)/.27,(Y-ey+.02)/.16);mix(np.exp(-(d**2))*.45*(Z>.8),tone*.62)            # around the eyes
-    mix(np.clip(1-abs(d-.98)/.16,0,1)*(Z>.9)*(Y>ey-.02)*.75,tone*.22)                            # lash line
+    mix(np.clip(1-abs(d-.98)/.16,0,1)*(Z>.9)*(Y>ey-.02)*.6,tone*.26)                            # lash line
     age=p.get('age',0)
     if age>.25:
         fh=np.exp(-((Y-7.78)/.17)**2)*(A<.6)*(Z>.9);w=np.clip(np.sin((Y+.03*np.cos(X*4))*68+noise(9,seed)*.5)-.55,0,1)
-        mix(fh*w*age*1.1,tone*.55);cf=np.exp(-(((A-ex-.36)/.12)**2+((Y-ey)/.13)**2));mix(cf*np.clip(np.sin((Y-ey)*70+(A-ex)*9)-.4,0,1)*age,tone*.55)
+        mix(fh*w*age*.28,tone*.62);cf=np.exp(-(((A-ex-.36)/.12)**2+((Y-ey)/.13)**2));mix(cf*np.clip(np.sin((Y-ey)*70+(A-ex)*9)-.4,0,1)*age*.4,tone*.6)
         mix(np.clip(noise(5,seed+7)-1.7,0,1)*age*.35,tone*.7)
     lip=p.get('lip');lipc=hexc(lip) if lip else tone*np.array([.92,.6,.58]);mix(np.clip(L*1.5-.35,0,1)*(Z>1.),lipc,.85)
     hc=hexc(p['hair']);sn=noise(.8,seed+3)
@@ -124,7 +135,7 @@ def paint(p,seed):
     t=(A-.12)/.44;arc=ey+.245+p.get('browup',0)+.075*np.sin(np.clip(t,0,1)*2.1)-.05*np.clip(t,0,1)
     if p.get('browflat'):arc=ey+.232+.05*np.sin(np.clip(t,0,1)*1.9)-.03*np.clip(t,0,1)
     th=p.get('brow',.05)*(1.1-.65*np.clip(t,0,1));bm=np.clip(1.35-(np.abs(Y-arc)/th)**2,0,1)*np.clip(t*9,0,1)*np.clip((1.02-t)*7,0,1)*(Z>.7)
-    st=np.clip(.72+.45*np.sin((A*1.0+Y*.55)*150+noise(2,seed+9)*1.2)+.2*sn,0,1);mix(bm*st,hexc(p.get('browc',p['hair']))*.8,0 if p.get('jawbeard') else .95)
+    st=np.clip(.72+.45*np.sin((A*1.0+Y*.55)*150+noise(2,seed+9)*1.2)+.2*sn,0,1);mix(bm*st,hexc(p.get('browc',p['hair']))*.8,0)
     if p.get('jawbeard'):
         by_=ey+.165+.045*SS(.08,.30,A)-.085*SS(.32,.56,A);bh=.052+.004*SS(.1,.25,A)-.045*SS(.28,.54,A);mix((1-SS(bh-.02,bh+.02,np.abs(Y-by_)))*SS(.07,.13,A)*(1-SS(.50,.56,A))*(Z>.7)*np.clip(.9+.14*np.sin((A+Y*.8)*120+noise(2,seed+9))+.12*sn,0,1),hc*.9,.93)
     if p.get('jawbeard'):H=hairmask(Y,Z)*.8;Bd=np.maximum(Bd,jawmask(X,Y,Z));mix(jawmask(X,Y,Z)*np.clip(.9+.1*sn,0,1),hc*.6,.9)
@@ -161,11 +172,20 @@ def person(p):
                 kk=ac if s=='L' else ac
                 wgt=sum(Wf[f'finger{f}-{j}.{s}'] for j in range(k,4))[:,None];wgt=np.clip(wgt,0,1);o=jt(f'finger{f}-{k}.{s}____head')
                 q=w-o;c,sn=np.cos(a),np.sin(a);r=q*c+np.cross(kk,q)*sn+kk*(q@kk)[:,None]*(1-c);w=w+(r-q)*wgt
+    AX=[]
+    for s in 'LR':
+        U=lambda v:v/np.linalg.norm(v);W0=jt(f'wrist.{s}____head');i1,i5,m1=[jt(f'finger{f}-1.{s}____head') for f in(2,5,3)]
+        n=U(np.cross(i5-W0,i2-W0) if False else np.cross(i5-W0,i1-W0));n=n if s=='L' else n
+        if n[1]>0:n=-n                                   # the palm looks down in the base pose
+        for f in range(1,6):
+            a=jt(f'finger{f}-{2 if f==1 else 1}.{s}____head');d=U(jt(f'finger{f}-3.{s}____tail' if f'finger{f}-3.{s}____tail' in J else f'finger{f}-3.{s}____head')-a)
+            to=U((m1+i5)/2-a) if f==1 else n;ax=U(np.cross(d,to));AX+=[*np.round(ax,4)]
+        AX+=[*np.round(n,4)]
     joints=np.array([w[J[B[b]['head']]].mean(0) for b in KEEP])
     gnd=w[used][:, 1].min();off=np.array([0,gnd,0]);E_=[]
     for a,b in((14598,14670),(14670,14742)):
         q=w[a:b];c=(q.min(0)+q.max(0))/2;E_+=[*((c-off)*.1),float((q.max(0)-q.min(0))[0]/2*.1)]
-    return (w[used]-off)*.1,(joints-off)*.1,E_
+    return (w[used]-off)*.1,(joints-off)*.1,E_,[float(q) for q in AX]
 S={'caucasian':.55,'african':.2,'asian':.25};C={'caucasian':1.}
 P=json.load(open('spec.json'))
 if __name__=='__main__':
@@ -178,6 +198,6 @@ if __name__=='__main__':
      'y0':b64(np.round((v0[used]*1000)).astype(np.int16)),'p':{}}
     for n,(k,p) in enumerate(P.items()):
         p['race']={'S':S,'C':C}[p['race']] if isinstance(p['race'],str) else p['race']
-        w,j,e=person(p);out['p'][k]={'v':b64(np.round(w*15000).astype(np.int16)),'j':np.round(j,4).tolist(),'e':np.round(e,4).tolist(),'tone':p['tone'],'hair':p['hair'],'img':base64.b64encode(paint(p,n*20)).decode()}
+        w,j,e,ax=person(p);out['p'][k]={'v':b64(np.round(w*15000).astype(np.int16)),'j':np.round(j,4).tolist(),'e':np.round(e,4).tolist(),'ax':ax,'tone':p['tone'],'hair':p['hair'],'img':base64.b64encode(paint(p,n*20)).decode()}
         print(k,'height',round(w[:,1].max(),2),len(out['p'][k]['img'])//1024,'KB')
-    s='window.PEOPLE='+json.dumps(out,separators=(',',':'))+';';open('/tmp/pp/people.js','w').write(s);print(len(s)//1024,'KB')
+    s='window.PEOPLE='+json.dumps(out,separators=(',',':'))+';';open('/tmp/mk/people.js','w').write(s);print(len(s)//1024,'KB')
