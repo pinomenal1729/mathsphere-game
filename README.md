@@ -33,7 +33,13 @@ Discover, Predict, Experiment, Understand, Practise, Challenge, Reward.
 - Practice has no clock, takes no points and gives hints.
 - The challenge has 5 questions with 30, 60 or 90 to 120 seconds each. You need 4 of 5. You can pause, or play without a clock. A new try brings new questions.
 - MathXP: +100 for a right answer at the first try, up to +50 for speed, -10 and a hint for a wrong one. Points never go below zero, and the same question never pays twice. Mastering an island gives +250 and a badge.
-- Mastery is separate from points. You cannot buy or skip a gate.
+- Mastery is separate from points. You cannot buy or skip a gate in the adventure.
+
+## Free roam
+
+The **Free roam** button (start page, game screen, Settings) opens everything at once: all bridges, all nine islands and the Hall, with no puzzles, gates or quizzes. People, experiments, lessons, hidden numbers, the garden and the balloon stay. The **Puzzles** button brings the adventure back.
+
+Free roam plays on a copy (`Save.play` in `quest/save.js`, `setRoam` in `game.js`). It gives no points and writes nothing, so the adventure is always just as the player left it. The bridges follow the maths of their place: a low parabola on island 5, and on island 8 a curve and then its tangent.
 
 There are also 29 maths objects to change with your hands, 11 mathematicians with questions and cards, small things to touch beside them, 9 hidden numbers with a fox, an equation garden, a balloon ride, and Pi, the guide. Everything is in English and Hindi. The sky can be day, sunset, night or rain (Settings); it changes only the look.
 

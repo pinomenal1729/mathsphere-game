@@ -1,5 +1,13 @@
 # Changelog
 
+## 23 December 2026: 2.3, Free roam
+
+- **Free roam**: explore all nine islands and the Hall without solving anything. Every bridge is built, also at the five places that were only rides before. The button is on the start page, on the game screen and in Settings; one tap brings the puzzles back.
+- Points, cards, finds and open islands of the adventure do not change in Free roam. It gives no points.
+- The bar at the top shows the island and its topic. The map lets you jump to any island.
+
+Tested in a test browser: walking from island 1 to the Hall and back; the crossings in all 15 puzzle versions; the save is the same before, during and after; lessons, experiments and the map in Free roam; the adventure from island 1 to 9 again, English and Hindi. Not tested on a real phone.
+
 ## 23 December 2026: 2.2, four arrows and a sharp picture on phones
 
 - **Four arrow buttons** in the round pad, in place of the white circle. Left and right turn you on the spot, up walks where you look. The view stays where you turned it.

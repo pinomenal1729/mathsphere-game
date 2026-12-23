@@ -16,7 +16,7 @@ const IslandMap=G=>{
   gate:'<path d="M-6 7V-1a6 6 0 0 1 12 0V7" fill="none" stroke="#7f1735" stroke-width="2.6"/><circle cy="1" r="2.2" fill="#ffc629"/>',tick:'<circle r="8" fill="#2e8b57"/><path d="M-3.6 0L-1 3 4-3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'};
  const sign=(n,x,y,s=1)=>`<g transform="translate(${f(x)} ${f(y)}) scale(${s})">${SIGN[n]}</g>`,icon=n=>`<svg class="ic" viewBox="-10 -10 20 20" aria-hidden="true">${SIGN[n]}</svg>`;
  let DH=620,sel=0,vb=null,full=null,P=[],tall=false;
- const state=i=>i===9?(G.hall()?(Save.S.hall>8?3:2):0):i>G.reach()?0:Save.mastered(i)?3:i===G.cur()?2:1;
+ const state=i=>G.roam()?1:i===9?(G.hall()?(Save.S.hall>8?3:2):0):i>G.reach()?0:Save.mastered(i)?3:i===G.cur()?2:1;
  const hereI=()=>{let b=0,d=1e9;G.isles().forEach((I,i)=>{const q=Math.abs(I.s-G.me.s);if(q<d){d=q;b=i}});return b};
  /* the place of a point of the world on the paper: along the walk, and as high as it really is */
  function place(){const I=G.isles(),a=I[0].s,z=I[8].s,hs=I.slice(0,9).map(q=>q.y),lo=Math.min(...hs),hi=Math.max(...hs),L=960/9,U=tall?1120:860;
@@ -58,7 +58,8 @@ const IslandMap=G=>{
   L.push(el('h2','',(i<9?`<small>${w.island(i+1)}</small> ${LESSONS[i].name[k]}`:w.hall)),el('p','stt s'+st,(st?'':icon('lock'))+w.st[st]+(i<9?' · '+LESSONS[i].cls[k]:'')));
   L.push(el('p','',i<9?`<b>${w.aim}:</b> ${LESSONS[i].aim[k]}`:w.hallA));
   if(!st)L.push(el('p','lockd',`<b>${w.how}:</b> ${i===9?w.hallH:G.t().locked(i)}`));
-  if(i<9&&st){const at=Save.at(i),o=el('ol','stp');q.steps.forEach((n,j)=>o.append(el('li',j<at||at>5?'ok':j===at?'now':'',n)));L.push(o);const m=Save.S.mastery[i];L.push(el('p','mxp',`<b>${xpOf(i)}</b> ${w.xp}${m?' · '+w.best(m.best,RULES.challenge.questions):''}`));
+  if(G.roam()&&i<9){const u=el('ul','has');for(const s of signs(i))if(s.s!=='gate')u.append(el('li','',icon(s.s)+`<span>${esc(s.s==='who'?s.n.split(' · ')[0]:s.n)}</span>`));L.push(el('b','',w.acts),u);a.append(btn(w.lesson,()=>G.lesson(i)));if(i===0)a.append(btn(w.garden,()=>G.garden()))}
+  else if(i<9&&st){const at=Save.at(i),o=el('ol','stp');q.steps.forEach((n,j)=>o.append(el('li',j<at||at>5?'ok':j===at?'now':'',n)));L.push(o);const m=Save.S.mastery[i];L.push(el('p','mxp',`<b>${xpOf(i)}</b> ${w.xp}${m?' · '+w.best(m.best,RULES.challenge.questions):''}`));
    const u=el('ul','has');for(const s of signs(i))u.append(el('li',s.d?'ok':'',icon(s.s)+`<span>${esc(s.n)}</span>`));L.push(el('b','',w.acts),u);
    if(at>3)a.append(btn(w.lesson,()=>G.lesson(i)));if(at>5)a.append(btn(w.again,()=>G.play(i)));if(i===0)a.append(btn(w.garden,()=>G.garden()))}
   if(st)a.append(btn(i===hereI()?w.stay:w.visit,()=>G.travel(i),1));L.push(a);$('mpn').replaceChildren(...L);$('mpn').scrollTop=0}

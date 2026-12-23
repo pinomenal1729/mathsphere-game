@@ -101,6 +101,10 @@ body.clean #goal,body.clean #cb,body.clean #lang,body.clean #labels,body.clean #
 @media(max-width:350px){#vo,#test,#rep{padding-left:7px;padding-right:7px;font-size:11.5px}}
 #inst{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));min-height:44px;padding:6px 14px;font-size:15px;white-space:nowrap;background:#fffaf0;color:#3a1020}
 #inst[hidden]{display:none}
+#rg{background:#0a6f86;color:#fff;font-size:19px;min-height:50px;padding:4px 24px;border-radius:18px;box-shadow:0 4px 0 #064654}#rg:active{transform:translateY(3px);box-shadow:0 1px 0 #064654}
+#roam{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 66px);z-index:2;min-height:46px;padding:4px 16px;font-size:16px;background:#0a6f86;color:#fff}body.roam #roam{background:var(--sun);color:var(--ink)}#roam2{background:#0a6f86;color:#fff}#goal.roam{background:#0a6f86}#goal.roam i{display:none}
+#info:not([hidden])~#roam{display:none}@media(max-width:700px) and (min-height:521px){#roam{top:calc(env(safe-area-inset-top) + 114px)}}
+#fade.curtain{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:linear-gradient(#7fb4d6,#cfe6ee);color:var(--ink);font:800 26px/1.3 "Baloo 2",Mukta,sans-serif;text-align:center;padding:24px;animation:fade .28s}#fade[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="quest/quest.css?v=1">
 </head>
@@ -115,12 +119,13 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <button id="pr" hidden></button><p id="sub" role="status" hidden></p><button id="skp" hidden></button>
 <div id="toast" role="status" hidden></div><div id="gain" role="status" hidden></div>
 <section id="info" role="status" hidden><button id="ix" class="shut" aria-label="Close">×</button><h2 id="in"></h2><p id="is"></p><p id="ip"></p><div class="acts"><button id="les" class="main" hidden></button><button id="try"></button><button id="hear" hidden></button></div></section>
+<button id="roam" hidden></button>
 <div id="stick" role="group" hidden><i id="pad-u"></i><i id="pad-l"></i><i id="pad-r"></i><i id="pad-d"></i></div>
 <div id="tip" hidden></div>
 <section id="start"><h1 id="t0" class="vh">MATHSPHERE</h1><p id="t1" class="vh">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
 <button id="bk" hidden aria-label="Back">‹</button><div id="ib" hidden><i aria-hidden="true"></i><p id="iq" role="status"></p></div>
 <button id="g0" class="hot" hidden></button><button id="g1" class="hot" hidden></button><div id="cols" hidden></div>
-<div id="s0" class="foot"><button id="inst" hidden></button><button id="go" class="play" disabled>Play</button><p id="tag"></p><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button><button id="rep"></button></div><p id="sm" role="status" hidden></p></div>
+<div id="s0" class="foot"><button id="inst" hidden></button><button id="go" class="play" disabled>Play</button><button id="rg"></button><p id="tag"></p><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button><button id="rep"></button></div><p id="sm" role="status" hidden></p></div>
 <div id="s1" class="foot" hidden><button id="mine" class="play"></button></div>
 <div id="s2" class="foot" hidden><input id="nick" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your name"><button id="ok" class="play"></button></div></section>
 <section id="panel" class="card" hidden><button id="x" class="shut" aria-label="Close">×</button><p id="pc"></p><h2 id="pt"></h2><p id="pq"></p>
@@ -146,7 +151,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <label class="opt"><span id="s_v"></span><input id="volr" type="range" min="0" max="100" step="5"></label>
 <div class="opt"><button id="snd"></button><button id="vo2"></button></div>
 <div class="opt"><button id="cmp"></button><button id="clean" aria-pressed="false"></button><button id="less" aria-pressed="false"></button></div>
-<p id="s_n"></p><div class="acts"><button id="home"></button><button id="rst"></button></div><p id="s_k"></p></section>
+<p id="s_n"></p><div class="acts"><button id="roam2"></button><button id="home"></button><button id="rst"></button></div><p id="s_k"></p></section>
 <section id="album" class="card wide" hidden><button id="cx" class="shut" aria-label="Close">×</button><h2 id="ct"></h2><div id="ptabs" role="tablist"></div><div id="pbody"></div></section>
 <div id="fade" hidden></div>
 <section id="win" class="card" hidden><h2 id="wt"></h2><p id="wd"></p><ul class="learn" id="wl"></ul><p id="wj"></p><div class="two"><button id="stay" class="alt"></button><button id="again" class="main"></button></div></section>
@@ -169,12 +174,12 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="more.js"></script>
 <script src="voices.js?v=5"></script>
 <script src="garden.js"></script>
-<script src="pi-words.js?v=5"></script>
+<script src="pi-words.js?v=6"></script>
 <script src="pi-voice.js?v=5"></script>
 <script src="pi.js?v=2"></script>
 <script src="intro.js?v=5"></script>
 <script src="quest/rules.js?v=1"></script>
-<script src="quest/save.js?v=1"></script>
+<script src="quest/save.js?v=2"></script>
 <script src="quest/figures.js?v=1"></script>
 <script src="quest/bank-1.js?v=1"></script>
 <script src="quest/bank-2.js?v=1"></script>
@@ -183,9 +188,9 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="quest/island-labs.js?v=1"></script>
 <script src="quest/weather.js?v=1"></script>
 <script src="quest/quest.js?v=1"></script>
-<script src="quest/map.js?v=1"></script>
+<script src="quest/map.js?v=2"></script>
 <script src="quest/passport.js?v=2"></script>
-<script>LOAD(1)</script><script src="game.js?v=8"></script>
+<script>LOAD(1)</script><script src="game.js?v=9"></script>
 <script src="install.js?v=1"></script>
 </body>
 </html>

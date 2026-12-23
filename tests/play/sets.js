@@ -1,0 +1,3 @@
+const B=[];for(let v=+process.env.A;v<+process.env.Z;v++){await p.evaluate(v=>{localStorage.clear();localStorage.setItem('ganit-ver',v)},v);await p.reload();await p.waitForFunction(()=>window.ganit&&ganit.LV.length&&!document.getElementById('go').disabled);
+B.push(v+': '+await p.evaluate(()=>{const g=ganit,m=g.me,I=g.IS,o=[];g.enter();g.shutHost();g.setRoam(true);const sd=g.sundial;m.x=0;let st=0,n=0;while(m.s<sd[0]-1.6&&n++<2600){const a=m.s;g.cam.yaw=0;m.x*=.8;g.keys.u=1;g.go(.0334);if(g.mode!=='free'){o.push(g.mode);break}st=Math.abs(m.s-a)<.004?st+1:0;if(st>40){o.push('stuck '+m.s.toFixed(1)+' '+g.IS.map(I=>I.s.toFixed(0)));break}}g.keys.u=0;return(o.join()||'ok')+' slopes '+g.LV.map(l=>(l.rise/l.gap).toFixed(1)).join(' ')}))}
+console.log(B.join('\n'));
