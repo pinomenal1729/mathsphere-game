@@ -6,8 +6,8 @@
 <title>MATHSPHERE</title>
 <meta name="description" content="A 3D maths adventure for classes 9 to 12. Cross nine islands, learn from great mathematicians, experiment, and wake the gates. In English and Hindi.">
 <meta property="og:title" content="MATHSPHERE"><meta property="og:description" content="A 3D maths adventure for classes 9 to 12. Cross nine islands, learn from great mathematicians, experiment, and wake the gates. In English and Hindi."><meta property="og:type" content="website"><meta property="og:url" content="https://pinomenal1729.github.io/mathsphere-game/"><meta property="og:image" content="https://pinomenal1729.github.io/mathsphere-game/screenshots/start.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="pi-face.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="icon" href="app/icon-192.png"><link rel="apple-touch-icon" href="app/icon-apple.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#3a1420"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MathSphere">
+<link rel="stylesheet" href="lib/fonts.css?v=1">
 <style>
 :root{color-scheme:light;--ink:#3a1420;--paper:#fffaf0;--red:#c8321f;--sun:#ffc629;--across:#0a6f86;--up:#c8321f}
 *{box-sizing:border-box;min-width:0}
@@ -97,6 +97,8 @@ body.clean #goal,body.clean #cb,body.clean #lang,body.clean #labels,body.clean #
 @media(max-width:480px){#tag{font-size:17px}.snd2{gap:6px;flex-wrap:nowrap}.snd2 button{font-size:14px;padding:4px 10px}#pr{left:158px;right:12px;transform:none;animation:none;line-height:1.2}#set{width:42px}}@media(prefers-reduced-motion:reduce){#pr,#info,.card{animation:none}}
 #pr:not([hidden])~#tip{display:none}#toast.fact:not([hidden])~#tip{display:none}#toast.fact{white-space:pre-line;z-index:3;bottom:auto;top:74px;max-width:min(560px,calc(100% - 24px));text-align:left;box-shadow:inset 0 0 0 3px var(--sun);padding:12px 18px}
 @media(max-width:350px){#vo,#test,#rep{padding-left:7px;padding-right:7px;font-size:11.5px}}
+#inst{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));min-height:44px;padding:6px 14px;font-size:15px;white-space:nowrap;background:#fffaf0;color:#3a1020}
+#inst[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="quest/quest.css?v=1">
 </head>
@@ -116,7 +118,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <section id="start"><h1 id="t0" class="vh">MATHSPHERE</h1><p id="t1" class="vh">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
 <button id="bk" hidden aria-label="Back">‹</button><div id="ib" hidden><i aria-hidden="true"></i><p id="iq" role="status"></p></div>
 <button id="g0" class="hot" hidden></button><button id="g1" class="hot" hidden></button><div id="cols" hidden></div>
-<div id="s0" class="foot"><button id="go" class="play" disabled>Play</button><p id="tag"></p><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button><button id="rep"></button></div><p id="sm" role="status" hidden></p></div>
+<div id="s0" class="foot"><button id="inst" hidden></button><button id="go" class="play" disabled>Play</button><p id="tag"></p><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button><button id="rep"></button></div><p id="sm" role="status" hidden></p></div>
 <div id="s1" class="foot" hidden><button id="mine" class="play"></button></div>
 <div id="s2" class="foot" hidden><input id="nick" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your name"><button id="ok" class="play"></button></div></section>
 <section id="panel" class="card" hidden><button id="x" class="shut" aria-label="Close">×</button><p id="pc"></p><h2 id="pt"></h2><p id="pq"></p>
@@ -146,13 +148,13 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <section id="album" class="card wide" hidden><button id="cx" class="shut" aria-label="Close">×</button><h2 id="ct"></h2><div id="ptabs" role="tablist"></div><div id="pbody"></div></section>
 <div id="fade" hidden></div>
 <section id="win" class="card" hidden><h2 id="wt"></h2><p id="wd"></p><ul class="learn" id="wl"></ul><p id="wj"></p><div class="two"><button id="stay" class="alt"></button><button id="again" class="main"></button></div></section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>LOAD(0.09)</script>
+<script src="lib/three.min.js?v=128"></script><script src="light.js?v=1"></script><script>LOAD(0.09)</script>
 <script src="people.js?v=3"></script><script>LOAD(0.5)</script>
 <script src="bag.js"></script><script>LOAD(0.52)</script>
-<script src="human.js?v=3"></script>
+<script src="human.js?v=4"></script>
 <script src="pics.js"></script><script>LOAD(0.73)</script>
 <script src="trees.js"></script><script>LOAD(0.91)</script>
-<script src="nature.js?v=5"></script>
+<script src="nature.js?v=6"></script>
 <script src="life.js?v=2"></script>
 <script src="objects.js"></script>
 <script src="toys.js?v=4"></script>
@@ -167,7 +169,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="garden.js"></script>
 <script src="pi-words.js?v=5"></script>
 <script src="pi-voice.js?v=5"></script>
-<script src="pi.js"></script>
+<script src="pi.js?v=2"></script>
 <script src="intro.js?v=5"></script>
 <script src="quest/rules.js?v=1"></script>
 <script src="quest/save.js?v=1"></script>
@@ -180,7 +182,8 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="quest/weather.js?v=1"></script>
 <script src="quest/quest.js?v=1"></script>
 <script src="quest/map.js?v=1"></script>
-<script src="quest/passport.js?v=1"></script>
-<script>LOAD(1)</script><script src="game.js?v=6"></script>
+<script src="quest/passport.js?v=2"></script>
+<script>LOAD(1)</script><script src="game.js?v=7"></script>
+<script src="install.js?v=1"></script>
 </body>
 </html>

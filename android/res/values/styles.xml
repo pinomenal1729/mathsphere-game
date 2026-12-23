@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sun">#FFC94D</color>
+    <style name="Game" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:colorPrimaryDark">#3A1420</item>
+        <item name="android:colorAccent">#C8321F</item>
+    </style>
+</resources>

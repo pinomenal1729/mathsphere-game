@@ -51,5 +51,5 @@ function make(){
   AR.u.rotation.set(mix(R0[0],-.35,thumb),0,mix(R0[2],1.0,thumb));AR.f.rotation.set(mix(-.5*sw,-.25,thumb),0,mix(-.2,.55,thumb));AR.h.rotation.set(0,0,0);
   grip(AL,wave>.5?0:.35,false);grip(AR,mix(.4,1,thumb),thumb>.5);if(thumb>.01){/* keep the thumb pointing to the sky */AR.h.rotation.z=(Math.PI/2-1.55)*thumb;AR.th.scale.y=1+.45*thumb;AR.th.rotation.set(0,0,mix(0,1.6,thumb));AR.th.position.set(mix(0,.02,thumb),mix(-.085,-.1,thumb),mix(.085,.0,thumb))}else AR.th.position.set(0,-.085,.085);
   H.blink-=dt;if(H.blink<0)H.blink=2+Math.random()*3;const c=H.blink<.14?S(H.blink/.14*Math.PI):0,sh=Math.max(c,sad*.45);for(const e of eyes){e.e.rotation.set(THREE.MathUtils.clamp(-H.look.x+S(t*.7)*.04,-.6,.6),THREE.MathUtils.clamp(H.look.y+S(t*.53)*.08,-.8,.8),0);e.l.visible=sh>.05;e.l.rotation.x=-1.15+sh*1.7}};
- H.tick(0);return H}
+ if(LITE)all.traverse(o=>{if(o.isGroup&&!eyes.some(e=>e.g===o))Nature.fuse(o)});H.tick(0);return H}
 return{make}})();
