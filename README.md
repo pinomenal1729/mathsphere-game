@@ -1,30 +1,61 @@
 # MATHSPHERE
 
-A 3D maths world for classes 9 to 12, by Anupam Nigam.
+A 3D maths adventure for classes 9 to 12, by Anupam Nigam.
 
 **Play it: https://pinomenal1729.github.io/mathsphere-game/**
 
 ![The opening](screenshots/start.jpg)
 
-- 9 islands and 8 puzzles. Each island wakes up when you solve its puzzle.
-- 21 maths wonders that you can touch and change.
-- 11 great mathematicians, each with 3 questions and a card to win.
-- 3 more worlds: Night City (trigonometry), Space (vectors) and Carnival (probability).
-- 8 small experiments beside the mathematicians, such as Newton's prism and Euler's seven bridges.
-- An equation garden: type `cos(4θ)` and a flower with 8 petals grows.
-- Pi, a guide who gives hints. Voices in English and Hindi.
+One world, nine islands. Each island teaches one idea and ends with a gate you open by using it.
 
-It works in a browser on a phone or a laptop. There is nothing to install and no account.
+| Island | Idea | Teachers |
+|---|---|---|
+| 1 | Slope | Euclid, Brahmagupta |
+| 2 | Pythagoras | Pythagoras |
+| 3 | Arithmetic progression | Gauss |
+| 4 | Trigonometry | Al-Khwarizmi |
+| 5 | Parabola | Archimedes |
+| 6 | Sine waves | Aryabhata, Emmy Noether |
+| 7 | Vectors | Euler |
+| 8 | Calculus | Newton |
+| 9 | Probability | Ramanujan |
+
+After the ninth island the Hall of Mathematics rises from the sea. Light its lamp with nine short questions, one from each island, and you get a certificate with your name.
+
+![The map](screenshots/map.jpg)
+
+## How an island works
+
+Discover, Predict, Experiment, Understand, Practise, Challenge, Reward.
+
+- Practice has no clock, takes no points and gives hints.
+- The challenge has 5 questions with 30, 60 or 90 to 120 seconds each. You need 4 of 5. You can pause, or play without a clock. A new try brings new questions.
+- MathXP: +100 for a right answer at the first try, up to +50 for speed, -10 and a hint for a wrong one. Points never go below zero, and the same question never pays twice. Mastering an island gives +250 and a badge.
+- Mastery is separate from points. You cannot buy or skip a gate.
+
+There are also 29 maths objects to change with your hands, 11 mathematicians with questions and cards, small things to touch beside them, 9 hidden numbers with a fox, an equation garden, a balloon ride, and Pi, the guide. Everything is in English and Hindi. The sky can be day, sunset, night or rain (Settings); it changes only the look.
+
+It works in a browser on a phone or a laptop. There is nothing to install and no account. Progress is saved only in that browser. No personal information is sent anywhere.
 
 ## Files
 
-- `index.html` and the `.js` files beside it are the game. `voice/` holds the spoken lines.
-- `toys.js` holds the small experiments. `CHANGELOG.md` lists what changed, what was tested and the known limits.
-- `intro.js` is the opening: the film, the 3D title, choosing a player and the name blocks.
-- Change `game.js` directly. The scripts in `source/make-people` built its first versions and are kept only for history.
-- `source/old-versions/` holds earlier versions. `v3-race/` is the two-player race.
+- `index.html` and the `.js` files beside it are the 3D world. `voice/` holds the spoken lines.
+- `quest/` holds the learning part. Data is separate from drawing:
+  - `rules.js`: points, ranks, times, which question belongs to which island. Change numbers here.
+  - `bank-1.js`, `bank-2.js`: 118 recipes that make questions. `lessons.js`: the text of the nine lessons.
+  - `save.js`: saving, and moving old saves to the new form. `quest.js`: the lesson and challenge card.
+  - `map.js`, `passport.js`, `weather.js`, `figures.js`, `island-labs.js` (new experiments), `words-2.js` (English and Hindi), `quest.css`.
+- `intro.js` is the opening. `toys.js` holds the small things beside the mathematicians.
+- `source/make-voices` makes the voices. `source/make-people/people.py` makes `people.js`; the other scripts there are history.
+- `source/old-versions/` holds earlier versions: `v3-race/` is the two-player race, `worlds/` the old Night City, Space and Carnival.
+- `CHANGELOG.md` lists what changed, what was tested and the known limits.
 
 When you change a `.js` file, raise its `?v=` number in `index.html`, so that players get the new file at once.
+
+## Tests
+
+- `tests/check-bank.py` works out the answers a second way. `tests/check-lessons.js` checks the lessons.
+- `tests/play/run.js` opens the game in a test browser and runs a plan: `node run.js 390 844 name play.js hi`. `play.js` plays all islands, `rules.js` checks points, locks, clock and saves, `hall.js` the ending, `touch.js` touch.
 
 To run it on your computer: `python3 -m http.server`, then open http://localhost:8000
 

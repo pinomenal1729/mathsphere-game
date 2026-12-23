@@ -1,0 +1,7 @@
+await p.evaluate(()=>{Save.S.step[0]={d:1,p:1}});
+// the things to touch: K=0..1 half of them
+await p.evaluate(()=>{ganit.enter();ganit.shutHost();ganit.go(.5);window._f=ganit.found});const K=+(process.env.K||0),n=await p.evaluate(()=>ganit.toys.map(t=>t.id+' '+t.x.toFixed(1)+' '+(t.s-ganit.IS[t.i].s).toFixed(1)));if(!K)console.log(n.length,n.join(' | '));
+const T={euclid:7.6,brahmagupta:4.9,newton:5,aryabhata:3,ramanujan:7.5,euler:8.5,pythagoras:3.6,archimedes:4.5};
+for(let i=K;i<n.length;i+=2){const id=await p.evaluate(i=>{const t=ganit.toys[i];ganit.travel(t.i);const l=Math.hypot(t.x,2.0),me=ganit.me;me.x=t.x-Math.sign(t.x)*1.35;me.s=t.s-1.2;me.mv=0;me.h=ganit.cam.yaw=Math.atan2(t.x-me.x,t.s-me.s);ganit.cam.pos=null;ganit.go(.6);return t.id},i);await shot('t'+id);const ok=await p.evaluate(()=>{const b=document.getElementById('pr');return b.hidden?'NO PROMPT':b.textContent});if(ok[0]==='N')console.log(id,ok);else await p.evaluate(()=>{document.getElementById('pr').click()});await go(T[id]);
+ await shot('v'+id);if(0)await p.evaluate(i=>{const t=ganit.toys[i],e=ganit.eyeOf(),r=t.g.rotation.y;ganit.pi&&(ganit.pi.root.visible=false);document.querySelectorAll('.lb').forEach(x=>x.style.visibility='hidden');e.clearViewOffset();e.position.set(t.x+Math.sin(r)*1.9,t.y+1.75,-t.s+Math.cos(r)*1.9);e.lookAt(t.x,t.y+.9,-t.s);e.updateMatrixWorld()},i);await go(4)}
+console.log('found',await p.evaluate(()=>[...ganit.found].filter(k=>k.startsWith('toy')).length));
