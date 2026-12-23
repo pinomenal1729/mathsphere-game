@@ -12,7 +12,7 @@ const S0=-37,Y0=0,PX=1.12,PH=.3,BOX=.42,STEP=.47,PAL=['#d8364c','#ee9a1c','#1f86
 
 /* o: V, scene, me, COL, store, calm, words() for the text, say(name, words), sound, build(kind), AL, isl, done() */
 function make(o){
- const{V,scene,me,COL,store,calm,$}=o,root=new T.Group,tick_=[];scene.add(root);let phase='title',t=0,t1=0,dead=false,fly=null,first=true;
+ const{V,scene,me,COL,store,calm,$}=o,root=new T.Group,tick_=[];scene.add(root);let film=null,phase='title',t=0,t1=0,dead=false,fly=null,first=true;
  /* the little island */
  const keep=o.isl[13].clone();o.isl[13].set(0,-S0,5.4*.94);Nature.isle(root,0,S0,Y0,5.6,77,1);
  {const R=Nature.rng(9),rk=[],pl=[];for(let i=0;i<11;i++){const a=-1.75+R()*3.5,d=4.5+R()*.8;rk.push({x:Math.sin(a)*d,s:S0+Math.cos(a)*d,y:Y0,z:.14+R()*.3})}Nature.rocks(root,rk);for(const[x,s,z]of[[-4.3,2.7,1],[3.6,3.4,1.1]])pl.push({k:'palm',x,y:Y0-.05,s:S0+s,z,a:x});try{Nature.plant(root,pl)}catch(e){}}
@@ -39,19 +39,28 @@ function make(o){
  const gone=[],bx=i=>(i-(Math.max(1,B.length+(B.length<14&&phase==='name'?1:0))-1)/2)*STEP,cx=()=>me.g?PX:-PX;
 
  const q=new T.Vector3,put=(b,x,s,y,cam)=>{q.copy(V(x,s,y)).project(cam);b.style.left=((q.x*.5+.5)*o.W()).toFixed(1)+'px';b.style.top=((.5-q.y*.5)*o.H()).toFixed(1)+'px'},hot=[$('g0'),$('g1')],cols=[...$('cols').children];
- function show(p){phase=p;t1=0;const w=o.words();$('s0').hidden=p!=='title';$('s1').hidden=p!=='pick';$('s2').hidden=p!=='name';$('bk').hidden=p!=='pick'&&p!=='name';$('cols').hidden=p!=='pick';for(const b of hot)b.hidden=p!=='pick';$('ib').hidden=p==='title'||p==='fly'&&!fly.sad;text();next.visible=p==='name'}
+ function show(p){phase=p;t1=0;const w=o.words();$('s0').hidden=p!=='title';$('skp').hidden=p!=='film';if(p!=='film')$('sub').hidden=true;$('s1').hidden=p!=='pick';$('s2').hidden=p!=='name';$('bk').hidden=p!=='pick'&&p!=='name';$('cols').hidden=p!=='pick';for(const b of hot)b.hidden=p!=='pick';$('ib').className='';$('ib').hidden=p==='title'||p==='film'||p==='fly'&&!fly.sad;text();next.visible=p==='name'}
  function text(){const w=o.words();$('iq').textContent={pick:w.pick,name:w.nick,fly:w.gone}[phase]||''}
  function pick(g){const c=me.g!==g;me.g=g;store.set('g',g);const h=H[g];h.wave=2.4;h.hop=.55;o.press();if(c||phase==='pick')o.sound('hop');o.chosen(h)}
  function paint(i){me.c=i;store.set('c',i);o.press();for(const h of H)h.color(COL[i]);ball[i].p=1;H[me.g].hop=.45;o.sound('paint',i)}
- const I={get phase(){return phase},get flying(){return phase==='fly'},H,root,show,text,write,pick,paint,L,B,
+ /* camera in front of the title */
+ const fc=new T.PerspectiveCamera,titleCam=()=>{const W=o.W(),HH=o.H(),n=W<HH,a=W/HH,tan=Math.tan(25*Math.PI/180)*2,f=(w,h)=>Math.max(w/(tan*a),h/tan),D=n?f(5.1,8.2):f(9.6,6.1);return{D,n}},qa=new T.Vector3,qb=new T.Vector3,qc=new T.Vector3,qq=new T.Quaternion,qe=new T.Quaternion;
+ const I={get phase(){return phase},get film(){return film?film.u:-1},get dawn(){return film?1-ease(clamp((film.u-film.L+3.6)/3.4,0,1)):0},
+  /* the opening film: low over the sea at sunrise, up over the islands, down to the title */
+  play(){const{D}=titleCam();film={u:0,L:11.4,D,c:new T.CatmullRomCurve3([[30,-236,1.4],[21,-190,1.1],[12,-150,5],[3,-116,19],[-7,-86,25],[-3,S0-D-9,11],[0,S0-D,Y0+2.4]].map(([x,s,y])=>V(x,s,y)),false,'centripetal'),a:new T.CatmullRomCurve3([[-34,-60,7],[-26,-40,9],[-8,0,10],[2,66,3],[0,40,2],[0,S0+8,Y0+2],[0,S0,Y0+(titleCam().n?2.3:1.42)]].map(([x,s,y])=>V(x,s,y)))};show('film');o.sound('sunrise')},
+  endFilm(){if(!film)return;film=null;for(const l of L){l.y=0;l.v=0;l.d=0;l.k0=1;l.m.scale.setScalar(l.k)}t=Math.max(t,3);show('title');o.filmEnd()},get flying(){return phase==='fly'},H,root,show,text,write,pick,paint,L,B,
   /* where Pi stands */
   pi:()=>phase==='name'?{x:cx()+(me.g?-.95:.95),s:S0-.25,y:Y0}:{x:0,s:S0+(phase==='pick'?.25:-.75),y:Y0},
   spinLetter(x,y,cam){let b=null,bd=o.H()*.08;for(const l of L){q.copy(l.m.position);q.y+=.3*l.k;q.project(cam);const d=Math.hypot((q.x*.5+.5)*o.W()-x,(.5-q.y*.5)*o.H()-y);if(d<bd){bd=d;b=l}}if(b){b.spin=1;o.sound('letter',b.i)}return!!b},
   /* leave: the first time the colours go away, then the camera flies to the island */
   start(sad){if(phase==='fly')return;for(const[i,b]of B.entries())b.j=-i*.06;H[me.g].wave=2.4;H[me.g].hop=1.1;fly={sad,L:sad?7.6:3.4,u:0,A:o.AL.I.value.map(v=>v.z),P:o.AL.P.value,from:null};show('fly');o.sound('whoosh');if(calm)fly.L=.05},
-  skip(){if(fly)fly.u=Math.max(fly.u,fly.L)},
+  skip(){if(film)return I.endFilm();if(fly)fly.u=Math.max(fly.u,fly.L)},
   tick(dt,cam){if(dead)return;t+=dt;t1+=dt;const n=o.W()<o.H();if(n!==asp){asp=n;lay()}
-   for(const l of L){const live=t>l.d||calm;if(live&&(l.y>0||l.v)){l.v-=19*dt;l.y+=l.v*dt;if(l.y<=0){l.y=0;l.v=Math.abs(l.v)>1.6?-l.v*.34:0}}if(calm){l.y=0;l.v=0}l.spin=Math.max(0,l.spin-dt*.9);const e=ease(l.spin),far=phase==='title'||phase==='fly';l.m.visible=live&&(far||t1<.6);l.m.position.copy(V(l.x,S0+.5-l.z,Y0+l.b+l.y+Math.sin(t*1.3+l.i*.55)*.05+Math.sin(l.spin*Math.PI)*.35));l.m.rotation.y=(asp?0:-l.x*.05)+e*6.2832}
+   if(film){film.u+=dt;const c=I.cam();fc.position.copy(c.pos);fc.lookAt(c.at);fc.updateMatrixWorld()}
+   for(const l of L){const live=t>l.d||calm;if(live&&(l.y>0||l.v)){l.v-=19*dt;l.y+=l.v*dt;if(l.y<=0){l.y=0;l.v=Math.abs(l.v)>1.6?-l.v*.34:0}}if(calm){l.y=0;l.v=0}l.spin=Math.max(0,l.spin-dt*.9);const e=ease(l.spin),far=phase==='title'||phase==='fly';l.m.visible=live&&(far||t1<.6);l.m.position.copy(V(l.x,S0+.5-l.z,Y0+l.b+l.y+Math.sin(t*1.3+l.i*.55)*.05+Math.sin(l.spin*Math.PI)*.35));l.m.rotation.set(0,(asp?0:-l.x*.05)+e*6.2832,0);
+    /* in the film the letters fly with the camera, then settle over the little island */
+    if(film){const u=film.u-4.1-l.i*.11,cam=fc,g=ease(clamp(u/.9,0,1)),w=ease(clamp((film.u-film.L+2.4)/2.2,0,1));l.m.visible=u>0;if(u>0&&!l.rung){l.rung=1;o.sound('letter',l.i)}qe.copy(l.m.quaternion);qa.copy(l.m.position);qb.set(l.x,l.b-(asp?2.3:1.42)+(asp?0:-.25)+(1-g)*1.6+Math.sin(t*1.3+l.i*.55)*.05,-film.D+l.z).applyQuaternion(cam.quaternion).add(cam.position);l.m.position.copy(qb).lerp(qa,w);l.m.quaternion.copy(cam.quaternion).multiply(qq.setFromAxisAngle(qc.set(0,1,0),(1-g)*3.2)).slerp(qe,w);l.m.scale.setScalar(l.k*Math.max(.01,g))}}
+   if(film){const C=o.words().film,k=film.u<.5?-1:film.u<3.9?0:film.u>5.9&&film.u<8.9?1:-1;if(k!==film.k){film.k=k;$('sub').hidden=k<0;if(k>=0)$('sub').textContent=C[k]}if(film.u>=film.L)I.endFilm()}
    H.forEach((h,g)=>{const on=g===me.g,sel=phase!=='title';h.hop=Math.max(0,h.hop-dt);h.root.position.y=Y0+PH-.02+Math.abs(Math.sin(h.hop*Math.PI/.55))*.22;ring[g].material.emissiveIntensity+=((sel&&on?1.1:.12)-ring[g].material.emissiveIntensity)*Math.min(1,dt*6);h.look.y+=(((g?-1:1)*(phase==='title'?.12:on?0:.45))-h.look.y)*Math.min(1,dt*4);h.look.x+=((phase==='name'&&t1>.6?B.some(b=>b.y>.4)?-.32:.16:0)-h.look.x)*Math.min(1,dt*6);if(phase==='title'&&t1>2.4+g*2.6&&!(h.hi>0)){h.hi=9;h.wave=2.4}h.hi=(h.hi||0)-dt;o.pose(h,0,dt)});
    beam.material.uniforms.k.value+=((phase==='pick'||phase==='name'?1:0)-beam.material.uniforms.k.value)*Math.min(1,dt*5);beam.position.x+=(cx()-beam.position.x)*Math.min(1,dt*9);
    ball.forEach((b,i)=>{const w=phase==='pick'?1:0,k=clamp(b.m.scale.x+(w?1:-1)*dt*3.4,.001,1);b.p=Math.max(0,b.p-dt*2);b.m.visible=k>.01;b.m.scale.setScalar(k);b.r.visible=!!w&&k>.9&&i===me.c;b.m.position.copy(V(b.x,S0-1.45+Math.abs(b.x)*.12,Y0+.36+Math.sin(t*2+i)*.035+Math.sin(b.p*Math.PI)*.4));b.r.position.copy(b.m.position);b.r.lookAt(cam.position);b.r.scale.setScalar(1+b.p*.5)});
@@ -62,6 +71,7 @@ function make(o){
    if(phase==='pick'){for(const g of[0,1])put(hot[g],g?PX:-PX,S0,Y0+1.15,cam);cols.forEach((c,i)=>put(c,ball[i].x,S0-1.45,Y0+.36,cam))}},
   /* camera for this moment: place, target, shift up in pixels */
   cam(){const W=o.W(),HH=o.H(),n=W<HH,a=W/HH,vv=window.visualViewport,vis=phase==='name'&&vv?Math.min(HH,vv.height+vv.offsetTop):HH,tan=Math.tan(25*Math.PI/180)*2,f=(w,h,vh)=>Math.max(w/(tan*a),h/(tan*(vh/HH)));
+   if(film){const u=clamp(film.u/film.L,0,1),e=u<.12?u*u/.24*1.0:(u-.06),q=clamp(e/.94,0,1),z=q>.72?.72+.28*(1-Math.pow(1-(q-.72)/.28,1.9)*1):q;return{pos:film.c.getPoint(Math.min(1,z)),at:film.a.getPoint(Math.min(1,z)),off:0,cut:true}}
    if(phase==='title'){const D=n?f(5.1,8.2,HH):f(9.6,6.1,HH),s=calm?0:Math.sin(t*.16)*.09;return{pos:V(Math.sin(s)*D,S0-Math.cos(s)*D,Y0+(n?2.6:2.2)),at:V(0,S0,Y0+(n?2.3:1.42)),off:0}}
    if(phase==='pick'){const D=f(n?3.3:4.2,HH<521?4:3.5,HH)+.4,x=(me.g?1:-1)*(n?0:.22);return{pos:V(x*.4,S0-D-.4,Y0+1.65),at:V(x,S0,Y0+(n?1.02:.92)),off:0}}
    if(phase==='name'){const c=cx(),w=Math.max(n?2.7:3.4,(B.length+2)*STEP),D=f(w,3.2,vis-(HH-vis>120?96:0))+1.2;return{pos:V(c+.25,S0-1-D,Y0+1.75),at:V(c,S0-.7,Y0+.86),off:(HH-vis)/2+(HH-vis>120?30:0)}}

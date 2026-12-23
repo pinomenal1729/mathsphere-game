@@ -10,6 +10,7 @@ A 3D maths world for classes 9 to 12, by Anupam Nigam.
 - 21 maths wonders that you can touch and change.
 - 11 great mathematicians, each with 3 questions and a card to win.
 - 3 more worlds: Night City (trigonometry), Space (vectors) and Carnival (probability).
+- 8 small experiments beside the mathematicians, such as Newton's prism and Euler's seven bridges.
 - An equation garden: type `cos(4θ)` and a flower with 8 petals grows.
 - Pi, a guide who gives hints. Voices in English and Hindi.
 
@@ -18,7 +19,8 @@ It works in a browser on a phone or a laptop. There is nothing to install and no
 ## Files
 
 - `index.html` and the `.js` files beside it are the game. `voice/` holds the spoken lines.
-- `intro.js` is the opening: the 3D title, choosing a player and the name blocks.
+- `toys.js` holds the small experiments. `CHANGELOG.md` lists what changed, what was tested and the known limits.
+- `intro.js` is the opening: the film, the 3D title, choosing a player and the name blocks.
 - Change `game.js` directly. The scripts in `source/make-people` built its first versions and are kept only for history.
 - `source/old-versions/` holds earlier versions. `v3-race/` is the two-player race.
 

@@ -79,15 +79,29 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 @media(min-width:900px) and (min-height:521px){#panel,#lab,#quiz,#host,#gard{left:auto;right:24px;bottom:50%;transform:translateY(50%);width:410px}}
 @media(max-width:480px){#gard{gap:6px;padding:10px 14px 12px}#gard:focus-within #gx{display:none}#gk{grid-template-columns:repeat(6,1fr)!important}#gc button{width:40px;min-height:40px}h1{font-size:40px}body{font-size:17px}#goal{font-size:14px;padding:8px 10px}#goal i{margin-right:6px}#top{gap:6px;padding:10px 8px}#top button{padding:4px 9px;font-size:15px}#tip{font-size:16px}#info{font-size:16px;top:62px;padding:10px 14px 12px}h2{font-size:22px}.dial button{min-height:52px}#hp{font-size:19px}#qq,#lr{font-size:18px}#cg{grid-template-columns:repeat(3,1fr)}#cg b{font-size:14px}}
 @media(max-height:520px){.card{gap:6px;padding:10px 14px}.dial button{min-height:46px}.num{font-size:30px}h2{font-size:20px}#panel,#lab,#quiz,#host,#gard{left:auto;right:10px;transform:none;width:min(380px,48%);font-size:16px}#hp,#qq{font-size:18px}#qo button{min-height:44px}#stick{width:104px;height:104px}#info{font-size:15px;width:min(640px,64%)}#info.chat{left:auto;right:10px;transform:none;width:min(380px,48%)}#gard:focus-within #gx{display:none}#gk{grid-template-columns:repeat(6,1fr)!important}#gk button{min-height:40px}#gi{min-height:44px}#gc button{width:40px;min-height:40px}body:has(#gard:not([hidden])) #toast{left:25%;bottom:14px;max-width:46%;z-index:5}}
+#set{font-size:20px!important;width:46px;padding:0!important}#dirb{background:rgba(58,20,32,.62);color:#fff;pointer-events:none!important;margin-right:auto;font-variant-numeric:tabular-nums}#dirb i{display:inline-block;font-style:normal;margin-right:8px;color:var(--sun)}
+#skp{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:4;background:rgba(58,20,32,.72);color:#fff;border:2px solid #fff}
+#sub{position:fixed;left:50%;bottom:max(84px,14vh);transform:translateX(-50%);z-index:3;width:max-content;max-width:calc(100% - 32px);background:rgba(58,20,32,.74);color:#fff;border-radius:14px;padding:8px 18px;font-size:20px;text-align:center;text-wrap:balance}
+#pr{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;background:var(--paper);box-shadow:inset 0 0 0 3px var(--sun);min-height:52px;font-size:19px;animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translate(-50%,14px)}}
+#info,.card{animation:fade .22s ease-out}@keyframes fade{from{opacity:0}}
+#setc .opt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#setc .opt>span{min-width:92px;font-weight:700}#setc .opt button{background:#f0dfc2;min-height:44px;font-size:16px;padding:4px 14px}#setc button[aria-pressed=true]{background:var(--ink);color:#fff}#setc input{flex:1;accent-color:var(--red);min-height:32px}.seg{display:flex;gap:4px}#s_n,#s_k{font-size:15px;color:#7a4a35}#home{background:#f0dfc2}
+.o2{display:block;margin-top:6px;font-size:.88em;color:#7a4a35}
+body.clean #goal,body.clean #cb,body.clean #lang,body.clean #labels,body.clean #tip{display:none!important}body.clean #stick{opacity:.45}body.clean #top button:not(#dirb){background:rgba(255,250,240,.8)}
+@media(min-aspect-ratio:1/1){#ib.low{top:auto;bottom:124px;left:16px;transform:none;animation:none;max-width:min(300px,27%)}#ib.low #iq{font-size:18px}}
+#beg{margin-top:6px}@media(max-height:520px){#pr{bottom:14px}#sub{bottom:60px;font-size:17px}#setc .opt{gap:6px}}
+@media(max-width:480px){#pr{left:158px;right:12px;transform:none;animation:none;line-height:1.2}#set{width:42px}}@media(prefers-reduced-motion:reduce){#pr,#info,.card{animation:none}}
+#pr:not([hidden])~#tip{display:none}#toast.fact:not([hidden])~#tip{display:none}#toast.fact{white-space:pre-line;z-index:3;bottom:auto;top:74px;max-width:min(560px,calc(100% - 24px));text-align:left;box-shadow:inset 0 0 0 3px var(--sun);padding:12px 18px}
 </style>
 </head>
 <body>
-<div id="load"><div class="lt" aria-hidden="true"><b style="--i:0">M</b><b style="--i:1">A</b><b style="--i:2">T</b><b style="--i:3">H</b><b style="--i:4">S</b><b style="--i:5">P</b><b style="--i:6">H</b><b style="--i:7">E</b><b style="--i:8">R</b><b style="--i:9">E</b></div><div class="lp"><i></i></div><p id="ld" aria-hidden="true">3.</p><p id="lw" role="status"></p></div>
-<script>{const D='3.14159265358979323846',l=(()=>{try{return localStorage.getItem('ganit-lang')==='hi'}catch(e){}})(),F=l?['π के अंक कभी ख़त्म नहीं होते। अब तक आए अंक यहाँ देखो।','दुनिया बन रही है…']:['The digits of π never end. Watch them grow while your world is made.',''];document.getElementById('lw').textContent=F[0];window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.getElementById('ld').textContent=D.slice(0,2+Math.round(k*18))}}</script>
+<div id="load"><div class="lt" aria-hidden="true"><b style="--i:0">M</b><b style="--i:1">A</b><b style="--i:2">T</b><b style="--i:3">H</b><b style="--i:4">S</b><b style="--i:5">P</b><b style="--i:6">H</b><b style="--i:7">E</b><b style="--i:8">R</b><b style="--i:9">E</b></div><div class="lp"><i></i></div><p id="ld" aria-hidden="true">3.</p><p id="lw" role="status"></p><button id="beg" class="play" hidden></button></div>
+<script>{const D='3.14159265358979323846',l=(()=>{try{return localStorage.getItem('ganit-lang')==='hi'}catch(e){}})(),F=l?['π के अंक कभी ख़त्म नहीं होते। अब तक आए अंक यहाँ देखो।','दुनिया बन रही है…']:['The digits of π never end. Watch them grow while your world is made.',''];document.getElementById('lw').textContent=F[0];/* if a file does not arrive, say so and offer to try again */window.LFAIL=m=>{const e=document.getElementById('lw'),b=document.getElementById('beg');if(!document.getElementById('load')||window.STARTED)return;e.textContent=m||(l?'दुनिया पूरी नहीं आई। इंटरनेट देखो और फिर कोशिश करो।':'The world did not arrive. Check your internet and try again.');b.hidden=false;b.textContent=l?'फिर कोशिश करो':'Try again';b.onclick=()=>location.reload()};addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT'&&!/voice\//.test(e.target.src)||e.message&&!window.STARTED&&/\.js/.test(e.filename||''))LFAIL()},true);{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))setTimeout(()=>LFAIL(l?'इस ब्राउज़र में 3D नहीं चलता। Chrome में खोलो।':'This browser cannot show 3D. Please open the game in Chrome.'),0)}
+window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.getElementById('ld').textContent=D.slice(0,2+Math.round(k*18))}}</script>
 <canvas id="view" aria-label="3D maths world"></canvas>
 <div id="labels"></div>
 <div id="top"><div id="goal" hidden><i></i><span id="goalt"></span></div>
-<button id="mp" hidden></button><button id="cb" hidden></button><button id="snd" hidden></button><button id="lang">हिंदी</button></div>
+<button id="mp" hidden></button><button id="cb" hidden></button><button id="dirb" hidden></button><button id="set" hidden></button><button id="lang">हिंदी</button></div>
+<button id="pr" hidden></button><p id="sub" role="status" hidden></p><button id="skp" hidden></button>
 <div id="toast" role="status" hidden></div>
 <section id="info" role="status" hidden><button id="ix" class="shut" aria-label="Close">×</button><h2 id="in"></h2><p id="is"></p><p id="ip"></p><div class="acts"><button id="try"></button><button id="hear" hidden></button></div></section>
 <div id="stick" hidden><div id="knob"></div></div>
@@ -95,7 +109,7 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 <section id="start"><h1 id="t0" class="vh">MATHSPHERE</h1><p id="t1" class="vh">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
 <button id="bk" hidden aria-label="Back">‹</button><div id="ib" hidden><i aria-hidden="true"></i><p id="iq" role="status"></p></div>
 <button id="g0" class="hot" hidden></button><button id="g1" class="hot" hidden></button><div id="cols" hidden></div>
-<div id="s0" class="foot"><button id="go" class="play" disabled>Play</button><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button></div><p id="sm" role="status" hidden></p></div>
+<div id="s0" class="foot"><button id="go" class="play" disabled>Play</button><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button><button id="rep"></button></div><p id="sm" role="status" hidden></p></div>
 <div id="s1" class="foot" hidden><button id="mine" class="play"></button></div>
 <div id="s2" class="foot" hidden><input id="nick" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your name"><button id="ok" class="play"></button></div></section>
 <section id="panel" class="card" hidden><button id="x" class="shut" aria-label="Close">×</button><p id="pc"></p><h2 id="pt"></h2><p id="pq"></p>
@@ -112,6 +126,12 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 <section id="gard" class="card" hidden><button id="gz" class="shut" aria-label="Close">×</button><h2 id="gn"></h2><p id="gq"></p>
 <div><label id="gl" for="gi"></label><input id="gi" type="text" maxlength="48" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"></div><div id="gk"></div>
 <p id="gm" role="status"></p><div id="gs"></div><div id="gx"></div><div class="grow"><div id="gc"></div><button id="gp"></button></div><div id="gf"></div></section>
+<section id="setc" class="card" hidden><button id="sx" class="shut" aria-label="Close">×</button><h2 id="s_t"></h2>
+<div class="opt"><span id="s_g"></span><div id="gfx" class="seg" role="group"><button data-q="auto"></button><button data-q="low"></button><button data-q="high"></button></div></div>
+<label class="opt"><span id="s_v"></span><input id="volr" type="range" min="0" max="100" step="5"></label>
+<div class="opt"><button id="snd"></button><button id="vo2"></button></div>
+<div class="opt"><button id="clean" aria-pressed="false"></button><button id="two" aria-pressed="false"></button><button id="less" aria-pressed="false"></button></div>
+<p id="s_n"></p><div class="acts"><button id="home"></button></div><p id="s_k"></p></section>
 <section id="album" class="card" hidden><button id="cx" class="shut" aria-label="Close">×</button><h2 id="ct"></h2><p id="cn"></p><div id="cg"></div></section>
 <div id="fade" hidden></div>
 <section id="win" class="card" hidden><h2 id="wt"></h2><p id="wd"></p><ul class="learn" id="wl"></ul><p id="wj"></p><div class="two"><button id="stay" class="alt"></button><button id="again" class="main"></button></div></section>
@@ -121,23 +141,24 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 <script src="human.js?v=3"></script>
 <script src="pics.js"></script><script>LOAD(0.73)</script>
 <script src="trees.js"></script><script>LOAD(0.91)</script>
-<script src="nature.js"></script>
+<script src="nature.js?v=4"></script>
 <script src="life.js"></script>
 <script src="objects.js"></script>
+<script src="toys.js?v=4"></script>
 <script src="labs.js"></script>
 <script src="worlds.js"></script>
-<script src="sound.js?v=2"></script>
+<script src="sound.js?v=4"></script>
 <script src="words.js?v=2"></script>
 <script src="lab-words.js"></script>
 <script src="quiz-words.js"></script>
 <script src="fox.js"></script><script>LOAD(0.97)</script>
 <script src="more.js"></script>
-<script src="voices.js"></script>
+<script src="voices.js?v=4"></script>
 <script src="garden.js"></script>
-<script src="pi-words.js?v=2"></script>
-<script src="pi-voice.js?v=2"></script>
+<script src="pi-words.js?v=4"></script>
+<script src="pi-voice.js?v=4"></script>
 <script src="pi.js"></script>
-<script src="intro.js?v=2"></script>
-<script>LOAD(1)</script><script src="game.js?v=3"></script>
+<script src="intro.js?v=4"></script>
+<script>LOAD(1)</script><script src="game.js?v=4"></script>
 </body>
 </html>
