@@ -1,0 +1,1 @@
+module.exports=n=>{let s=n;const f=()=>{s=(s*16807)%2147483647;return s/2147483647};return{f,i:(a,b)=>a+Math.floor(f()*(b-a+1)),p:L=>L[Math.floor(f()*L.length)],s:L=>{L=[...L];for(let i=L.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L}}};
