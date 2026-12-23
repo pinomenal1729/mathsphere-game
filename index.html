@@ -54,37 +54,27 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 #ph{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center}#pf{width:58px;height:62px;background:url(pi-face.png) 0 0/400% 100%}#pf.think{background-position:33.33% 0}#pf.yes{background-position:66.67% 0}#pf.no{background-position:100% 0}
 #ph>div{display:grid;gap:6px;justify-items:start}#pw{background:#f6dfe2;border-radius:12px;padding:8px 12px;line-height:1.32}#pm{background:#7f1735;color:#fff;min-height:44px;font-size:17px}#pm:hover{background:#5f0f27}
 #pb{position:fixed;left:0;top:0;z-index:3;width:max-content;max-width:min(290px,calc(100% - 20px));background:#7f1735;color:#fff;border-radius:16px;padding:9px 14px;line-height:1.3;pointer-events:none}.lb.pi{background:#7f1735;color:#fff}
-#start{padding:20px 22px 22px}
-#start input{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:6px 14px;font-family:inherit;user-select:text;-webkit-user-select:text}
-.pick{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-#cols,#gen{display:flex;gap:10px;align-items:center}
-#cols button{width:42px;min-height:42px;padding:0;border-radius:50%}
-#cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
-.snd2{display:flex;flex-wrap:wrap;gap:8px}#vo,#st{background:#f0dfc2;min-height:44px}#sm{margin:0;font-weight:600}#gen button{background:#f0dfc2}#gen button[aria-pressed=true]{background:var(--ink);color:#fff}
-.learn{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.learn li{background:#ffe3a3;border-radius:12px;padding:5px 12px;font-weight:600}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{width:100%}.two .alt{background:var(--sun);min-height:54px}
-#ml{display:grid;gap:7px}
-#ml button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;background:#fbe8c6;width:100%;padding:8px 14px;line-height:1.25;font-weight:600}
-#ml button:hover{background:var(--sun)}#ml b{font-size:18px;font-weight:800}#ml span{grid-row:2;font-family:Mukta,sans-serif;font-size:15px}#ml i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-family:Mukta,sans-serif;font-size:15px}
-#mw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#mw button{display:grid;gap:2px;text-align:left;align-content:end;min-height:96px;padding:12px 14px;color:#fff;line-height:1.2;background:#1c6f8c linear-gradient(#63b3cf 0 45%,#1c6f8c 45%)}
-#mw .w1{background:#14183a linear-gradient(#14183a 0 40%,#39336e)}#mw .w2{background:#1d0f3a radial-gradient(circle at 82% 26%,#e8b877 0 17px,#1d0f3a 18px)}#mw .w3{background:#a82c22 repeating-linear-gradient(90deg,#c4352c 0 22px,#a82c22 22px 44px)}
-#mw b{font-size:21px;font-weight:800}#mw span{font:600 15px/1.2 Mukta,sans-serif}#mw [aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}#sky{background:#f0dfc2;justify-self:start}
-#hd,#qc{font-size:15px;font-weight:700;color:#7a4a35;margin-top:-6px}#hp{font-size:21px;line-height:1.35;min-height:2.7em}#hg{background:var(--red);color:#fff;flex:1;min-height:54px;font-size:21px}#host .acts button{min-height:54px}
-#qc{margin:0;padding-right:44px}#qs{font-size:24px;line-height:1;color:#a86400;letter-spacing:3px}#qq{font-size:21px;line-height:1.25}#qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}#qo button{padding:6px 8px;background:#fbe8c6;min-height:52px;line-height:1.2}#qo button:hover{background:var(--sun)}#qo .no{background:#f3c9bf;text-decoration:line-through}#qo .yes{background:#7ccfa3;opacity:1}
-#qm,#lk{padding:9px 13px;border-radius:12px;background:#ffe3a3}#qm.ok,#lk{background:#bfe8d2}
-#lab h2{padding-right:44px}.do b{color:var(--red)}#lx{display:grid;gap:4px}#lx label{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-weight:600}#lx b{font-family:"Baloo 2",sans-serif;font-size:20px;line-height:1.3}#lx input{grid-column:1/3;width:100%;height:36px;margin:0;accent-color:var(--red);touch-action:pan-y}#lr{font-size:19px;line-height:1.35;background:#fbe8c6;border-radius:12px;padding:8px 13px}
-#gard{gap:8px}#gard h2{padding-right:44px}#gq{font-size:17px}#gl{display:block;margin-bottom:5px;font-size:15px;font-weight:700;color:#7a4a35}#gi{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:4px 14px;font:800 22px/1.2 "Baloo 2",Mukta,sans-serif;user-select:text;-webkit-user-select:text}
-#gk{display:none;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}#gard:focus-within #gk{display:grid}#gk button{min-height:44px;padding:0;background:#f0dfc2}
-#gm{background:#fbe8c6;border-radius:12px;padding:7px 13px;line-height:1.3}#gm.ok{background:#bfe8d2}#gs{display:grid;gap:2px}#gs label{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:8px}#gs b{font:800 22px/1 "Baloo 2",sans-serif;text-align:center}#gs input{width:100%;height:38px;margin:0;accent-color:var(--red);touch-action:pan-y}
-#gx,#gf{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px}#gx button,#gf button{flex:none;background:#fbe8c6;min-height:44px;padding:3px 12px;font-size:16px}#gf button{border:3px solid;background:#fff}
-.grow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}#gc{display:flex;gap:8px}#gc button{width:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid #d9c3a0}#gc button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}#gp{background:var(--red);color:#fff;flex:1 0 210px;min-height:48px;white-space:nowrap}
-.lb.garden{background:#8d1238;color:#fff}#gmap{background:#ffd1dc}
-#album{width:min(760px,calc(100% - 20px))}#album h2{padding-right:44px}#cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}#cg button{padding:0 0 8px;display:grid;gap:3px;background:#efe3cd;text-align:center;overflow:hidden;line-height:1.15;align-content:start}#cg div{aspect-ratio:1;background:#8f8577 url(cards.jpg) 0 0/1100% 100%;filter:grayscale(1) brightness(.8)}#cg .some div{filter:grayscale(.6)}#cg .won{background:var(--sun)}#cg .won div{filter:none}#cg b{font-size:15px;padding:0 6px;font-weight:800}#cg span{font-size:17px;letter-spacing:2px;color:#7a4300}
-#fade{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#1a1030;color:#fff;font:800 40px "Baloo 2",sans-serif}
-#mo{font-size:14px;line-height:1.35}#mapc h2{padding-right:44px}
-@media(min-width:900px) and (min-height:521px){#start{left:auto;right:6vw;bottom:50%;transform:translateY(50%);width:440px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#start{position:fixed;inset:0;z-index:2;pointer-events:none}#start button,#start input{pointer-events:auto}
+.foot{position:absolute;left:0;right:0;bottom:calc(max(22px,env(safe-area-inset-bottom) + 14px) + var(--kb,0px));display:grid;justify-items:center;gap:12px;padding:0 14px}
+.play{background:var(--sun);color:var(--ink);font-size:28px;min-height:66px;min-width:220px;padding:6px 38px;border-radius:22px;box-shadow:0 7px 0 #b06a00,0 14px 22px rgba(40,10,20,.3);transition:transform .08s,box-shadow .08s}
+.play{white-space:nowrap}.play:hover{background:#ffd55c}.play:active{transform:translateY(6px);box-shadow:0 1px 0 #b06a00,0 4px 8px rgba(40,10,20,.3)}
+#chg{background:var(--ink);color:#fff}.snd2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.snd2 button{font-size:15px;min-height:44px;padding:4px 14px;background:rgba(255,250,240,.86)}#sm{background:var(--paper);border-radius:12px;padding:8px 14px;max-width:460px;font-size:16px;text-align:center}
+#ib{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:54px auto;gap:10px;align-items:center;width:max-content;max-width:min(560px,calc(100% - 24px));background:#7f1735;color:#fff;border-radius:20px;padding:8px 20px 8px 10px;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}#ib i{width:54px;height:58px;background:#fbe9e4 url(pi-face.png) 0 0/400% 100%;border-radius:14px}#iq{font:800 21px/1.25 "Baloo 2",Mukta,sans-serif}
+@keyframes pop{from{transform:translateX(-50%) scale(.7);opacity:0}}
+.hot{position:absolute;width:clamp(120px,22vh,230px);height:clamp(200px,42vh,420px);transform:translate(-50%,-50%);background:none!important;padding:0;border-radius:40px}
+#cols button{position:absolute;width:54px;height:54px;min-height:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);background:none!important}
+#bk{position:absolute;left:12px;top:12px;width:48px;min-height:48px;padding:0;font-size:32px;line-height:1}
+#nick{position:absolute;left:0;right:0;bottom:84px;width:100%;height:130px;opacity:0;border:0;font-size:18px;cursor:text}
+#load{position:fixed;inset:0;z-index:9;display:grid;align-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;color:var(--ink);background:linear-gradient(#7fb4d6,#cfe6ee 55%,#f3e2b8 56%,#ecd29a);transition:opacity .6s}#load.off{opacity:0;pointer-events:none}
+.lt{display:flex;font:800 clamp(44px,11.5vw,120px)/1 "Baloo 2",Mukta,sans-serif;color:var(--sun);text-shadow:0 2px 0 #8c1737,0 4px 0 #8c1737,0 6px 0 #8c1737,0 8px 0 #7a1230,0 14px 18px rgba(60,10,20,.35)}.lt b{animation:hop 1.5s calc(var(--i)*.1s) infinite ease-in-out}
+@keyframes hop{0%,45%,100%{transform:none}20%{transform:translateY(-.24em)}}
+.lp{width:min(420px,78vw);height:18px;border-radius:9px;background:rgba(58,20,32,.22);margin-top:44px;position:relative}.lp::before{content:"";position:absolute;inset:0;border-radius:9px;background:#8c1737;transform-origin:0 50%;transform:scaleX(var(--ld,.02));transition:transform .4s}.lp i{position:absolute;left:calc(var(--ld,.02)*100%);bottom:12px;width:58px;height:62px;margin-left:-29px;background:url(pi-face.png) 66.67% 0/400% 100%;transition:left .4s;animation:roll .7s infinite alternate ease-in-out}
+@keyframes roll{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-5px)}}
+#ld{font:800 24px/1 "Baloo 2",Mukta,sans-serif;font-variant-numeric:tabular-nums;min-height:24px;max-width:92vw;overflow-wrap:anywhere}#lw{max-width:34ch}
+@media(max-width:760px){#ib{top:70px}#bk{top:10px}}
+@media(prefers-reduced-motion:reduce){.lt b,.lp i,#ib{animation:none}}
+@media(max-height:520px){.play{min-height:52px;font-size:22px;min-width:150px;padding:6px 26px}.foot{left:auto;right:max(14px,env(safe-area-inset-right));bottom:calc(20px + var(--kb,0px));gap:12px;justify-items:end;max-width:44%;padding:0}#ib{top:10px;grid-template-columns:44px auto}#ib i{width:44px;height:47px}#iq{font-size:18px}#nick{left:-56vw;width:100vw}.lp{margin-top:36px}}
 @media(min-width:900px) and (min-height:521px){#info.chat{left:auto;right:24px;top:50%;transform:translateY(-50%);width:410px}}
 @media(min-width:900px) and (min-height:521px){#panel,#lab,#quiz,#host,#gard{left:auto;right:24px;bottom:50%;transform:translateY(50%);width:410px}}
 @media(max-width:480px){#gard{gap:6px;padding:10px 14px 12px}#gard:focus-within #gx{display:none}#gk{grid-template-columns:repeat(6,1fr)!important}#gc button{width:40px;min-height:40px}h1{font-size:40px}body{font-size:17px}#goal{font-size:14px;padding:8px 10px}#goal i{margin-right:6px}#top{gap:6px;padding:10px 8px}#top button{padding:4px 9px;font-size:15px}#tip{font-size:16px}#info{font-size:16px;top:62px;padding:10px 14px 12px}h2{font-size:22px}.dial button{min-height:52px}#hp{font-size:19px}#qq,#lr{font-size:18px}#cg{grid-template-columns:repeat(3,1fr)}#cg b{font-size:14px}}
@@ -92,6 +82,8 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 </style>
 </head>
 <body>
+<div id="load"><div class="lt" aria-hidden="true"><b style="--i:0">M</b><b style="--i:1">A</b><b style="--i:2">T</b><b style="--i:3">H</b><b style="--i:4">S</b><b style="--i:5">P</b><b style="--i:6">H</b><b style="--i:7">E</b><b style="--i:8">R</b><b style="--i:9">E</b></div><div class="lp"><i></i></div><p id="ld" aria-hidden="true">3.</p><p id="lw" role="status"></p></div>
+<script>{const D='3.14159265358979323846',l=(()=>{try{return localStorage.getItem('ganit-lang')==='hi'}catch(e){}})(),F=l?['π के अंक कभी ख़त्म नहीं होते। अब तक आए अंक यहाँ देखो।','दुनिया बन रही है…']:['The digits of π never end. Watch them grow while your world is made.',''];document.getElementById('lw').textContent=F[0];window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.getElementById('ld').textContent=D.slice(0,2+Math.round(k*18))}}</script>
 <canvas id="view" aria-label="3D maths world"></canvas>
 <div id="labels"></div>
 <div id="top"><div id="goal" hidden><i></i><span id="goalt"></span></div>
@@ -100,9 +92,12 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 <section id="info" role="status" hidden><button id="ix" class="shut" aria-label="Close">×</button><h2 id="in"></h2><p id="is"></p><p id="ip"></p><div class="acts"><button id="try"></button><button id="hear" hidden></button></div></section>
 <div id="stick" hidden><div id="knob"></div></div>
 <div id="tip" hidden></div>
-<section id="start" class="card"><h1 id="t0">MATHSPHERE</h1><p id="t1">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
-<input id="nick" maxlength="14" autocomplete="off" placeholder="Your name (you can skip this)" aria-label="Your name">
-<div class="pick"><div id="gen"><button id="g0">Boy</button><button id="g1">Girl</button></div><div id="cols"></div></div><div class="snd2"><button id="vo" hidden></button><button id="st"></button></div><p id="sm" role="status" hidden></p><button id="go" class="main" disabled>Making the world…</button></section>
+<section id="start"><h1 id="t0" class="vh">MATHSPHERE</h1><p id="t1" class="vh">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
+<button id="bk" hidden aria-label="Back">‹</button><div id="ib" hidden><i aria-hidden="true"></i><p id="iq" role="status"></p></div>
+<button id="g0" class="hot" hidden></button><button id="g1" class="hot" hidden></button><div id="cols" hidden></div>
+<div id="s0" class="foot"><button id="go" class="play" disabled>Play</button><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button></div><p id="sm" role="status" hidden></p></div>
+<div id="s1" class="foot" hidden><button id="mine" class="play"></button></div>
+<div id="s2" class="foot" hidden><input id="nick" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your name"><button id="ok" class="play"></button></div></section>
 <section id="panel" class="card" hidden><button id="x" class="shut" aria-label="Close">×</button><p id="pc"></p><h2 id="pt"></h2><p id="pq"></p>
 <div id="dials"><div class="dial" id="d0"><button id="l0" aria-label="Less">−</button><div><span class="num" id="n0" aria-live="polite"></span><span class="unit" id="u0"></span></div><button id="m0" aria-label="More">+</button></div>
 <div class="dial" id="d1" hidden><button id="l1" aria-label="Less">−</button><div><span class="num" id="n1" aria-live="polite"></span><span class="unit" id="u1"></span></div><button id="m1" aria-label="More">+</button></div></div>
@@ -120,28 +115,29 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 <section id="album" class="card" hidden><button id="cx" class="shut" aria-label="Close">×</button><h2 id="ct"></h2><p id="cn"></p><div id="cg"></div></section>
 <div id="fade" hidden></div>
 <section id="win" class="card" hidden><h2 id="wt"></h2><p id="wd"></p><ul class="learn" id="wl"></ul><p id="wj"></p><div class="two"><button id="stay" class="alt"></button><button id="again" class="main"></button></div></section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="people.js"></script>
-<script src="bag.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>LOAD(0.09)</script>
+<script src="people.js"></script><script>LOAD(0.5)</script>
+<script src="bag.js"></script><script>LOAD(0.52)</script>
 <script src="human.js"></script>
-<script src="pics.js"></script>
-<script src="trees.js"></script>
+<script src="pics.js"></script><script>LOAD(0.73)</script>
+<script src="trees.js"></script><script>LOAD(0.91)</script>
 <script src="nature.js"></script>
 <script src="life.js"></script>
 <script src="objects.js"></script>
 <script src="labs.js"></script>
 <script src="worlds.js"></script>
-<script src="sound.js"></script>
-<script src="words.js"></script>
+<script src="sound.js?v=2"></script>
+<script src="words.js?v=2"></script>
 <script src="lab-words.js"></script>
 <script src="quiz-words.js"></script>
-<script src="fox.js"></script>
+<script src="fox.js"></script><script>LOAD(0.97)</script>
 <script src="more.js"></script>
 <script src="voices.js"></script>
 <script src="garden.js"></script>
-<script src="pi-words.js"></script>
-<script src="pi-voice.js"></script>
+<script src="pi-words.js?v=2"></script>
+<script src="pi-voice.js?v=2"></script>
 <script src="pi.js"></script>
-<script src="game.js"></script>
+<script src="intro.js?v=2"></script>
+<script>LOAD(1)</script><script src="game.js?v=2"></script>
 </body>
 </html>

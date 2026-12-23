@@ -1,5 +1,6 @@
 /* Pi, the guide: every line it says, in English and Hindi. Lines with a voice are in voice/<language>-pi-<name>.js */
 const PIW={en:{name:'Pi',ask:'Ask Pi for a hint',more:'One more hint',say:'Tap me for help',
+ pick:'Who are you today? Tap a player!',nick:'What is your name? Type it, and look up!',gone:'Oh no! The colours are gone. Solve the puzzles, and bring them back!',
  hello:'Hi! I am Pi. I will walk with you. Tap me when you need help.',
  ok:['Yes! That is right!','Great thinking! You did it!','Perfect! I am so happy!'],no:['Not yet. Look at the numbers again.','So close! Try once more.'],
  who:'Someone on this island has three questions for you. Answer them and win a card!',lab:'Stand near something here and touch it. You can change it and see what happens.',fox:'A number is hidden on this island. Follow the fox!',level:'Walk into the yellow light. A puzzle is waiting there.',garden:'Come to the garden. Write an equation, and a flower will grow from it!',wake:'Look! The island is waking up!',all:'The whole world is awake! Now climb up to the star.',top:'You did every puzzle! Walk up to the star.',
@@ -9,6 +10,7 @@ const PIW={en:{name:'Pi',ask:'Ask Pi for a hint',more:'One more hint',say:'Tap m
  ['Every push adds the same vector. How many times does it fit into the numbers of the station?','Look at the across numbers first, then the up numbers. Both must be right together.','Multiply the first numbers. Multiply the second numbers. The two answers must add up to zero.'],
  ['The chance of red is the red parts divided by all the parts. Find that fraction of the wheel.','Pick a number for the first die. Which number on the second die makes the total? Count every pair.','Choose which coins are heads. Count each different choice one time.']]},
 hi:{name:'पाई',ask:'पाई से मदद लो',more:'एक और मदद',say:'मदद के लिए मुझे छुओ',
+ pick:'आज तुम कौन हो? अपना खिलाड़ी चुनो!',nick:'तुम्हारा नाम क्या है? लिखो, और ऊपर देखो!',gone:'अरे! सारे रंग चले गए। पहेलियाँ हल करो, और रंग वापस लाओ!',
  hello:'नमस्ते! मैं पाई हूँ। मैं तुम्हारे साथ चलूँगा। मदद चाहिए तो मुझे छुओ।',
  ok:['हाँ! बिल्कुल सही!','बहुत बढ़िया सोचा! तुमने कर दिखाया!','शानदार! मैं बहुत खुश हूँ!'],no:['अभी नहीं। संख्याओं को फिर से देखो।','बहुत पास हो! एक बार और कोशिश करो।'],
  who:'इस टापू पर कोई तुमसे तीन सवाल पूछना चाहता है। जवाब दो और कार्ड जीतो!',lab:'यहाँ किसी चीज़ के पास जाओ और उसे छुओ। उसे बदलो और देखो क्या होता है।',fox:'इस टापू पर एक संख्या छिपी है। लोमड़ी के पीछे चलो!',level:'पीली रोशनी में जाओ। वहाँ एक पहेली है।',garden:'बगीचे में आओ। एक समीकरण लिखो, और उससे एक फूल उगेगा!',wake:'देखो! टापू जाग रहा है!',all:'पूरी दुनिया जाग गई! अब तारे तक चढ़ो।',top:'तुमने सारी पहेलियाँ हल कर लीं! अब तारे तक चढ़ो।',
@@ -18,4 +20,4 @@ hi:{name:'पाई',ask:'पाई से मदद लो',more:'एक और
  ['हर धक्का एक ही सदिश जोड़ता है। स्टेशन की संख्याओं में वह कितनी बार आता है?','पहले आगे की संख्याएँ देखो, फिर ऊपर की। दोनों एक साथ सही होनी चाहिए।','पहली संख्याओं को गुणा करो। दूसरी संख्याओं को गुणा करो। दोनों जवाबों का जोड़ शून्य होना चाहिए।'],
  ['लाल की प्रायिकता है, लाल हिस्से भाग सारे हिस्से। पहिये का उतना हिस्सा निकालो।','पहले पासे पर एक संख्या चुनो। दूसरे पासे की कौन सी संख्या जोड़ पूरा करती है? हर जोड़ी गिनो।','चुनो कि कौन से सिक्के चित हैं। हर अलग चुनाव को एक बार गिनो।']]}};
 /* every spoken line: [name of the sound, words] */
-const piLines=l=>{const w=PIW[l],o=[['hello',w.hello]];for(const k of['ok','no','fact'])w[k].forEach((x,i)=>o.push([k+i,x]));for(const k of['who','lab','fox','level','top','garden','wake','all'])o.push([k,w[k]]);w.idea.forEach((a,i)=>a.forEach((x,j)=>o.push(['idea'+i+j,x])));return o};
+const piLines=l=>{const w=PIW[l],o=[['hello',w.hello]];for(const k of['ok','no','fact'])w[k].forEach((x,i)=>o.push([k+i,x]));for(const k of['pick','nick','gone','who','lab','fox','level','top','garden','wake','all'])o.push([k,w[k]]);w.idea.forEach((a,i)=>a.forEach((x,j)=>o.push(['idea'+i+j,x])));return o};

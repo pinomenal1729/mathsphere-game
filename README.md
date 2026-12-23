@@ -4,7 +4,7 @@ A 3D maths world for classes 9 to 12, by Anupam Nigam.
 
 **Play it: https://pinomenal1729.github.io/mathsphere-game/**
 
-![The first island](screenshots/start.jpg)
+![The opening](screenshots/start.jpg)
 
 - 9 islands and 8 puzzles. Each island wakes up when you solve its puzzle.
 - 21 maths wonders that you can touch and change.
@@ -18,8 +18,11 @@ It works in a browser on a phone or a laptop. There is nothing to install and no
 ## Files
 
 - `index.html` and the `.js` files beside it are the game. `voice/` holds the spoken lines.
-- `source/` holds the scripts that build parts of the game. `game.js` and `nature.js` are built, so change `source/make-people/make6.py`, `part-garden.js` and `nat5.py`, not the built files.
+- `intro.js` is the opening: the 3D title, choosing a player and the name blocks.
+- Change `game.js` directly. The scripts in `source/make-people` built its first versions and are kept only for history.
 - `source/old-versions/` holds earlier versions. `v3-race/` is the two-player race.
+
+When you change a `.js` file, raise its `?v=` number in `index.html`, so that players get the new file at once.
 
 To run it on your computer: `python3 -m http.server`, then open http://localhost:8000
 
@@ -30,6 +33,7 @@ To run it on your computer: `python3 -m http.server`, then open http://localhost
 - Trees: EZ-Tree by Daniel Greenheck (MIT)
 - Fox: model by PixelMannen (CC0), rig and animation by tomkranis (CC BY 4.0), glTF by AsoboStudio and scurest (CC BY 4.0), from the Khronos glTF samples
 - Body shapes: MakeHuman base mesh (CC0)
+- Title letters: Baloo 2 (SIL Open Font License 1.1)
 - Computer voices: Kokoro (Apache 2.0)
 
 The mathematicians' faces are guesses, and their speeches were written for this game.
