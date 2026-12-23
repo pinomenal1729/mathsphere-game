@@ -1,5 +1,32 @@
 # Changelog
 
+## 23 December 2026: 2.1, smooth on phones, and an app
+
+**What is new**
+
+- **A light picture for phones.** The same islands, people and weather with much cheaper light. Auto uses it on every phone and tablet. The game lowers or raises the picture by itself, step by step.
+- **No stops at a new island.** Everything is made ready behind the loading page, so the first load takes a little longer.
+- **An Install app button** on the opening, a Pi icon, and playing without internet after the first visit.
+- **An Android app** (`download/MathSphere.apk`): full screen, the whole game and all voices inside, the Back button works, the certificate goes to Pictures / MathSphere. It asks for no permission except internet.
+- The 3D engine and the fonts now come with the game, not from other sites.
+
+**Numbers** (test computer without a graphics card, so only the comparison counts)
+
+| | before | now |
+|---|---|---|
+| Work for one picture, island 1 | about 1000 ms | about 300 ms |
+| Work for one picture, island 5 | 775 ms | 169 ms, 115 ms at the lowest step |
+| Triangles, islands 1 and 5 | 655,000 and 643,000 | 327,000 and 274,000 |
+| Longest stop at a new island | 0.7 to 5 s | none seen |
+
+**Tested in a test browser:** all 9 islands on phone sizes, English and Hindi, 2 on a laptop size; points and clock rules, the Hall, touch, 29 experiments, card questions, hidden numbers, settings, opening, no internet. The Android part ran in Robolectric (a test copy of Android 14): start, files, leaving and coming back, Back, saving the certificate.
+
+**Known limits**
+
+- Not tried on a real phone yet, neither the page nor the app. How smooth it is there is not proven.
+- The app file does not update by itself. The page does.
+- Medium and High use the full picture and can be slow on phones.
+
 ## 23 December 2026: MathSphere 2.0, The Mathematical Adventure
 
 **What is new**

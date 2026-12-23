@@ -4,6 +4,8 @@ A 3D maths adventure for classes 9 to 12, by Anupam Nigam.
 
 **Play it: https://pinomenal1729.github.io/mathsphere-game/**
 
+**Android app: [MathSphere.apk](https://pinomenal1729.github.io/mathsphere-game/download/MathSphere.apk)** (10 MB, Android 7 or newer, plays without internet)
+
 ![The opening](screenshots/start.jpg)
 
 One world, nine islands. Each island teaches one idea and ends with a gate you open by using it.
@@ -35,7 +37,16 @@ Discover, Predict, Experiment, Understand, Practise, Challenge, Reward.
 
 There are also 29 maths objects to change with your hands, 11 mathematicians with questions and cards, small things to touch beside them, 9 hidden numbers with a fox, an equation garden, a balloon ride, and Pi, the guide. Everything is in English and Hindi. The sky can be day, sunset, night or rain (Settings); it changes only the look.
 
-It works in a browser on a phone or a laptop. There is nothing to install and no account. Progress is saved only in that browser. No personal information is sent anywhere.
+It works in a browser on a phone or a laptop. There is no account, and nothing has to be installed. Progress is saved only in that browser. No personal information is sent anywhere.
+
+## Install it
+
+- **From the page:** open the play link in Chrome and press **Install app** at the top left. On an iPhone use Safari, Share, Add to Home Screen. The page also opens without internet after the first visit. It updates by itself.
+- **The Android app file:** open `MathSphere.apk` on the phone. Android asks once to allow apps from this source, and Play Protect may say that it does not know the maker, because the app is not from a store. It does not update by itself: install a newer file over the old one, and the progress stays.
+
+## Light picture for phones
+
+Phones start with a light picture (`light.js`): the same world with cheaper light, fewer leaves far away and fewer pixels. It watches the speed and goes one step down or up by itself. Settings: Auto, Low, Medium, High. Medium and High switch the full picture on, and the page opens again.
 
 ## Files
 
@@ -46,6 +57,8 @@ It works in a browser on a phone or a laptop. There is nothing to install and no
   - `save.js`: saving, and moving old saves to the new form. `quest.js`: the lesson and challenge card.
   - `map.js`, `passport.js`, `weather.js`, `figures.js`, `island-labs.js` (new experiments), `words-2.js` (English and Hindi), `quest.css`.
 - `intro.js` is the opening. `toys.js` holds the small things beside the mathematicians.
+- `light.js` is the light picture. `install.js` is the Install button, `sw.js` keeps the game for playing without internet, `manifest.webmanifest` and `app/` are the name, icons and pictures for installing. `lib/` holds the 3D engine and the fonts.
+- `android/` is the Android app: `Main.java` shows the game files that are packed inside the app. `android/build.sh` builds it and says what it needs. Raise `versionCode` in `AndroidManifest.xml` for every new file. The signing key is not here. **Keep it safe and private: without it phones refuse every later update.**
 - `source/make-voices` makes the voices. `source/make-people/people.py` makes `people.js`; the other scripts there are history.
 - `source/old-versions/` holds earlier versions: `v3-race/` is the two-player race, `worlds/` the old Night City, Space and Carnival.
 - `CHANGELOG.md` lists what changed, what was tested and the known limits.
@@ -66,7 +79,7 @@ To run it on your computer: `python3 -m http.server`, then open http://localhost
 - Trees: EZ-Tree by Daniel Greenheck (MIT)
 - Fox: model by PixelMannen (CC0), rig and animation by tomkranis (CC BY 4.0), glTF by AsoboStudio and scurest (CC BY 4.0), from the Khronos glTF samples
 - Body shapes: MakeHuman base mesh (CC0)
-- Title letters: Baloo 2 (SIL Open Font License 1.1)
+- Letters: Baloo 2 and Mukta by Ek Type (SIL Open Font License 1.1)
 - Computer voices: Kokoro (Apache 2.0)
 
 The people are artistic reconstructions: the mathematicians' faces are guesses, and their speeches were written for this game.

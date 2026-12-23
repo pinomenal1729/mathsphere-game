@@ -214,7 +214,7 @@ let lip=null;const CPS=()=>lang==='hi'?12.5:14.5,OPEN={a:1,e:.6,i:.42,o:.85,u:.5
 function caption(el,c){const s=c.match(/(?:[^.!?।]|[.!?।](?=[^\s.!?।”"]))+[.!?।]*[”"]?\s*/g)||[c],o=[];for(const x of s)o.push(x.trim());$(el).replaceChildren(...o.map((x,i)=>{const e=document.createElement('span');e.textContent=x+(i<o.length-1?' ':'');return e}));lip={el,s:o,i:0,ms:0,go:true};mark()}
 /* the same words in the other language, under the first ones */
 function second(el,f){if(!both)return;const a=t;t=WORDS[lang==='en'?'hi':'en'];let c='';try{c=f()}catch(e){}t=a;if(!c)return;const s=document.createElement('span');s.className='o2';s.lang=lang==='en'?'hi':'en';s.textContent=c;$(el).append(s)}
-function mark(){if(!lip)return;[...$(lip.el).children].forEach((e,k)=>e.className!=='o2'&&e.classList.toggle('on',k===lip.i&&talkT>0))}
+function mark(){const at=lip&&$(lip.el);if(!at)return;[...at.children].forEach((e,k)=>e.className!=='o2'&&e.classList.toggle('on',k===lip.i&&talkT>0))}
 function lips(dt){if(!lip||talkT<=0){if(lip&&!lip.off){lip.off=1;mark()}return 0}if(!lip.go)return 0;const f=(c,x)=>OPEN[(c[x]||'.').toLowerCase()]??.28;
  if(clip&&lip.at){const s=clip.time(),A=lip.at;let i=0;while(i<A.length-1&&s>=A[i+1][0]-.05)i++;if(i!==lip.i){lip.i=i;mark()}const c=lip.s[i]||'',u=(s-A[i][0])/(A[i][1]-A[i][0]);if(u<0||u>1)return 0;const k=u*c.length,a=Math.floor(k);return Math.min(1,clip.level(s)*(.35+.8*mix(f(c,a),f(c,a+1),k-a)))}
  lip.ms+=dt*1000;const c=lip.s[lip.i]||'',k=lip.ms/1000*CPS()*.98;if(k>c.length+4&&lip.i<lip.s.length-1){lip.i++;lip.ms=0;mark()}if(k>=c.length)return 0;const a=Math.floor(k);return mix(f(c,a),f(c,a+1),k-a)}
@@ -601,6 +601,8 @@ for(const l of LV)if(l.tick&&Math.abs(l.e-me.s)<90)l.tick(clock);
  if(!cam.pos){cam.pos=pos;cam.at=at}else{cam.pos.lerp(pos,k);cam.at.lerp(at,k)}cam.off+=(off-cam.off)*Math.min(1,k*1.2);cam.sx=(cam.sx||0)+(cam.ox-(cam.sx||0))*k;
  eye.position.copy(cam.pos);eye.lookAt(cam.at);eye.setViewOffset(W,H,cam.sx,cam.off,W,H);eye.updateMatrixWorld();SK.dome.position.copy(eye.position);SW.o.position.x=eye.position.x;SW.o.position.z=eye.position.z;
  const c=view?V(0,cs,view.y0+2):V(me.x+Math.sin(cam.yaw)*7,me.s+Math.cos(cam.yaw)*7,me.y),ts=LITE?4:38/2048*2;c.x=Math.round(c.x/ts)*ts;c.z=Math.round(c.z/ts)*ts;sun.target.position.copy(c);sun.position.copy(c).addScaledVector((intro?intro.dawn:0)>0?bv.copy(Nature.SUN).lerp(DD,intro.dawn).normalize():Nature.SUN,60);names()}
+/* the Back button of the Android app: closes what is open. false: nothing was open */
+window.mathBack=()=>{if(mode==='free'||mode==='win'||mode==='intro'&&intro.phase!=='film')return false;if(mode==='puzzle'||mode==='done')$('x').click();else document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true};
 let last=0,stop=TEST;
 function frame(n){if(stop)return;requestAnimationFrame(frame);const raw=(n-last)/1000||.016,dt=Math.min(.05,raw);last=n;size();if(LITE){if(clock>2)pace(raw)}else if(clock>3&&!document.hidden){slow=clamp(slow+(raw>.034?1:-1.2),0,80);fast=raw<.02?fast+1:0;if(slow>=80){slow=0;worse()}else if(fast>720){fast=0;better()}}tick(dt);if(LITE)calmShadow();else ren.shadowMap.needsUpdate=Q<1||fr++%(Q<2?2:Q<3?3:5)===0;ren.render(scene,eye)}
 /* phones: the shadow picture is drawn again only when the player has walked some metres, or while things move in an experiment */

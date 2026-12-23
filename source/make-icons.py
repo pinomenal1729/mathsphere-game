@@ -17,4 +17,4 @@ def make(size,part,bg=True,round_=0):
         m=Image.new('L',(n*2,n*2),0);ImageDraw.Draw(m).rounded_rectangle((0,0,n*2-1,n*2-1),int(n*2*round_),fill=255);im.putalpha(m.resize((n,n),Image.LANCZOS))
     return im.resize((size,size),Image.LANCZOS)
 make(192,.84,round_=.22).save(out+'/icon-192.png');make(512,.84,round_=.22).save(out+'/icon-512.png');make(512,.62).convert('RGB').save(out+'/icon-full-512.png');make(180,.8).convert('RGB').save(out+'/icon-apple.png')
-make(432,.55,bg=False).save(out+'/android-front.png');B.resize((432,432),Image.LANCZOS).convert('RGB').save(out+'/android-back.png')
+A=out+'/../android/res/drawable-nodpi';make(432,.55,bg=False).save(A+'/front.png');B.resize((432,432),Image.LANCZOS).convert('RGB').save(A+'/back.png')

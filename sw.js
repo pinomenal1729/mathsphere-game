@@ -7,6 +7,8 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.o
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('mathsphere-')&&k!==V)await caches.delete(k);await self.clients.claim()})()));
 const keep=async(q,r)=>{if(r.ok&&r.status===200){const c=await caches.open(V);/* an old version of the same file is not needed any more */if(new URL(q.url).search)for(const k of await c.keys(q,{ignoreSearch:true}))if(k.url!==q.url)await c.delete(k);await c.put(q,r)}};
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.startsWith(HERE))return;
+ /* the Android file and other pages are not part of the game */
+ const at=q.url.slice(HERE.length).split(/[?#]/)[0];if(at.startsWith('download/')||q.mode==='navigate'&&at&&at!=='index.html')return;
  e.respondWith((async()=>{const c=await caches.open(V);
   /* the page: the newest one, and the saved one when the internet is slow or away */
   if(q.mode==='navigate'){const net=fetch(q).then(r=>{if(r.ok)e.waitUntil(c.put('./',r.clone()));return r}),old=await c.match('./');if(!old)return net;return Promise.race([net.catch(()=>old),new Promise(y=>setTimeout(()=>y(old),4000))])}

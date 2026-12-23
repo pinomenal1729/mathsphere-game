@@ -1,7 +1,11 @@
 await p.evaluate(()=>{Save.S.step[0]={d:1,p:1}});
 // settings, clean view, prompts
 await p.evaluate(()=>{ganit.enter();ganit.shutHost();ganit.go(1)});await p.click('#set');await go(.2);await shot('set');
-for(const q of['low','mid','high','auto']){await p.click('[data-q='+q+']');console.log(q,await p.evaluate(()=>[ganit.gfx,ganit.Q]+''))}
+const wasX=await p.evaluate(()=>Save.S.xp);
+const pick=async q=>{const was=await p.evaluate(()=>LITE);const full=q==='mid'||q==='high';const re=was===full;
+ if(re){await Promise.all([p.waitForEvent('load',{timeout:30000}),p.click('[data-q='+q+']')]);await p.waitForFunction(()=>window.ganit&&ganit.mode==='intro',null,{timeout:60000});await p.evaluate(()=>{ganit.enter();ganit.shutHost();ganit.go(1)});await p.click('#set')}else await p.click('[data-q='+q+']');
+ console.log(q,'reload',re,await p.evaluate(()=>[ganit.gfx,LITE,Save.S.xp]+''))};
+for(const q of (process.env.QS||'low,mid,auto').split(','))await pick(q);
 await p.click('#two');await p.click('#clean');await p.keyboard.press('Escape');await go(.3);console.log('closed',await p.evaluate(()=>ganit.mode));
 await p.evaluate(()=>{const s=ganit.spots.find(s=>s.id==='euclid');ganit.travel(s.i);ganit.me.x=s.x-Math.sign(s.x)*2;ganit.me.s=s.s-1.4;ganit.go(1.5)});await shot('clean');
 console.log('prompt',await p.evaluate(()=>[document.getElementById('pr').hidden,document.getElementById('pr').textContent,document.getElementById('info').hidden]+''));
