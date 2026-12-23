@@ -65,7 +65,12 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 .hot{position:absolute;width:clamp(120px,22vh,230px);height:clamp(200px,42vh,420px);transform:translate(-50%,-50%);background:none!important;padding:0;border-radius:40px}
 #cols button{position:absolute;width:54px;height:54px;min-height:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);background:none!important}
 #bk{position:absolute;left:12px;top:12px;width:48px;min-height:48px;padding:0;font-size:32px;line-height:1}
-#nick{position:absolute;left:0;right:0;bottom:84px;width:100%;height:130px;opacity:0;border:0;font-size:18px;cursor:text}
+#nick{width:min(330px,100%);height:58px;border:3px solid #fff;border-radius:18px;background:rgba(255,250,240,.94);color:var(--ink);font:800 23px/1.2 "Baloo 2",Mukta,sans-serif;text-align:center;padding:0 16px;cursor:text;caret-color:#c8321f;-webkit-user-select:text;user-select:text;box-shadow:0 6px 18px rgba(40,10,20,.22);transition:border-color .2s,box-shadow .2s,background .2s}
+#nick::placeholder{color:#8a6a5c;opacity:1;font-weight:600}#nick:hover{border-color:#ffdf8f}#nick:focus{outline:0;border-color:var(--sun);background:#fffaf0;box-shadow:0 0 0 5px rgba(255,198,41,.42),0 6px 18px rgba(40,10,20,.22)}
+#tag{font:600 18px/1.3 Mukta,system-ui,sans-serif;color:var(--ink);text-align:center;text-wrap:balance;text-shadow:0 0 8px rgba(255,250,240,.9),0 0 3px rgba(255,250,240,.8);margin-top:2px}
+#start>.foot{animation:rise .38s ease-out}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.snd2 button{white-space:nowrap}
+body.kb #s2{grid-template-columns:minmax(0,1fr) auto;bottom:calc(var(--kb,0px) + 10px);left:0;right:0;max-width:560px;margin:auto;padding:0 12px;gap:10px;align-items:center}body.kb #nick{width:100%;height:52px;font-size:20px}body.kb #ok{min-height:52px;min-width:0;font-size:20px;padding:4px 20px;border-radius:18px;box-shadow:0 4px 0 #b06a00}body.tight #ib{display:none}
 #load{position:fixed;inset:0;z-index:9;display:grid;align-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;color:var(--ink);background:linear-gradient(#7fb4d6,#cfe6ee 55%,#f3e2b8 56%,#ecd29a);transition:opacity .6s}#load.off{opacity:0;pointer-events:none}
 .lt{display:flex;font:800 clamp(44px,11.5vw,120px)/1 "Baloo 2",Mukta,sans-serif;color:var(--sun);text-shadow:0 2px 0 #8c1737,0 4px 0 #8c1737,0 6px 0 #8c1737,0 8px 0 #7a1230,0 14px 18px rgba(60,10,20,.35)}.lt b{animation:hop 1.5s calc(var(--i)*.1s) infinite ease-in-out}
 @keyframes hop{0%,45%,100%{transform:none}20%{transform:translateY(-.24em)}}
@@ -73,8 +78,8 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 @keyframes roll{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-5px)}}
 #ld{font:800 24px/1 "Baloo 2",Mukta,sans-serif;font-variant-numeric:tabular-nums;min-height:24px;max-width:92vw;overflow-wrap:anywhere}#lw{max-width:34ch}
 @media(max-width:760px){#ib{top:70px}#bk{top:10px}}
-@media(prefers-reduced-motion:reduce){.lt b,.lp i,#ib{animation:none}}
-@media(max-height:520px){.play{min-height:52px;font-size:22px;min-width:150px;padding:6px 26px}.foot{left:auto;right:max(14px,env(safe-area-inset-right));bottom:calc(20px + var(--kb,0px));gap:12px;justify-items:end;max-width:44%;padding:0}#ib{top:10px;grid-template-columns:44px auto}#ib i{width:44px;height:47px}#iq{font-size:18px}#nick{left:-56vw;width:100vw}.lp{margin-top:36px}}
+@media(prefers-reduced-motion:reduce){.lt b,.lp i,#ib,#start>.foot{animation:none}}
+@media(max-height:520px){.play{min-height:52px;font-size:22px;min-width:150px;padding:6px 26px}.foot{left:auto;right:max(14px,env(safe-area-inset-right));bottom:calc(20px + var(--kb,0px));gap:12px;justify-items:end;max-width:44%;padding:0}#ib{top:10px;grid-template-columns:44px auto}#ib i{width:44px;height:47px}#iq{font-size:18px}.lp{margin-top:36px}}
 @media(min-width:900px) and (min-height:521px){#info.chat{left:auto;right:24px;top:50%;transform:translateY(-50%);width:410px}}
 @media(min-width:900px) and (min-height:521px){#panel,#lab,#quiz,#host,#gard{left:auto;right:24px;bottom:50%;transform:translateY(50%);width:410px}}
 @media(max-width:480px){#gard{gap:6px;padding:10px 14px 12px}#gard:focus-within #gx{display:none}#gk{grid-template-columns:repeat(6,1fr)!important}#gc button{width:40px;min-height:40px}h1{font-size:40px}body{font-size:17px}#goal{font-size:14px;padding:8px 10px}#goal i{margin-right:6px}#top{gap:6px;padding:10px 8px}#top button{padding:4px 9px;font-size:15px}#tip{font-size:16px}#info{font-size:16px;top:62px;padding:10px 14px 12px}h2{font-size:22px}.dial button{min-height:52px}#hp{font-size:19px}#qq,#lr{font-size:18px}#cg{grid-template-columns:repeat(3,1fr)}#cg b{font-size:14px}}
@@ -88,9 +93,10 @@ b.a{color:var(--across)}b.u{color:var(--up)}
 .o2{display:block;margin-top:6px;font-size:.88em;color:#7a4a35}
 body.clean #goal,body.clean #cb,body.clean #lang,body.clean #labels,body.clean #tip{display:none!important}body.clean #stick{opacity:.45}body.clean #top button:not(#dirb){background:rgba(255,250,240,.8)}
 @media(min-aspect-ratio:1/1){#ib.low{top:auto;bottom:124px;left:16px;transform:none;animation:none;max-width:min(300px,27%)}#ib.low #iq{font-size:18px}}
-#beg{margin-top:6px}@media(max-height:520px){#pr{bottom:14px}#sub{bottom:60px;font-size:17px}#setc .opt{gap:6px}}
-@media(max-width:480px){#pr{left:158px;right:12px;transform:none;animation:none;line-height:1.2}#set{width:42px}}@media(prefers-reduced-motion:reduce){#pr,#info,.card{animation:none}}
+#beg{margin-top:6px}@media(max-height:520px){#tag{font-size:16px}#s0{justify-items:center;gap:9px}.snd2{gap:6px;flex-wrap:nowrap}.snd2 button{font-size:14px;padding:4px 10px}#s2{grid-template-columns:minmax(0,1fr) auto;left:0;right:0;bottom:calc(var(--kb,0px) + 12px);max-width:520px;margin:auto;padding:0 12px;gap:10px;align-items:center}#nick{height:52px;font-size:20px;width:100%}#ok{min-width:0;min-height:52px;font-size:20px;padding:4px 22px}#pr{bottom:14px}#sub{bottom:60px;font-size:17px}#setc .opt{gap:6px}}
+@media(max-width:480px){#tag{font-size:17px}.snd2{gap:6px;flex-wrap:nowrap}.snd2 button{font-size:14px;padding:4px 10px}#pr{left:158px;right:12px;transform:none;animation:none;line-height:1.2}#set{width:42px}}@media(prefers-reduced-motion:reduce){#pr,#info,.card{animation:none}}
 #pr:not([hidden])~#tip{display:none}#toast.fact:not([hidden])~#tip{display:none}#toast.fact{white-space:pre-line;z-index:3;bottom:auto;top:74px;max-width:min(560px,calc(100% - 24px));text-align:left;box-shadow:inset 0 0 0 3px var(--sun);padding:12px 18px}
+@media(max-width:350px){#vo,#test,#rep{padding-left:7px;padding-right:7px;font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -109,7 +115,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <section id="start"><h1 id="t0" class="vh">MATHSPHERE</h1><p id="t1" class="vh">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
 <button id="bk" hidden aria-label="Back">‹</button><div id="ib" hidden><i aria-hidden="true"></i><p id="iq" role="status"></p></div>
 <button id="g0" class="hot" hidden></button><button id="g1" class="hot" hidden></button><div id="cols" hidden></div>
-<div id="s0" class="foot"><button id="go" class="play" disabled>Play</button><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button><button id="rep"></button></div><p id="sm" role="status" hidden></p></div>
+<div id="s0" class="foot"><button id="go" class="play" disabled>Play</button><p id="tag"></p><button id="chg" hidden></button><div class="snd2"><button id="vo" hidden></button><button id="st"></button><button id="rep"></button></div><p id="sm" role="status" hidden></p></div>
 <div id="s1" class="foot" hidden><button id="mine" class="play"></button></div>
 <div id="s2" class="foot" hidden><input id="nick" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your name"><button id="ok" class="play"></button></div></section>
 <section id="panel" class="card" hidden><button id="x" class="shut" aria-label="Close">×</button><p id="pc"></p><h2 id="pt"></h2><p id="pq"></p>
@@ -148,7 +154,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="labs.js"></script>
 <script src="worlds.js"></script>
 <script src="sound.js?v=4"></script>
-<script src="words.js?v=2"></script>
+<script src="words.js?v=5"></script>
 <script src="lab-words.js"></script>
 <script src="quiz-words.js"></script>
 <script src="fox.js"></script><script>LOAD(0.97)</script>
@@ -158,7 +164,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="pi-words.js?v=4"></script>
 <script src="pi-voice.js?v=4"></script>
 <script src="pi.js"></script>
-<script src="intro.js?v=4"></script>
-<script>LOAD(1)</script><script src="game.js?v=4"></script>
+<script src="intro.js?v=5"></script>
+<script>LOAD(1)</script><script src="game.js?v=5"></script>
 </body>
 </html>

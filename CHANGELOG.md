@@ -1,5 +1,14 @@
 # Changelog
 
+## 23 December 2026: the first 30 seconds
+
+- The 3D title is about 20% smaller, so more of the island shows. Same look, same animation.
+- Name step: a clear "Enter your name" box that glows when it is active, and a blinking cursor on the 3D block where the next letter lands. On a computer you can just start typing. On a phone, the box stays above the keyboard.
+- A tagline below Play: "Your mathematical adventure begins here." (also in Hindi). A returning player sees "Go to level ..." and "Change player" there instead.
+- The picture makes room for the buttons on every screen shape, and the film glides into the start page.
+
+Tested on simulated screens from 320 to 1366 pixels wide, English and Hindi: no overlaps, typing, Hindi letters, phone keyboard open, the film, saving and continuing. Not yet tested on a real phone.
+
 ## 23 December 2026: a living world (stages 2 to 8 of the student's suggestions)
 
 - **Opening film**, about 11 seconds: sunrise over the sea, the islands in the mist, the name flying in, and Pi says welcome. It plays on the first visit after you press Begin. There is a Skip button, and a Film button to see it again. It does not play when the device asks for less movement.
