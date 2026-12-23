@@ -30,7 +30,7 @@ const found=new Set((store.get('found')||'').split(',').filter(Boolean));
 const tasks=new Set,run=(len,fn,end)=>{const k={t:0,len,fn,end};tasks.add(k);return k};
 
 const PHONE=matchMedia('(pointer:coarse)').matches,WEAK=(navigator.deviceMemory||4)<=3||(navigator.hardwareConcurrency||4)<4;
-let ren=null;try{ren=new THREE.WebGLRenderer({canvas:$('view'),antialias:!(PHONE&&WEAK),powerPreference:'high-performance'})}catch(e){}
+let ren=null;try{ren=new THREE.WebGLRenderer({canvas:$('view'),antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(!ren){$('lw').textContent=t.nogl}else setTimeout(main,30);
 
 function main(){
@@ -407,11 +407,13 @@ function travel(i){if(i>reach()){Sound.play('wrong');toast(t.locked(Math.min(i,8
 function place(i){const I=IS[i];me.x=0;me.s=I.s-(i?I.r-(i===3?5.6:1.6):7.9);me.y=I.y;me.h=0;me.walk=null;cam.yaw=0;cam.pos=null;idle=0}
 
 /* ---------- Controls ---------- */
-const keys={},stick={x:0,y:0,id:null};
-function stopStick(){stick.x=stick.y=0;stick.id=null;$('knob').style.transform='';for(const k in keys)keys[k]=0}
-const sm=e=>{const b=$('stick').getBoundingClientRect(),r=b.width/2;let x=(e.clientX-b.left-r)/r,y=(e.clientY-b.top-r)/r;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}stick.x=x;stick.y=-y;$('knob').style.transform=`translate(${x*r*.62}px,${y*r*.62}px)`};
-$('stick').addEventListener('pointerdown',e=>{stick.id=e.pointerId;try{$('stick').setPointerCapture(e.pointerId)}catch(_){}me.walk=null;sm(e);e.preventDefault()});
-$('stick').addEventListener('pointermove',e=>{if(e.pointerId===stick.id)sm(e)});for(const n of['pointerup','pointercancel'])$('stick').addEventListener(n,stopStick);
+const keys={},stick={x:0,y:0,by:new Map};
+/* the round pad with four arrows: up and down walk, left and right turn. A finger between two arrows presses both, and two fingers work together. */
+function padSet(){let u=0,d=0,l=0,r=0;for(const z of stick.by.values()){u|=z.u;d|=z.d;l|=z.l;r|=z.r}stick.x=r-l;stick.y=u-d;for(const[k,v]of[['u',u],['d',d],['l',l],['r',r]])$('pad-'+k).classList.toggle('on',!!v)}
+function stopStick(e){if(e&&e.pointerId!==undefined)stick.by.delete(e.pointerId);else{stick.by.clear();for(const k in keys)keys[k]=0}padSet()}
+const sm=e=>{const b=$('stick').getBoundingClientRect(),r=b.width/2,x=(e.clientX-b.left-r)/r,y=(b.top+r-e.clientY)/r,l=Math.hypot(x,y),q=.38*l;stick.by.set(e.pointerId,l<.16?{}:{u:y>q,d:y<-q,l:x<-q,r:x>q});padSet()};
+$('stick').addEventListener('pointerdown',e=>{try{$('stick').setPointerCapture(e.pointerId)}catch(_){}me.walk=null;sm(e);e.preventDefault()});$('stick').addEventListener('contextmenu',e=>e.preventDefault());
+$('stick').addEventListener('pointermove',e=>{if(stick.by.has(e.pointerId))sm(e)});for(const n of['pointerup','pointercancel','lostpointercapture'])$('stick').addEventListener(n,stopStick);
 let drag=null;const cv=$('view');
 cv.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||mode!=='free'&&mode!=='ride')return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.m>8){cam.yaw+=dx*.006;cam.pitch=clamp(cam.pitch+dy*.004,-.12,1.1);hold=3}});
@@ -423,7 +425,7 @@ addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});addEventListene
 for(const i of[0,1]){$('l'+i).onclick=()=>nudge(i,-1);$('m'+i).onclick=()=>nudge(i,1)}
 $('x').onclick=closePuzzle;$('act').onclick=()=>$('act').dataset.k==='next'?proceed():attempt();$('mp').onclick=()=>{Sound.play('click');openMap()};$('mx').onclick=shutMap;
 $('set').onclick=openSet;$('sx').onclick=shutSet;$('clean').onclick=()=>{Sound.play('click');setClean(!clean)};$('two').onclick=()=>{both=!both;store.set('both',both?1:0);Sound.play('click');setWords()};$('less').onclick=()=>{calm=!calm;store.set('calm',calm?1:0);Sound.play('click');setWords()};
-$('vo2').onclick=()=>{$('vo').onclick();setWords();Sound.play('click')};$('volr').oninput=()=>{const v=$('volr').value/100;Sound.volume(v);store.set('vol',v)};$('volr').onchange=()=>Sound.play('look');$('gfx').onclick=e=>{const q=e.target.dataset.q;if(!q)return;gfx=q;store.set('gfx',q);/* the light picture for phones is chosen when the page opens */if(LITE!==(q==='low'||q==='auto'&&PHONE)){save();Save.save();$('gfx').inert=true;Sound.play('click');setWords();setTimeout(()=>location.reload(),250);return}step=q==='low'?4:WEAK?4:2;top_=0;floor_=0;was=0;setQ(startQ());slow=0;Sound.play('click');setWords()};
+$('vo2').onclick=()=>{$('vo').onclick();setWords();Sound.play('click')};$('volr').oninput=()=>{const v=$('volr').value/100;Sound.volume(v);store.set('vol',v)};$('volr').onchange=()=>Sound.play('look');$('gfx').onclick=e=>{const q=e.target.dataset.q;if(!q)return;gfx=q;store.set('gfx',q);/* the light picture for phones is chosen when the page opens */store.set('light',0);if(LITE!==(PHONE||q!=='high'&&(q!=='auto'||SLOWGL))){save();Save.save();$('gfx').inert=true;Sound.play('click');setWords();setTimeout(()=>location.reload(),250);return}if(LITE){SPAN=span();step=SPAN[1];top_=SPAN[0];up_=false}setQ(startQ());slow=0;Sound.play('click');setWords()};
 $('home').onclick=()=>{save();location.reload()};$('pr').onclick=()=>{if(toyN)return touchToy(toyN);const p=info;if(!p)return;Sound.play('click');showInfo(p,true)};
 $('lang').onclick=()=>setLang();
 function setLang(){lang=lang==='en'?'hi':'en';piT=0;store.set('lang',lang);words();if(mode==='puzzle'){closePuzzle();openPuzzle()}else if(mode==='done'){say(PT(stage).ok(G[stage]),true);$('ph').hidden=true}else if(mode==='host'){$('hn').textContent=t.host.n;$('hd').textContent=t.host.d;host.i--;hostNext()}else if(mode==='quiz')drawQuiz();else if(mode==='lab')drawLab();else if(mode==='garden'){gOk='';drawGarden(true)}else if(mode==='pass')openPass();else if(mode==='learn')Q_.draw();else if(mode==='pause')setWords();if(info){const p=info;hush();showInfo(p,opened===p)}if(mode==='map')openMap()}
@@ -540,8 +542,12 @@ let sureT=0;$('rst').onclick=()=>{Sound.play('click');if(!sureT){sureT=1;setWord
 /* ---------- Every frame ---------- */
 let W=0,H=0,clock=0,walked=0,idle=0,Q=0,slow=0,fr=0;
 /* phones: steps from the best picture to the fastest. [pixels, shadows, Q for the number of small things] */
-const STEP=[[1.35,1,2],[1.15,1,2],[1,1,2],[.86,1,2],[.86,0,3],[.74,0,3],[.64,0,3]];let step=LITE?clamp(+(store.get('step')||(gfx==='low'||WEAK?4:2))|0,0,6):0,tn=0,ts=0,rest_=0,good=0,floor_=0,was=0,top_=0;
-const DPR=()=>LITE?Math.min(devicePixelRatio||1,STEP[step][0]*(innerWidth<700?1:.85)):Math.min(devicePixelRatio||1,[innerWidth<700?1.6:1.75,1.3,1.1,.8][Q])*scaleK;
+/* [sharpness, shadow, Q] of the light picture, best first. A phone never goes under 1.2: below that the picture looks blurred, and it hardly gets faster. */
+const STEP=[[2.2,1,2],[1.9,1,2],[1.6,1,2],[1.4,1,2],[1.4,0,3],[1.2,0,3],[1,0,3]],span=()=>({auto:[1,WEAK?3:2,5],low:[4,5,6],mid:[1,1,4],high:[0,0,3]}[gfx]||[1,2,5]);
+let SPAN=span(),step=LITE?gfx==='auto'?/* what worked last time, but always one try better */clamp((store.get('sharp')|0)-1,SPAN[1],SPAN[2]):SPAN[1]:0,tn=0,ts=0,rest_=0,good=0,top_=SPAN[0],up_=false,half=false;
+/* large screens get fewer pixels for each point, so that the whole picture never becomes too big */
+const AREA=()=>Math.min(1,Math.sqrt((PHONE?.6e6:1e6)/(innerWidth*innerHeight)));
+const DPR=()=>LITE?Math.min(devicePixelRatio||1,Math.max(1,STEP[step][0]*AREA())):Math.max(Math.min(1,devicePixelRatio||1),Math.min(devicePixelRatio||1,[innerWidth<700?1.6:1.75,1.3,1.1,1][Q])*scaleK);
 function size(){if(W===innerWidth&&H===innerHeight)return;W=innerWidth;H=innerHeight;ren.setPixelRatio(DPR());ren.setSize(W,H,false);eye.aspect=W/H;eye.updateProjectionMatrix();ui()}
 /* how good the picture is at the start: a phone starts low, before its first 3D picture, and may get better later */
 const startQ=()=>LITE?STEP[step][2]:gfx==='low'?3:gfx==='mid'?1:gfx==='high'?0:PHONE?(WEAK?3:2):WEAK?1:0;
@@ -549,13 +555,14 @@ const startQ=()=>LITE?STEP[step][2]:gfx==='low'?3:gfx==='mid'?1:gfx==='high'?0:P
 let scaleK=1,fast=0,fell=false;
 /* a wide screen shows the card beside the picture; a tall one shows it below */
 const WIDE=()=>W>=900||H<=520||W>H*1.2,CARDW=()=>Math.min(450,W*.5);
-/* phones: look at the real time of 45 pictures; under 40 a second one step down, very smooth for long one step up.
-   If three steps down do not help, the picture is not the reason, so the better picture comes back. */
-function toStep(n){step=clamp(n,0,6);store.set('step',step);setQ(STEP[step][2]);rest_=.6}
+/* light picture: look at the real time of 45 pictures. A phone that cannot hold 60 a second gets a steady 30, which looks calmer than
+   40 to 55 and keeps the phone cool. Only when 30 is too much, the picture gets one step lighter. */
+function toStep(n){step=clamp(n,0,6);if(gfx==='auto')store.set('sharp',step);setQ(STEP[step][2]);rest_=.8}
 function pace(raw){if(raw>.3||document.hidden){ts=tn=0;return}if(rest_>0){rest_-=raw;return}ts+=raw;if(++tn<45)return;const a=ts/tn;ts=tn=0;
- if(a>.025){good=0;if(floor_>step)return;if(was&&step>=was.s+3&&a>was.a*.93){const s=was.s;was=0;floor_=9;toStep(s);floor_=9;return}if(!was)was={s:step,a};if(step<6&&floor_<9){top_=Math.max(top_,step+1);toStep(step+1)}}
- else{was=0;if(a<.0178&&++good>9&&step>top_){good=0;toStep(step-1)}}}
-function worse(){if(gfx!=='auto'){if(scaleK>.75){scaleK-=.12;setQ(Q)}return}fell=true;if(scaleK>.8){scaleK-=.15;setQ(Q)}else if(Q<3){scaleK=1;setQ(Q+1)}}
+ if(up_&&a>.0195){up_=false;top_=step+1;good=0;return toStep(step+1)}up_=false;
+ if(!half){if(a>.0195){if(++slow>1||a>.045){half=true;slow=good=0;rest_=.5}return}slow=0;if(a<.0178&&++good>12&&step>top_){good=0;up_=true;toStep(step-1)}return}
+ if(a>.0385){if((++slow>1||a>.055)&&step<SPAN[2]){slow=0;toStep(step+1)}}else slow=0}
+function worse(){if(gfx!=='auto'){if(scaleK>.75){scaleK-=.12;setQ(Q)}return}fell=true;if(scaleK>.8){scaleK-=.15;setQ(Q)}else if(Q<3){scaleK=1;setQ(Q+1);/* this computer is too slow for the full picture: the next time it opens with the light one */if(Q>1)store.set('light',1)}}
 function better(){if(gfx!=='auto'||fell||Q<=(PHONE?1:0))return;setQ(Q-1)}
 /* 0 best picture .. 3 fastest */
 function setQ(q){Q=q;ren.setPixelRatio(DPR());if(W)ren.setSize(W,H,false);const lo=q>=2;ren.shadowMap.type=lo?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;for(const z of zones)if(z.grass){z.grass.n0=z.grass.n0||z.grass.count;z.grass.count=lo?Math.min(z.grass.n0,q>2?160:260):z.grass.n0}const m=[2048,1536,1024,768][q];if(sun.shadow.mapSize.x!==m){sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
@@ -568,11 +575,14 @@ function ears(){const x=eye.position.x,s=-eye.position.z,y=eye.position.y,sd=(ax
  const talk=(clip||speaking)&&voiceOn?1:0;Sound.world({shore:edge*(1-.72*h),fall:near*.8,fallPan:fp,seaPan:sp,high:ride?1:h,birds:I&&awakeAt(I.s)?1:.35},talk);
  /* voices get softer when you walk away */
  if(clip&&clip.vol&&info&&info.k==='who'&&mode==='free')clip.vol(clamp(1.15-Math.hypot(info.x-me.x,info.s-me.s)*.13,.25,1))}
+let spin=0;
 function tick(dt){
  clock+=dt;Nature.wind.value=clock;if(hostT>0&&mode==='host'){hostT-=dt;if(hostT<=0)hostNext()}for(const k of[...tasks]){k.t+=dt;const q=Math.min(1,k.t/k.len);k.fn(q,dt);if(q>=1){tasks.delete(k);if(k.end)k.end()}}
  if(hold>0)hold-=dt;
- if(mode==='free'){let ix=(keys.r||0)-(keys.l||0)+stick.x,iy=(keys.u||0)-(keys.d||0)+stick.y,vx,vs,a=Math.min(1,Math.hypot(ix,iy));
-  if(a>.12){const h=cam.yaw+Math.atan2(ix,iy);vx=Math.sin(h)*a;vs=Math.cos(h)*a;const f=turn(cam.yaw,h);cam.yaw+=f*Math.min(1,dt*1.5*Math.abs(Math.sin(f)));if(iy>.6&&Math.abs(ix)<.3&&hold<=0&&Math.abs(cam.yaw)<.7)cam.yaw-=cam.yaw*dt*1.6;idle=0}
+ if(mode==='free'){const ix=clamp((keys.r||0)-(keys.l||0)+stick.x,-1,1),iy=clamp((keys.u||0)-(keys.d||0)+stick.y,-1,1);let vx,vs,a=Math.abs(iy);
+  /* left and right turn the view and the player, gently at first, so that a short tap makes a small turn */
+  spin+=(ix-spin)*Math.min(1,dt*(ix?6:14));if(Math.abs(spin)<.01)spin=0;if(ix||spin){cam.yaw+=spin*(iy?1.25:1.75)*dt;if(!iy&&!me.walk)me.h+=turn(me.h,cam.yaw)*Math.min(1,dt*10);if(ix){me.walk=null;hold=3;idle=0}}
+  if(a>.12){const h=cam.yaw+(iy<0?Math.PI:0);vx=Math.sin(h)*a;vs=Math.cos(h)*a;/* on the way across, small slants are made straight */if(iy>0&&!ix&&!spin&&hold<=0&&Math.abs(cam.yaw)<.3)cam.yaw-=cam.yaw*dt*1.2;idle=0}
   else if(me.walk){const dx=me.walk.x-me.x,ds=me.walk.s-me.s,l=Math.hypot(dx,ds);me.walk.t+=dt;if(l<.25||me.walk.t>16)me.walk=null;else{a=l<1.2?.5:.8;{/* walk around things that stand in the way */const w=me.walk,h=Math.atan2(dx,ds),free=q=>[.35,.8].every(e=>e>l||can(me.x+Math.sin(h+q)*e,me.s+Math.cos(h+q)*e)!==null),sd=w.sd||1,q=[0,.45*sd,-.45*sd,.9*sd,-.9*sd,1.4*sd,-1.4*sd,1.9*sd].find(free)||0;if(q){w.sd=Math.sign(q)}vx=Math.sin(h+q)*a;vs=Math.cos(h+q)*a}const f=turn(cam.yaw,Math.atan2(vx,vs));if(Math.abs(f)<2)cam.yaw+=f*dt*.8;idle=0}}
   if(vx!==undefined){const ok=move(vx*SP*dt,vs*SP*dt);me.h+=turn(me.h,Math.atan2(vx,vs))*Math.min(1,dt*9);me.mv=ok?a:a*.3;if(!ok)me.walk=null;walked+=dt;if(walked>3)$('tip').hidden=true}else{me.mv=0;idle+=dt}
   if(!toyOn)look(dt);
@@ -604,7 +614,7 @@ for(const l of LV)if(l.tick&&Math.abs(l.e-me.s)<90)l.tick(clock);
 /* the Back button of the Android app: closes what is open. false: nothing was open */
 window.mathBack=()=>{if(mode==='free'||mode==='win'||mode==='intro'&&intro.phase!=='film')return false;if(mode==='puzzle'||mode==='done')$('x').click();else document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true};
 let last=0,stop=TEST;
-function frame(n){if(stop)return;requestAnimationFrame(frame);const raw=(n-last)/1000||.016,dt=Math.min(.05,raw);last=n;size();if(LITE){if(clock>2)pace(raw)}else if(clock>3&&!document.hidden){slow=clamp(slow+(raw>.034?1:-1.2),0,80);fast=raw<.02?fast+1:0;if(slow>=80){slow=0;worse()}else if(fast>720){fast=0;better()}}tick(dt);if(LITE)calmShadow();else ren.shadowMap.needsUpdate=Q<1||fr++%(Q<2?2:Q<3?3:5)===0;ren.render(scene,eye)}
+function frame(n){if(stop)return;requestAnimationFrame(frame);/* screens with 90 or 120 pictures a second: 60 is enough, and the phone stays cool */if(LITE&&n-last<(half?28:10))return;const raw=(n-last)/1000||.016,dt=Math.min(.05,raw);last=n;size();if(LITE){if(clock>2)pace(raw)}else if(clock>3&&!document.hidden){slow=clamp(slow+(raw>.034?1:-1.2),0,80);fast=raw<.02?fast+1:0;if(slow>=80){slow=0;worse()}else if(fast>720){fast=0;better()}}tick(dt);if(LITE)calmShadow();else ren.shadowMap.needsUpdate=Q<1||fr++%(Q<2?2:Q<3?3:5)===0;ren.render(scene,eye)}
 /* phones: the shadow picture is drawn again only when the player has walked some metres, or while things move in an experiment */
 let shK='';function calmShadow(){const on=STEP[step][1]&&nt<.97;sun.shadow.radius=on?1:-1;if(!on)return;const c=sun.target.position,k=[c.x,c.y,c.z].map(v=>v.toFixed(1)).join()+'|'+stage+mode+zones.filter(z=>z.near).length;if(k!==shK||mode!=='free'&&mode!=='learn'&&fr++%8===0||fr++%150===0){shK=k;ren.shadowMap.needsUpdate=true}}
 
@@ -623,6 +633,6 @@ function boot(d){
 const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({on:mode!=='intro',ver,stage,x:me.x,s:me.s,name:me.name}));
 const go=()=>{if(hot&&hot.ready)hot.ready(d=>boot(d||{}));else boot(hot&&hot.data||{})};
 const fonts=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('800 56px "Baloo 2"'),document.fonts.load('800 56px "Baloo 2"','क')]),new Promise(r=>setTimeout(r,1500))]):Promise.resolve();fonts.catch(()=>{}).then(()=>Nature.ready).then(go);
-if(TEST)window.ganit={warm,pace(a,n){for(let i=0;i<n;i++)pace(a);return step},get step(){return step},toStep,ren,scene,sun,get toys(){return toys},touchToy,openSet,shutSet,setClean,setQ,ears,showInfo,get gfx(){return gfx},get Q(){return Q},get opened(){return opened},get intro(){return intro},enter,can:(x,s)=>can(x,s),get isles(){return IS},get fox(){return fox},get pi(){return pi},get fest(){return fest},get plants(){return plants},get show(){return show},AL,piTap,eyeOf(){return eye},me,cam,keys,travel,openLab,openQuiz,openHost,shutHost,answer,WHO,get host(){return host},get lab(){return lab},get quiz(){return quiz},cards,sky(k){skyK=k;night=SKY[k].k;nt=SKY[k].nt;RN=SKY[k].rn},get Quest(){return Q_},get gates(){return gates},get hallO(){return hallO},obj,cur,reach,raiseHall,setSky,openPass,openMap,get focus(){return focus},Save,win:()=>win(),openPuzzle,proceed,goalPos,setLang,get mode(){return mode},get stage(){return stage},get G(){return G},get LV(){return LV},get IS(){return IS},get spots(){return spots},get info(){return info},found,go(sec){size();for(let i=0;i<sec*30;i++)tick(1/30)},draw(){size();ren.shadowMap.needsUpdate=true;ren.render(scene,eye);return ren.info.render},setVer(v){ver=v;build(0);place(0)},people};
+if(TEST)window.ganit={warm,pace(a,n){for(let i=0;i<n;i++)pace(a);return step},get step(){return step},toStep,get half(){return half},resetPace(){step=SPAN[1];top_=SPAN[0];half=up_=false;slow=good=ts=tn=rest_=0},ren,scene,sun,get toys(){return toys},touchToy,openSet,shutSet,setClean,setQ,ears,showInfo,get gfx(){return gfx},get Q(){return Q},get opened(){return opened},get intro(){return intro},enter,can:(x,s)=>can(x,s),get isles(){return IS},get fox(){return fox},get pi(){return pi},get fest(){return fest},get plants(){return plants},get show(){return show},AL,piTap,eyeOf(){return eye},me,cam,keys,travel,openLab,openQuiz,openHost,shutHost,answer,WHO,get host(){return host},get lab(){return lab},get quiz(){return quiz},cards,sky(k){skyK=k;night=SKY[k].k;nt=SKY[k].nt;RN=SKY[k].rn},get Quest(){return Q_},get gates(){return gates},get hallO(){return hallO},obj,cur,reach,raiseHall,setSky,openPass,openMap,get focus(){return focus},Save,win:()=>win(),openPuzzle,proceed,goalPos,setLang,get mode(){return mode},get stage(){return stage},get G(){return G},get LV(){return LV},get IS(){return IS},get spots(){return spots},get info(){return info},found,go(sec){size();for(let i=0;i<sec*30;i++)tick(1/30)},draw(){size();ren.shadowMap.needsUpdate=true;ren.render(scene,eye);return ren.info.render},setVer(v){ver=v;build(0);place(0)},people};
 }
 }

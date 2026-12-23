@@ -46,7 +46,11 @@ It works in a browser on a phone or a laptop. There is no account, and nothing h
 
 ## Light picture for phones
 
-Phones start with a light picture (`light.js`): the same world with cheaper light, fewer leaves far away and fewer pixels. It watches the speed and goes one step down or up by itself. Settings: Auto, Low, Medium, High. Medium and High switch the full picture on, and the page opens again.
+Phones always use a light picture (`light.js`): the same world with cheaper light and fewer leaves far away. Laptops with a slow graphics chip use it too. On a phone the setting only changes how sharp it is: Low, Medium, High, or Auto, which watches the speed. A phone that cannot hold 60 pictures a second gets a steady 30 before any sharpness is taken away. On a laptop, High is the full picture.
+
+## Walking
+
+The round pad has four arrows: up and down walk, left and right turn. A finger between two arrows presses both. The arrow keys do the same. You can also tap the ground to walk there, and drag the picture to look around.
 
 ## Files
 

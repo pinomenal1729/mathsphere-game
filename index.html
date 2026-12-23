@@ -28,10 +28,12 @@ button:disabled{opacity:.45;cursor:default}
 #goal{background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-size:17px;line-height:1.2;font-weight:600;margin-right:auto}
 #goal i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sun);margin-right:8px}
 #top button{min-height:44px;padding:4px 12px;font-size:16px;flex:none}
-#stick{position:fixed;left:18px;bottom:22px;width:128px;height:128px;border-radius:50%;background:rgba(58,20,32,.34);border:3px solid #fff;touch-action:none;cursor:grab}
-#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff}
-#stick::before{content:"";position:absolute;left:50%;top:9px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom:12px solid #fff}
-#tip{position:fixed;left:160px;bottom:58px;max-width:min(300px,calc(100% - 176px));background:var(--paper);border-radius:14px;padding:10px 14px;line-height:1.3}
+#stick{--p:176px;position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:var(--p);height:var(--p);border-radius:50%;background:rgba(58,20,32,.34);border:3px solid rgba(255,255,255,.9);touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer;z-index:2}
+#stick i{position:absolute;width:33%;height:33%;border-radius:16px;background:var(--paper);display:grid;place-items:center;pointer-events:none;transition:transform .08s}
+#stick i::before{content:"";width:0;height:0;border:calc(var(--p)*.075) solid transparent;border-top:0;border-bottom:calc(var(--p)*.12) solid var(--ink)}
+#stick i.on{background:var(--sun);transform:scale(1.08)}
+#pad-u{left:33.5%;top:3%}#pad-d{left:33.5%;bottom:3%}#pad-d::before{transform:rotate(180deg)}#pad-l{left:3%;top:33.5%}#pad-l::before{transform:rotate(-90deg)}#pad-r{right:3%;top:33.5%}#pad-r::before{transform:rotate(90deg)}
+#tip{position:fixed;left:206px;bottom:58px;max-width:min(300px,calc(100% - 220px));background:var(--paper);border-radius:14px;padding:10px 14px;line-height:1.3}
 #toast{position:fixed;left:50%;bottom:180px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 24px));background:var(--paper);border-radius:14px;padding:10px 16px;text-align:center}
 #labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .lb{position:absolute;left:0;top:0;background:var(--paper);border-radius:10px;padding:3px 10px 4px;text-align:center;white-space:nowrap;line-height:1.15}
@@ -83,7 +85,7 @@ body.kb #s2{grid-template-columns:minmax(0,1fr) auto;bottom:calc(var(--kb,0px) +
 @media(min-width:900px) and (min-height:521px){#info.chat{left:auto;right:24px;top:50%;transform:translateY(-50%);width:410px}}
 @media(min-width:900px) and (min-height:521px){#panel,#lab,#quiz,#host,#gard{left:auto;right:24px;bottom:50%;transform:translateY(50%);width:410px}}
 @media(max-width:480px){#gard{gap:6px;padding:10px 14px 12px}#gard:focus-within #gx{display:none}#gk{grid-template-columns:repeat(6,1fr)!important}#gc button{width:40px;min-height:40px}h1{font-size:40px}body{font-size:17px}#goal{font-size:14px;padding:8px 10px}#goal i{margin-right:6px}#top{gap:6px;padding:10px 8px}#top button{padding:4px 9px;font-size:15px}#tip{font-size:16px}#info{font-size:16px;top:62px;padding:10px 14px 12px}h2{font-size:22px}.dial button{min-height:52px}#hp{font-size:19px}#qq,#lr{font-size:18px}.cg{grid-template-columns:repeat(3,1fr)}.cg b{font-size:14px}}
-@media(max-height:520px){.card{gap:6px;padding:10px 14px}.dial button{min-height:46px}.num{font-size:30px}h2{font-size:20px}#panel,#lab,#quiz,#host,#gard{left:auto;right:10px;transform:none;width:min(380px,48%);font-size:16px}#hp,#qq{font-size:18px}#qo button{min-height:44px}#stick{width:104px;height:104px}#info{font-size:15px;width:min(640px,64%)}#info.chat{left:auto;right:10px;transform:none;width:min(380px,48%)}#gard:focus-within #gx{display:none}#gk{grid-template-columns:repeat(6,1fr)!important}#gk button{min-height:40px}#gi{min-height:44px}#gc button{width:40px;min-height:40px}body:has(#gard:not([hidden])) #toast{left:25%;bottom:14px;max-width:46%;z-index:5}}
+@media(max-height:520px){.card{gap:6px;padding:10px 14px}.dial button{min-height:46px}.num{font-size:30px}h2{font-size:20px}#panel,#lab,#quiz,#host,#gard{left:auto;right:10px;transform:none;width:min(380px,48%);font-size:16px}#hp,#qq{font-size:18px}#qo button{min-height:44px}#stick{--p:150px}#info{font-size:15px;width:min(640px,64%)}#info.chat{left:auto;right:10px;transform:none;width:min(380px,48%)}#gard:focus-within #gx{display:none}#gk{grid-template-columns:repeat(6,1fr)!important}#gk button{min-height:40px}#gi{min-height:44px}#gc button{width:40px;min-height:40px}body:has(#gard:not([hidden])) #toast{left:25%;bottom:14px;max-width:46%;z-index:5}}
 #set{font-size:20px!important;width:46px;padding:0!important}#dirb{background:rgba(58,20,32,.62);color:#fff;pointer-events:none!important;margin-right:auto;font-variant-numeric:tabular-nums}#dirb i{display:inline-block;font-style:normal;margin-right:8px;color:var(--sun)}
 #skp{position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:4;background:rgba(58,20,32,.72);color:#fff;border:2px solid #fff}
 #sub{position:fixed;left:50%;bottom:max(84px,14vh);transform:translateX(-50%);z-index:3;width:max-content;max-width:calc(100% - 32px);background:rgba(58,20,32,.74);color:#fff;border-radius:14px;padding:8px 18px;font-size:20px;text-align:center;text-wrap:balance}
@@ -113,7 +115,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <button id="pr" hidden></button><p id="sub" role="status" hidden></p><button id="skp" hidden></button>
 <div id="toast" role="status" hidden></div><div id="gain" role="status" hidden></div>
 <section id="info" role="status" hidden><button id="ix" class="shut" aria-label="Close">×</button><h2 id="in"></h2><p id="is"></p><p id="ip"></p><div class="acts"><button id="les" class="main" hidden></button><button id="try"></button><button id="hear" hidden></button></div></section>
-<div id="stick" hidden><div id="knob"></div></div>
+<div id="stick" role="group" hidden><i id="pad-u"></i><i id="pad-l"></i><i id="pad-r"></i><i id="pad-d"></i></div>
 <div id="tip" hidden></div>
 <section id="start"><h1 id="t0" class="vh">MATHSPHERE</h1><p id="t1" class="vh">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
 <button id="bk" hidden aria-label="Back">‹</button><div id="ib" hidden><i aria-hidden="true"></i><p id="iq" role="status"></p></div>
@@ -148,19 +150,19 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <section id="album" class="card wide" hidden><button id="cx" class="shut" aria-label="Close">×</button><h2 id="ct"></h2><div id="ptabs" role="tablist"></div><div id="pbody"></div></section>
 <div id="fade" hidden></div>
 <section id="win" class="card" hidden><h2 id="wt"></h2><p id="wd"></p><ul class="learn" id="wl"></ul><p id="wj"></p><div class="two"><button id="stay" class="alt"></button><button id="again" class="main"></button></div></section>
-<script src="lib/three.min.js?v=128"></script><script src="light.js?v=1"></script><script>LOAD(0.09)</script>
+<script src="lib/three.min.js?v=128"></script><script src="light.js?v=2"></script><script>LOAD(0.09)</script>
 <script src="people.js?v=3"></script><script>LOAD(0.5)</script>
 <script src="bag.js"></script><script>LOAD(0.52)</script>
 <script src="human.js?v=4"></script>
 <script src="pics.js"></script><script>LOAD(0.73)</script>
 <script src="trees.js"></script><script>LOAD(0.91)</script>
-<script src="nature.js?v=6"></script>
+<script src="nature.js?v=7"></script>
 <script src="life.js?v=2"></script>
 <script src="objects.js"></script>
 <script src="toys.js?v=4"></script>
 <script src="labs.js"></script>
 <script src="sound.js?v=5"></script>
-<script src="words.js?v=6"></script>
+<script src="words.js?v=7"></script>
 <script src="lab-words.js"></script>
 <script src="quiz-words.js"></script>
 <script>LOAD(0.97)</script>
@@ -183,7 +185,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="quest/quest.js?v=1"></script>
 <script src="quest/map.js?v=1"></script>
 <script src="quest/passport.js?v=2"></script>
-<script>LOAD(1)</script><script src="game.js?v=7"></script>
+<script>LOAD(1)</script><script src="game.js?v=8"></script>
 <script src="install.js?v=1"></script>
 </body>
 </html>

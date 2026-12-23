@@ -3,7 +3,7 @@ const frac=q=>{const w=Math.floor(q/4),f=['','¼','½','¾'][q%4];return w?w+f:f
 const WORDS={
 en:{other:'हिंदी',h1:'MATHSPHERE',isl:'The Islands',intro:'Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.',nick:'Your name',enter:'Enter your name',tag:'Your mathematical adventure begins here.',go:'Start walking',cont:n=>'Go to island '+n,boy:'Boy',girl:'Girl',load:'Making the world…',play:'Play',chg:'Change player',mine:'This is me!',ok:'Let’s go!',skip:'Skip',back:'Back',
  snds:['🔇','🔈','🎵'],sndl:['Sound off','Sounds only','Sounds and music'],map:'Map',goal:(n,N,d)=>`Level ${n} of ${N} · ${d} steps`,star:d=>`Climb to the star · ${d} steps`,free:'Walk anywhere you like',steps:n=>n+' steps',lvl:n=>'Level '+n,
- tip:'Push the white circle up to walk. You can also tap the ground or use the arrow keys.',listen:'Listen',stop:'Stop voice',
+ tip:'Hold ▲ to walk. ◀ and ▶ turn you. You can also tap the ground.',listen:'Listen',stop:'Stop voice',
  mapT:'Places on the islands',mapN:(a,b,c)=>`You met ${a} of 11 mathematicians, saw ${b} of 21 wonders and solved ${c} of 21 experiments.`,hereNow:'You are here',away:n=>n+' steps away',note:'We do not know the real faces of many old mathematicians, so these faces and clothes are a guess. Their words are written for this game.',
  across:n=>n+' across',up:n=>n+' up',top:n=>'top at '+n,q:'?',fail:'Try again.',
  p:[
@@ -49,7 +49,7 @@ en:{other:'हिंदी',h1:'MATHSPHERE',isl:'The Islands',intro:'Walk throug
  sundial:['The giant sundial','This is a clock with no parts that move. The long stairs point to the north star, and the shadow falls on the curved wings. In Jaipur, the Samrat Yantra is about 27 metres high.']}},
 hi:{other:'English',h1:'MATHSPHERE',isl:'टापुओं की दुनिया',intro:'गणित की 3D दुनिया में चलो। चीज़ें छुओ, बदलो, और 11 महान गणितज्ञों से कार्ड जीतो।',nick:'तुम्हारा नाम',enter:'अपना नाम लिखो',tag:'तुम्हारा गणित का सफ़र यहीं से शुरू होता है।',go:'चलना शुरू करो',cont:n=>`टापू ${n} पर चलो`,boy:'लड़का',girl:'लड़की',load:'दुनिया बन रही है…',play:'खेलो',chg:'खिलाड़ी बदलो',mine:'यह मैं हूँ!',ok:'चलो!',skip:'छोड़ो',back:'पीछे',
  snds:['🔇','🔈','🎵'],sndl:['आवाज़ बंद','सिर्फ़ आवाज़ें','आवाज़ें और संगीत'],map:'नक्शा',goal:(n,N,d)=>`लेवल ${n} / ${N} · ${d} कदम`,star:d=>`तारे तक चढ़ो · ${d} कदम`,free:'जहाँ चाहो घूमो',steps:n=>n+' कदम',lvl:n=>'लेवल '+n,
- tip:'चलने के लिए सफ़ेद गोले को ऊपर धकेलो। ज़मीन पर टैप भी कर सकते हो।',listen:'सुनो',stop:'आवाज़ रोको',
+ tip:'चलने के लिए ▲ दबाए रखो। ◀ और ▶ से मुड़ो। ज़मीन पर टैप भी कर सकते हो।',listen:'सुनो',stop:'आवाज़ रोको',
  mapT:'टापुओं की जगहें',mapN:(a,b,c)=>`तुम 11 में से ${a} गणितज्ञों से मिले, 21 में से ${b} अजूबे देखे और 21 में से ${c} प्रयोग पूरे किए।`,hereNow:'तुम यहाँ हो',away:n=>n+' कदम दूर',note:'कई पुराने गणितज्ञों का असली चेहरा हमें नहीं पता, इसलिए चेहरे और कपड़े अंदाज़े से बने हैं। उनकी बातें इस खेल के लिए लिखी गई हैं।',
  across:n=>n+' आगे',up:n=>n+' ऊपर',top:n=>'चोटी '+n+' पर',q:'?',fail:'फिर से करो।',
  p:[

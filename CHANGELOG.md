@@ -1,5 +1,17 @@
 # Changelog
 
+## 23 December 2026: 2.2, four arrows and a sharp picture on phones
+
+- **Four arrow buttons** in the round pad, in place of the white circle. Left and right turn you on the spot, up walks where you look. The view stays where you turned it.
+- **Sharp picture on phones.** Auto now draws 2.5 times as many pixels as before, as many as the old High. It never goes under 1.2 pixels for each point (before: 0.64, which looked blurred).
+- **High no longer lags like before.** It used the heavy laptop picture on phones. Now every setting on a phone uses the light picture; High is the sharpest one. Changing the setting on a phone no longer opens the page again.
+- **Steady speed.** A phone that cannot hold 60 pictures a second gets a steady 30 instead of losing sharpness.
+- Laptops: Low and Medium use the light picture, High the full one. Slow graphics chips start with the light one.
+
+One picture at the same size, 624 x 1350, on the test computer without a graphics card: old High about 1900 ms, new Auto about 470 ms on island 1 and 360 ms on island 5.
+
+Tested in a test browser: the pad with one and two fingers, mouse and keys, all 9 islands, points, Hall, touch, settings, experiments, no internet. Not tested on a real phone.
+
 ## 23 December 2026: 2.1, smooth on phones, and an app
 
 **What is new**

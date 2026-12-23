@@ -1,4 +1,3 @@
-const P=(a,n)=>p.evaluate(([a,n])=>ganit.pace(a,n),[a,n]);
-console.log('start',await P(.016,1),'| slow 50ms each →',await P(.05,45*1+40),await P(.05,85),'(no help: back up)',await P(.05,400));
-await p.evaluate(()=>{localStorage.removeItem('ganit-step')});await p.reload();await p.waitForFunction(()=>window.ganit&&ganit.LV.length);
-console.log('start',await P(.016,1),'smooth for long',await P(.0167,45*12),await P(.0167,45*12),'then slow',await P(.03,46),'faster',await P(.024,200),'smooth: must not go back to the slow step',await P(.0167,2000),'dpr',await p.evaluate(()=>ganit.ren.getPixelRatio()));
+// the self-adjusting picture against made-up phones: a step costs P ms of pixels + C ms of the rest, shown on a 60 Hz screen
+const run=(C,P)=>p.evaluate(([C,P])=>{const px=[4.84,3.61,2.56,1.96,1.8,1.3,.9],o=[];ganit.resetPace();for(let k=0;k<60;k++){const w=C+P*px[ganit.step],n=ganit.half?33.33:16.67,ms=Math.max(n,Math.ceil(w/16.67-.02)*16.67);ganit.pace(ms/1000,60);o.push(ganit.step+(ganit.half?'h':''))}return o.filter((x,i)=>x!==o[i-1]).join(' > ')},[C,P]);
+console.log('fast phone   ',await run(4,1.5));console.log('middle phone ',await run(10,5));console.log('slow phone   ',await run(14,12));console.log('very slow    ',await run(40,20));console.log('slow because of work, not pixels',await run(28,1));

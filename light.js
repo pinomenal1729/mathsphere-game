@@ -1,8 +1,12 @@
 /* The light picture for phones. It is chosen before anything 3D is made.
    LITE replaces the costly surfaces (light worked out for every pixel) with simple ones (light worked out for every corner),
    uses fewer photo look-ups for each pixel and a cheap soft shadow. The lessons, the islands and the people stay the same. */
-const LITE=(()=>{let g=null;try{g=localStorage.getItem('ganit-gfx')}catch(e){}
- return g==='low'||g!=='mid'&&g!=='high'&&matchMedia('(pointer:coarse)').matches})();
+/* SLOWGL: a laptop whose graphics chip is too slow for the full picture, known by its name */
+const SLOWGL=(()=>{try{if(matchMedia('(pointer:coarse)').matches)return false;const g=document.createElement('canvas').getContext('webgl'),x=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER));const l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();
+ return/swiftshader|llvmpipe|basic render|software|intel.*(hd|uhd) graphics|mali|adreno|powervr/i.test(n)}catch(e){return false}})();
+/* phones always use the light picture, at every setting; a setting there only changes how sharp it is */
+const LITE=(()=>{let g=null,k=null;try{g=localStorage.getItem('ganit-gfx');k=localStorage.getItem('ganit-light')}catch(e){}
+ return matchMedia('(pointer:coarse)').matches||g==='low'||g==='mid'||g!=='high'&&(SLOWGL||k==='1')})();
 if(LITE&&window.THREE){
  const drop=['roughness','metalness','envMapIntensity','normalMap','normalScale','bumpMap','roughnessMap','metalnessMap','flatShading','bumpScale','clearcoat','clearcoatRoughness'];
  THREE.FullMaterial=THREE.MeshStandardMaterial;

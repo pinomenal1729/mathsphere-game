@@ -1,0 +1,18 @@
+const ev=(f,a)=>p.evaluate(f,a),ok=(n,c,x='')=>console.log((c?'ok   ':'BAD  ')+n,x);const F=await p.context().newCDPSession(p);
+await ev(()=>{ganit.enter();ganit.shutHost();ganit.travel(0);ganit.go(1)});await shot('pad');await ev(()=>{Save.S.old=8;ganit.travel(4);ganit.go(1);const I=ganit.IS[4];const c=[];for(let x=-4;x<=4;x+=.5)for(let s=-5;s<=5;s+=.5){let m=99;for(const q of ganit.spots)m=Math.min(m,Math.hypot(q.x-x,q.s-I.s-s));let f=0;for(let a=0;a<12;a++)for(const d of[1,2,3,4])if(ganit.can(x+Math.sin(a*.524)*d,I.s+s+Math.cos(a*.524)*d)===null)f++;c.push([f*2-m,x,s])}c.sort((a,b)=>a[0]-b[0]);window.HOME=[c[0][1],I.s+c[0][2]];console.log(c[0].join())});
+const box=await ev(()=>{const r=document.getElementById('stick').getBoundingClientRect();return[r.x,r.y,r.width,r.height]}),C=(a,b)=>({x:box[0]+box[2]*a,y:box[1]+box[3]*b});
+const at={u:C(.5,.18),d:C(.5,.82),l:C(.18,.5),r:C(.82,.5),ur:C(.8,.2),mid:C(.5,.5)};
+const S=()=>ev(()=>({x:ganit.me.x,s:ganit.me.s,h:ganit.me.h,yaw:ganit.cam.yaw,on:[...document.querySelectorAll('#stick .on')].map(e=>e.id.slice(4)).join('')}));
+const hold=async(pts,sec)=>{await ev(()=>{ganit.me.x=HOME[0];ganit.me.s=HOME[1];ganit.go(.1)});const a=await S();await F.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:pts.map((q,i)=>({...q,id:i}))});await p.waitForTimeout(80);await go(sec);const b=await S();if(pts.length>1)await shot('hold');await F.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(80);await go(.5);const c=await S();await go(.5);const d=await S();return{on:b.on,x:b.x-a.x,s:b.s-a.s,yaw:b.yaw-a.yaw,off:c.on,drift:Math.hypot(d.x-c.x,d.s-c.s)+Math.abs(d.yaw-c.yaw),h:c.h-c.yaw}};
+const f=o=>JSON.stringify(o,(k,v)=>typeof v==='number'?+v.toFixed(2):v);let r;
+r=await hold([at.u],1);ok('up walks ahead',r.on==='u'&&r.s>1.5&&Math.abs(r.x)<.8&&r.off===''&&r.drift<.05,f(r));
+r=await hold([at.r],.8);ok('right turns right, stays on the spot',r.on==='r'&&r.yaw>.7&&Math.hypot(r.x,r.s)<.05&&r.drift<.05&&Math.abs(r.h)<.15,f(r));
+r=await hold([at.u],.6);ok('up now walks where you look',r.x>.5&&Math.abs(r.yaw)<.1,f(r));
+r=await hold([at.l],.8);ok('left turns back',r.on==='l'&&r.yaw<-.7,f(r));
+r=await hold([at.l],.1);ok('short tap, small turn',r.yaw<-.005&&r.yaw>-.25,f(r));
+r=await hold([at.d],.7);ok('down walks back, view stays',r.on==='d'&&r.s<-1&&Math.abs(r.yaw)<.15,f(r));
+r=await hold([at.ur],.5);ok('corner presses both',r.on.length===2&&r.yaw>.2&&Math.hypot(r.x,r.s)>.6,f(r));
+r=await hold([at.u,at.l],.5);ok('two fingers',r.on.length===2&&r.yaw<-.2,f(r));
+r=await hold([at.mid],.4);ok('middle does nothing',r.on===''&&Math.hypot(r.x,r.s)<.05,f(r));
+await F.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[at.u]});await p.waitForTimeout(80);await ev(()=>ganit.openMap());await go(.5);const z=await ev(()=>[ganit.mode,[...document.querySelectorAll('#stick .on')].length]+'');console.log('map opened while held',z);await F.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(80);ok('let go',await ev(()=>!document.querySelector('#stick .on')));
+console.log('gfx',await ev(async()=>{const o=[];for(const q of['auto','low','mid','high']){ganit.openSet();document.querySelector('[data-q='+q+']').click();await new Promise(r=>setTimeout(r,400));const v=document.getElementById('view');o.push(q+' '+v.width+'x'+v.height+' step '+ganit.step+' LITE '+LITE)}ganit.shutSet();return o.join(' | ')}));

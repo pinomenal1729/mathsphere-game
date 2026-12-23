@@ -146,7 +146,7 @@ function isle(parent,x,s,y,r,seed,sand=0,seg=112){const h=y-SEA,rows=[];for(cons
  for(let j=0;j<rows.length-1;j++)for(let i=0;i<seg;i++){const a=j*(seg+1)+i,b=a+seg+1;idx.push(a,a+1,b,a+1,b+1,b)}
  const g=new THREE.BufferGeometry;g.setIndex(idx);g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('isle',new THREE.Float32BufferAttribute(iv,3));g.computeVertexNormals();
  const N=g.attributes.normal;for(let j=0;j<rows.length;j++){const a=j*(seg+1),b=a+seg;for(const k of['X','Y','Z']){const v=(N['get'+k](a)+N['get'+k](b))/2;N['set'+k](a,v);N['set'+k](b,v)}}
- const m=new THREE.Mesh(g,ground);m.receiveShadow=true;m.castShadow=r<30;parent.add(m);return m}
+ const m=new THREE.Mesh(g,ground);if(LITE)m.renderOrder=3;/* the ground after the things that stand on it */m.receiveShadow=true;m.castShadow=r<30;parent.add(m);return m}
 
 /* ---- pictures for leaves and grass ---- */
 function pic(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
