@@ -1,5 +1,42 @@
 # Changelog
 
+## 23 December 2026: MathSphere 2.0, The Mathematical Adventure
+
+**What is new**
+
+- **One connected world.** The nine islands stay. Night City, Space and Carnival are no longer separate worlds: their activities are now on the islands for trigonometry, vectors and probability. Day, sunset, night and rain are a setting.
+- **A full lesson on every island**: discover, predict, experiment, understand, practise, challenge, reward. 118 recipes make the questions: choose, type a number, match, put in order, move a slider.
+- **Challenge gates** with a clock that can be paused or switched off. 4 of 5 opens the gate. After it you see which ideas to look at again.
+- **MathXP** with a bar, ranks and badges. No points twice for the same question.
+- **An illustrated map** with paths, locks, how to unlock, progress and a Visit button for open islands.
+- **The Mathematical Passport** in place of the album: you, the mathematicians, topics, badges, and one advanced challenge for each mathematician.
+- **The Hall of Mathematics** and a certificate you can keep as a picture.
+- **8 new experiments**, 32 new voice clips, context hints from Pi.
+- **Lighter on phones.** Phones start with fewer pixels, smaller shadows and simpler far islands, chosen before the first picture. Settings: Auto, Low, Medium, High.
+- Old saves are kept: opened islands, cards, finds and name.
+
+**Fixed**
+
+- The styles of the quiz, the experiment sliders and the garden were lost in an earlier update. They are back.
+- After a bridge was built, the camera could turn round and send you back the way you came.
+
+### Tested (in a test browser, not on a real phone)
+
+- 65,409 generated questions worked out a second way: no wrong answers.
+- All 9 islands from first talk to mastery with the real buttons, English and Hindi, at 390 x 844, 844 x 390, 360 x 640 and laptop sizes, with right and wrong answers.
+- Time out, fail, new questions on a new try, no points twice after reload, never below zero, clock off, pause, hidden page, language change in the middle of a question, keyboard, touch joystick and buttons, locked islands and cards, old saves, reset with a question first, a file that does not arrive.
+- 29 of 29 experiments, 33 of 33 card questions, 9 of 9 hidden numbers, the Hall and certificate.
+- Phone start: 429 x 928 pixels drawn instead of 624 x 1350. Island 1: 653,000 triangles instead of 842,000. Island 5: 642,000 instead of 773,000. First load 7.2 MB, as before.
+
+### Known limits
+
+- Not tested on a real phone. The 30 pictures a second goal for a mid-range phone is therefore not proven. If it is slow, choose Low.
+- On a laptop the busiest islands need about 13% more drawing calls than before.
+- iPhones do not let a web page change the volume of the voices.
+- Lesson text and Hindi were checked by a computer, not yet by a teacher.
+- When you tap a far place, the player walks round small things but can stop at a large one. Tap again or use the joystick.
+- Progress stays in one browser. Clearing browser data removes it.
+
 ## 23 December 2026: the first 30 seconds
 
 - The 3D title is about 20% smaller, so more of the island shows. Same look, same animation.
