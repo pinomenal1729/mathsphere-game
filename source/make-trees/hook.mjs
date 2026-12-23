@@ -1,0 +1,2 @@
+export async function resolve(s,c,n){if(/^\.\.?\//.test(s)&&!/\.\w+$/.test(s))s+= '.js';if(s==='three')return n('three',{...c,parentURL:'file:///tmp/as/x.mjs'});return n(s,c)}
+export async function load(u,c,n){if(/\.(jpg|png)$/.test(u))return{format:'module',shortCircuit:true,source:'export default ""'};if(u.endsWith('.json')){const fs=await import('fs');return{format:'module',shortCircuit:true,source:'export default '+fs.readFileSync(new URL(u),'utf8')}}return n(u,c)}

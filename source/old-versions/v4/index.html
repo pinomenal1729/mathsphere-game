@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ganit Island</title>
+<meta name="claude:search" content="A one-player 3D maths world for classes 9 to 12. Walk a student across nine islands, touch and change 18 maths wonders, and win a card from each of 11 great mathematicians by solving their challenges. Three more worlds: Night City for trigonometry, Space for vectors, and a Carnival for probability. 14 levels in all, in English and Hindi, with sounds and music.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a1420;--paper:#fffaf0;--red:#c8321f;--sun:#ffc629;--across:#0a6f86;--up:#c8321f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#8fb9d0;color:var(--ink);font:18px/1.4 Mukta,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+h1,h2,button,.num,#goal,.lb b{font-family:"Baloo 2",Mukta,system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-size:46px;line-height:1;font-weight:800}h2{font-size:24px;line-height:1.15;font-weight:800}
+[hidden]{display:none!important}
+button,input{font-size:18px;color:inherit}
+button{border:0;border-radius:14px;min-height:46px;padding:6px 18px;font-weight:800;cursor:pointer;background:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.main{background:var(--red);color:#fff;width:100%;min-height:54px;font-size:21px}
+button.main:hover{background:#a92716}
+button:disabled{opacity:.45;cursor:default}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#top{position:fixed;top:0;left:0;right:0;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:flex-end;pointer-events:none;z-index:3}
+#top>*{pointer-events:auto}
+#goal{background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-size:17px;line-height:1.2;font-weight:600;margin-right:auto}
+#goal i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sun);margin-right:8px}
+#top button{min-height:44px;padding:4px 12px;font-size:16px;flex:none}
+#stick{position:fixed;left:18px;bottom:22px;width:128px;height:128px;border-radius:50%;background:rgba(58,20,32,.34);border:3px solid #fff;touch-action:none;cursor:grab}
+#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff}
+#stick::before{content:"";position:absolute;left:50%;top:9px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom:12px solid #fff}
+#tip{position:fixed;left:160px;bottom:58px;max-width:min(300px,calc(100% - 176px));background:var(--paper);border-radius:14px;padding:10px 14px;line-height:1.3}
+#toast{position:fixed;left:50%;bottom:180px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 24px));background:var(--paper);border-radius:14px;padding:10px 16px;text-align:center}
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.lb{position:absolute;left:0;top:0;background:var(--paper);border-radius:10px;padding:3px 10px 4px;text-align:center;white-space:nowrap;line-height:1.15}
+.lb b{display:block;font-size:16px;font-weight:800}.lb span{font-size:14px}.lb span:empty{display:none}
+.lb.who{background:var(--ink);color:#fff}.lb.goal{background:var(--sun)}.lb.host{background:var(--red);color:#fff}.lb.gate{background:#0a6f86;color:#fff}
+#info{position:fixed;left:50%;top:66px;transform:translateX(-50%);width:min(600px,calc(100% - 20px));background:var(--paper);border-radius:20px;padding:12px 16px 14px;display:grid;gap:4px;z-index:2;line-height:1.36}
+#ride{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 20px));background:var(--paper);border-radius:20px;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;z-index:2}#ride[hidden]{display:none}#rh{font-size:17px;color:#7a4a35;font-variant-numeric:tabular-nums}#rt{margin:0;grid-column:1;min-height:2.7em;line-height:1.35}#rl{grid-column:2;grid-row:1/3;min-height:46px;background:var(--red);color:#fff}
+#info.who{border-top:0;box-shadow:inset 0 0 0 3px var(--sun)}
+#info h2{padding-right:44px}#is{font-size:15px;font-weight:600;color:#7a4a35}
+#info.chat~#tip{display:none}#ip span.on,#hp span.on{background:#ffdf8f;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.acts button{min-height:46px;background:#f0dfc2}#try{background:var(--red);color:#fff}
+.shut{position:absolute;right:8px;top:8px;min-height:44px;width:44px;padding:0;font-size:24px;background:none}
+.card{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(540px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;background:var(--paper);border-radius:22px;padding:14px 18px 18px;display:grid;gap:9px;z-index:4}
+#panel h2{padding-right:44px}#pc{font-size:15px;font-weight:700;color:#7a4a35;padding-right:44px;margin-bottom:-6px}
+b.a{color:var(--across)}b.u{color:var(--up)}
+#dials{display:grid;gap:8px}
+.dial{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center}
+.dial button{background:var(--sun);font-size:32px;min-height:56px;padding:0;line-height:1}
+.num{font-size:40px;font-weight:800;line-height:1}.unit{font-size:15px;display:block;line-height:1.2}
+#msg{padding:9px 13px;border-radius:12px;background:#ffe3a3}#msg.ok{background:#bfe8d2}
+#start{padding:20px 22px 22px}
+#start input{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:6px 14px;font-family:inherit;user-select:text;-webkit-user-select:text}
+.pick{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+#cols,#gen{display:flex;gap:10px;align-items:center}
+#cols button{width:42px;min-height:42px;padding:0;border-radius:50%}
+#cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+.snd2{display:flex;flex-wrap:wrap;gap:8px}#vo,#st{background:#f0dfc2;min-height:44px}#sm{margin:0;font-weight:600}#gen button{background:#f0dfc2}#gen button[aria-pressed=true]{background:var(--ink);color:#fff}
+.learn{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.learn li{background:#ffe3a3;border-radius:12px;padding:5px 12px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{width:100%}.two .alt{background:var(--sun);min-height:54px}
+#ml{display:grid;gap:7px}
+#ml button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;background:#fbe8c6;width:100%;padding:8px 14px;line-height:1.25;font-weight:600}
+#ml button:hover{background:var(--sun)}#ml b{font-size:18px;font-weight:800}#ml span{grid-row:2;font-family:Mukta,sans-serif;font-size:15px}#ml i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-family:Mukta,sans-serif;font-size:15px}
+#mw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mw button{display:grid;gap:2px;text-align:left;align-content:end;min-height:96px;padding:12px 14px;color:#fff;line-height:1.2;background:#1c6f8c linear-gradient(#63b3cf 0 45%,#1c6f8c 45%)}
+#mw .w1{background:#14183a linear-gradient(#14183a 0 40%,#39336e)}#mw .w2{background:#1d0f3a radial-gradient(circle at 82% 26%,#e8b877 0 17px,#1d0f3a 18px)}#mw .w3{background:#a82c22 repeating-linear-gradient(90deg,#c4352c 0 22px,#a82c22 22px 44px)}
+#mw b{font-size:21px;font-weight:800}#mw span{font:600 15px/1.2 Mukta,sans-serif}#mw [aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}#sky{background:#f0dfc2;justify-self:start}
+#hd,#qc{font-size:15px;font-weight:700;color:#7a4a35;margin-top:-6px}#hp{font-size:21px;line-height:1.35;min-height:2.7em}#hg{background:var(--red);color:#fff;flex:1;min-height:54px;font-size:21px}#host .acts button{min-height:54px}
+#qc{margin:0;padding-right:44px}#qs{font-size:24px;line-height:1;color:#a86400;letter-spacing:3px}#qq{font-size:21px;line-height:1.25}#qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}#qo button{padding:6px 8px;background:#fbe8c6;min-height:52px;line-height:1.2}#qo button:hover{background:var(--sun)}#qo .no{background:#f3c9bf;text-decoration:line-through}#qo .yes{background:#7ccfa3;opacity:1}
+#qm,#lk{padding:9px 13px;border-radius:12px;background:#ffe3a3}#qm.ok,#lk{background:#bfe8d2}
+#lab h2{padding-right:44px}.do b{color:var(--red)}#lx{display:grid;gap:4px}#lx label{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-weight:600}#lx b{font-family:"Baloo 2",sans-serif;font-size:20px;line-height:1.3}#lx input{grid-column:1/3;width:100%;height:36px;margin:0;accent-color:var(--red);touch-action:pan-y}#lr{font-size:19px;line-height:1.35;background:#fbe8c6;border-radius:12px;padding:8px 13px}
+#album{width:min(760px,calc(100% - 20px))}#album h2{padding-right:44px}#cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}#cg button{padding:0 0 8px;display:grid;gap:3px;background:#efe3cd;text-align:center;overflow:hidden;line-height:1.15;align-content:start}#cg div{aspect-ratio:1;background:#8f8577 url(cards.jpg) 0 0/1100% 100%;filter:grayscale(1) brightness(.8)}#cg .some div{filter:grayscale(.6)}#cg .won{background:var(--sun)}#cg .won div{filter:none}#cg b{font-size:15px;padding:0 6px;font-weight:800}#cg span{font-size:17px;letter-spacing:2px;color:#7a4300}
+#fade{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#1a1030;color:#fff;font:800 40px "Baloo 2",sans-serif}
+#mo{font-size:14px;line-height:1.35}#mapc h2{padding-right:44px}
+@media(min-width:900px) and (min-height:521px){#start{left:auto;right:6vw;bottom:50%;transform:translateY(50%);width:440px}}
+@media(min-width:900px) and (min-height:521px){#info.chat{left:auto;right:24px;top:50%;transform:translateY(-50%);width:410px}}
+@media(min-width:900px) and (min-height:521px){#panel,#lab,#quiz,#host{left:auto;right:24px;bottom:50%;transform:translateY(50%);width:410px}}
+@media(max-width:480px){h1{font-size:40px}body{font-size:17px}#goal{font-size:14px;padding:8px 10px}#goal i{margin-right:6px}#top{gap:6px;padding:10px 8px}#top button{padding:4px 9px;font-size:15px}#tip{font-size:16px}#info{font-size:16px;top:62px;padding:10px 14px 12px}h2{font-size:22px}.dial button{min-height:52px}#hp{font-size:19px}#qq,#lr{font-size:18px}#cg{grid-template-columns:repeat(3,1fr)}#cg b{font-size:14px}}
+@media(max-height:520px){.card{gap:6px;padding:10px 14px}.dial button{min-height:46px}.num{font-size:30px}h2{font-size:20px}#panel,#lab,#quiz,#host{left:auto;right:10px;transform:none;width:min(380px,48%);font-size:16px}#hp,#qq{font-size:18px}#qo button{min-height:44px}#stick{width:104px;height:104px}#info{font-size:15px;width:min(640px,64%)}#info.chat{left:auto;right:10px;transform:none;width:min(380px,48%)}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D maths world"></canvas>
+<div id="labels"></div>
+<div id="top"><div id="goal" hidden><i></i><span id="goalt"></span></div>
+<button id="mp" hidden></button><button id="cb" hidden></button><button id="snd" hidden></button><button id="lang">हिंदी</button></div>
+<div id="toast" role="status" hidden></div>
+<section id="info" role="status" hidden><button id="ix" class="shut" aria-label="Close">×</button><h2 id="in"></h2><p id="is"></p><p id="ip"></p><div class="acts"><button id="try"></button><button id="hear" hidden></button></div></section>
+<div id="stick" hidden><div id="knob"></div></div>
+<div id="tip" hidden></div>
+<section id="start" class="card"><h1 id="t0">Ganit Island</h1><p id="t1">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
+<input id="nick" maxlength="14" autocomplete="off" placeholder="Your name (you can skip this)" aria-label="Your name">
+<div class="pick"><div id="gen"><button id="g0">Boy</button><button id="g1">Girl</button></div><div id="cols"></div></div><div class="snd2"><button id="vo" hidden></button><button id="st"></button></div><p id="sm" role="status" hidden></p><button id="go" class="main" disabled>Making the world…</button></section>
+<section id="panel" class="card" hidden><button id="x" class="shut" aria-label="Close">×</button><p id="pc"></p><h2 id="pt"></h2><p id="pq"></p>
+<div id="dials"><div class="dial" id="d0"><button id="l0" aria-label="Less">−</button><div><span class="num" id="n0" aria-live="polite"></span><span class="unit" id="u0"></span></div><button id="m0" aria-label="More">+</button></div>
+<div class="dial" id="d1" hidden><button id="l1" aria-label="Less">−</button><div><span class="num" id="n1" aria-live="polite"></span><span class="unit" id="u1"></span></div><button id="m1" aria-label="More">+</button></div></div>
+<p id="msg" role="status" hidden></p><button id="act" class="main"></button></section>
+<section id="mapc" class="card" hidden><button id="mx" class="shut" aria-label="Close">×</button><h2 id="mt"></h2><div id="mw"></div><h2 id="ms"></h2><p id="mn"></p><button id="sky"></button><div id="ml"></div><p id="mo"></p></section>
+<section id="host" class="card" hidden><h2 id="hn"></h2><p id="hd"></p><p id="hp" role="status"></p><div class="acts"><button id="hg"></button><button id="hh" hidden></button></div></section>
+<section id="quiz" class="card" hidden><button id="qz" class="shut" aria-label="Close">×</button><p id="qc"></p><p id="qs"></p><h2 id="qq"></h2><div id="qo"></div><p id="qm" role="status" hidden></p><button id="qx" class="main" hidden></button></section>
+<section id="ride" hidden><b id="rh"></b><p id="rt" role="status"></p><button id="rl"></button></section>
+<section id="lab" class="card" hidden><button id="lz" class="shut" aria-label="Close">×</button><h2 id="ln"></h2><p class="do"><b id="lt"></b> <span id="lg"></span></p><div id="lx"></div><p id="lr" aria-live="polite"></p><p id="lk" role="status" hidden></p></section>
+<section id="album" class="card" hidden><button id="cx" class="shut" aria-label="Close">×</button><h2 id="ct"></h2><p id="cn"></p><div id="cg"></div></section>
+<div id="fade" hidden></div>
+<section id="win" class="card" hidden><h2 id="wt"></h2><p id="wd"></p><ul class="learn" id="wl"></ul><p id="wj"></p><div class="two"><button id="stay" class="alt"></button><button id="again" class="main"></button></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="people.js"></script>
+<script src="bag.js"></script>
+<script src="human.js"></script>
+<script src="pics.js"></script>
+<script src="trees.js"></script>
+<script src="nature.js"></script>
+<script src="life.js"></script>
+<script src="objects.js"></script>
+<script src="labs.js"></script>
+<script src="worlds.js"></script>
+<script src="sound.js"></script>
+<script src="words.js"></script>
+<script src="lab-words.js"></script>
+<script src="quiz-words.js"></script>
+<script src="fox.js"></script>
+<script src="more.js"></script>
+<script src="voices.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
