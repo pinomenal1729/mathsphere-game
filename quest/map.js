@@ -45,7 +45,7 @@ const IslandMap=G=>{
   /* the paths: planks where a bridge is built, dots where it is not */
   for(let i=0;i<(G.hall()?9:8);i++){const a=P[i],b=P[i+1],ok=i<G.stage()||i<(Save.S.old|0)||i===8,mx=(a.x+b.x)/2+(tall?(i%2?30:-30):0),my=(a.y+b.y)/2+(tall?0:26),d=`M${f(a.x)} ${f(a.y)}Q${f(mx)} ${f(my)} ${f(b.x)} ${f(b.y)}`;s+=ok?`<path d="${d}" fill="none" stroke="#6b4327" stroke-width="13"/><path d="${d}" fill="none" stroke="#e2b77e" stroke-width="9" stroke-dasharray="6 2.5"/>`:`<path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round" opacity=".8"/>`}
   for(let i=0;i<10;i++)s+=isle(i);
-  {const i=hereI(),p=P[i],y=p.y-46;s+=`<g class="here" transform="translate(${f(p.x)} ${f(y)})"><path d="M0 14L-9-2A15 15 0 1 1 9-2Z" fill="${G.color()}" stroke="#fff" stroke-width="3"/><circle cy="-13" r="5" fill="#fff"/><g transform="translate(0 -36)"><rect x="-54" y="-15" width="108" height="22" rx="9" fill="#3a1420"/><text y=".8" text-anchor="middle" fill="#fff">${esc(w.here)}</text></g></g>`}
+  {const i=hereI(),p=P[i],y=p.y-46;s+=`<g class="here" transform="translate(${f(p.x)} ${f(y)})"><path d="M0 14L-9-2A15 15 0 1 1 9-2Z" fill="${G.color()}" stroke="#fff" stroke-width="3"/><circle cy="-13" r="5" fill="#fff"/><g transform="translate(${i===8?-76:0} ${i===8?-10:-36})"><rect x="-54" y="-15" width="108" height="22" rx="9" fill="#3a1420"/><text y=".8" text-anchor="middle" fill="#fff">${esc(w.here)}</text></g></g>`}
   const v=$('msv');v.innerHTML=s;view();for(const g of v.querySelectorAll('.isl')){g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();pick(+g.dataset.i)}}}}
  const view=()=>$('msv').setAttribute('viewBox',vb.map(f).join(' '));
  function zoom(k,cx,cy){const w=Math.min(full[2]*1.05,Math.max(full[2]/5,vb[2]*k)),q=w/vb[2];if(cx===undefined){cx=vb[0]+vb[2]/2;cy=vb[1]+vb[3]/2}vb[0]=cx-(cx-vb[0])*q;vb[1]=cy-(cy-vb[1])*q;vb[2]=w;vb[3]*=q;keep();view()}
@@ -56,7 +56,7 @@ const IslandMap=G=>{
  const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e},btn=(x,g,main)=>{const b=el('button',main?'main':'');b.type='button';b.textContent=x;b.onclick=()=>{G.sound('click');g()};return b};
  function panel(){const w=W(),i=sel,st=state(i),k=k_(),q=QW[G.lang()],a=el('div','acts'),L=[];
   L.push(el('h2','',(i<9?`<small>${w.island(i+1)}</small> ${LESSONS[i].name[k]}`:w.hall)),el('p','stt s'+st,(st?'':icon('lock'))+w.st[st]+(i<9?' · '+LESSONS[i].cls[k]:'')));
-  L.push(el('p','',i<9?`<b>${w.aim}:</b> ${LESSONS[i].aim[k]}`:w.hallA));
+  L.push(el('p','',i<9?`<b>${w.aim}:</b> ${LESSONS[i].aim[k]}`:w.hallA));if(i===9)L.push(el('p','mxp',NEWW[G.lang()].hallL(Save.count(),RI.filter(r=>(G.cards[r.who]||0)>2).length)));
   if(!st)L.push(el('p','lockd',`<b>${w.how}:</b> ${i===9?w.hallH:G.t().locked(i)}`));
   if(G.roam()&&i<9){const u=el('ul','has');for(const s of signs(i))if(s.s!=='gate')u.append(el('li','',icon(s.s)+`<span>${esc(s.s==='who'?s.n.split(' · ')[0]:s.n)}</span>`));L.push(el('b','',w.acts),u);a.append(btn(w.lesson,()=>G.lesson(i)));if(i===0)a.append(btn(w.garden,()=>G.garden()))}
   else if(i<9&&st){const at=Save.at(i),o=el('ol','stp');q.steps.forEach((n,j)=>o.append(el('li',j<at||at>5?'ok':j===at?'now':'',n)));L.push(o);const m=Save.S.mastery[i];L.push(el('p','mxp',`<b>${xpOf(i)}</b> ${w.xp}${m?' · '+w.best(m.best,RULES.challenge.questions):''}`));

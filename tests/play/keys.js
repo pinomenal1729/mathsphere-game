@@ -1,0 +1,6 @@
+const ev=(f,a)=>p.evaluate(f,a);await ev(()=>{ganit.enter();if(ganit.mode==='host')ganit.shutHost()});await go(1);const W=()=>ev(()=>{const e=document.activeElement;return e.tagName+'#'+e.id+' '+(e.textContent||'').slice(0,30)});
+await ev(()=>document.getElementById('goal').focus());await p.keyboard.press('Enter');for(let i=0;i<8&&await ev(()=>ganit.mode)==='free';i++)await go(.5);console.log(await st(),'|',await W());
+for(let i=0;i<14;i++){await p.keyboard.press('Tab');if(i%3===2){}}console.log('tab stays in panel',await ev(()=>!!document.activeElement.closest('#learn')||document.activeElement===document.body),await W());
+await ev(()=>document.getElementById('lqn').focus());await p.keyboard.press('Enter');await go(.3);await p.keyboard.press('Enter');await go(.3);console.log(await ev(()=>document.getElementById('lqb').textContent.slice(0,60)),'|',await W());
+await p.keyboard.press('Escape');await go(.3);console.log('esc',await st());
+await ev(()=>{const b=document.getElementById('goal');b.click()});await go(3);await ev(()=>Memo.note('slope.rise',false));await p.reload();await p.waitForFunction(()=>window.ganit&&ganit.LV.length&&!document.getElementById('go').disabled);console.log('resume step',await ev(()=>JSON.stringify([Save.S.step[0],Save.at(0),Memo.fixes&&Memo.fixes().length])));

@@ -107,6 +107,7 @@ body.clean #goal,body.clean #cb,body.clean #lang,body.clean #labels,body.clean #
 #fade.curtain{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:linear-gradient(#7fb4d6,#cfe6ee);color:var(--ink);font:800 26px/1.3 "Baloo 2",Mukta,sans-serif;text-align:center;padding:24px;animation:fade .28s}#fade[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="quest/quest.css?v=1">
+<link rel="stylesheet" href="quest/v3.css?v=1">
 </head>
 <body>
 <div id="load"><div class="lt" aria-hidden="true"><b style="--i:0">M</b><b style="--i:1">A</b><b style="--i:2">T</b><b style="--i:3">H</b><b style="--i:4">S</b><b style="--i:5">P</b><b style="--i:6">H</b><b style="--i:7">E</b><b style="--i:8">R</b><b style="--i:9">E</b></div><div class="lp"><i></i></div><p id="ld" aria-hidden="true">3.</p><p id="lw" role="status"></p><button id="beg" class="play" hidden></button></div>
@@ -114,7 +115,7 @@ body.clean #goal,body.clean #cb,body.clean #lang,body.clean #labels,body.clean #
 window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.getElementById('ld').textContent=D.slice(0,2+Math.round(k*18))}}</script>
 <canvas id="view" aria-label="3D maths world"></canvas>
 <div id="labels"></div>
-<div id="top"><div id="goal" hidden><i aria-hidden="true"></i><span id="goalt"></span></div>
+<div id="top"><div id="goal" role="button" tabindex="0" hidden><i aria-hidden="true"></i><span id="goalt"></span></div>
 <button id="xp" hidden></button><button id="mp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v15M16 6v15" stroke="currentColor" stroke-width="2"/></svg><span></span></button><button id="cb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3" fill="#7f1735"/><circle cx="12" cy="10" r="4.4" fill="none" stroke="#ffc629" stroke-width="2"/><path d="M8 18h8" stroke="#ffc629" stroke-width="2"/></svg><span></span></button><button id="dirb" hidden></button><button id="set" hidden></button><button id="lang">हिंदी</button></div>
 <button id="pr" hidden></button><p id="sub" role="status" hidden></p><button id="skp" hidden></button>
 <div id="toast" role="status" hidden></div><div id="gain" role="status" hidden></div>
@@ -122,6 +123,9 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <button id="roam" hidden></button>
 <div id="stick" role="group" hidden><i id="pad-u"></i><i id="pad-l"></i><i id="pad-r"></i><i id="pad-d"></i></div>
 <div id="tip" hidden></div>
+<div id="left" hidden><div id="trk"><span></span><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button id="day" hidden></button></div>
+<div id="isle" role="status" hidden></div>
+<div id="coach" hidden><b id="coacht"></b><button id="coachx"></button><ol id="coachl"></ol></div>
 <section id="start"><h1 id="t0" class="vh">MATHSPHERE</h1><p id="t1" class="vh">Walk through a 3D world of maths. Touch it, change it, and win a card from 11 great mathematicians.</p>
 <button id="bk" hidden aria-label="Back">‹</button><div id="ib" hidden><i aria-hidden="true"></i><p id="iq" role="status"></p></div>
 <button id="g0" class="hot" hidden></button><button id="g1" class="hot" hidden></button><div id="cols" hidden></div>
@@ -139,7 +143,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <p id="pb" role="status" hidden></p>
 <section id="ride" hidden><b id="rh"></b><p id="rt" role="status"></p><button id="rl"></button></section>
 <section id="lab" class="card" hidden><button id="lz" class="shut" aria-label="Close">×</button><h2 id="ln"></h2><p class="do"><b id="lt"></b> <span id="lg"></span></p><div id="lx"></div><p id="lr" aria-live="polite"></p><p id="lk" role="status" hidden></p><button id="lnx" class="main" hidden></button></section>
-<section id="learn" class="card" hidden aria-live="off"><header><p id="lqc"></p><button id="lqx" class="shut" aria-label="Close">×</button><ol id="lqs"></ol><div id="lqt" hidden><span class="tb"><i id="lqb_"></i></span><b id="lqtt" aria-hidden="true"></b><button id="lqtp"></button><span id="lqtl" class="vh" role="status"></span></div></header><div id="lqb"></div><p id="lqm" role="status" hidden></p><div id="lqa" class="acts"></div></section>
+<section id="learn" class="card" tabindex="-1" hidden aria-live="off"><header><p id="lqc"></p><button id="lqx" class="shut" aria-label="Close">×</button><ol id="lqs"></ol><div id="lqt" hidden><span class="tb"><i id="lqb_"></i></span><b id="lqtt" aria-hidden="true"></b><button id="lqtp"></button><span id="lqtl" class="vh" role="status"></span></div></header><div id="lqb"></div><p id="lqm" role="status" hidden></p><div id="lqa" class="acts"></div></section>
 <section id="gard" class="card" hidden><button id="gz" class="shut" aria-label="Close">×</button><h2 id="gn"></h2><p id="gq"></p>
 <div><label id="gl" for="gi"></label><input id="gi" type="text" maxlength="48" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"></div><div id="gk"></div>
 <p id="gm" role="status"></p><div id="gs"></div><div id="gx"></div><div class="grow"><div id="gc"></div><button id="gp"></button></div><div id="gf"></div></section>
@@ -151,6 +155,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <label class="opt"><span id="s_v"></span><input id="volr" type="range" min="0" max="100" step="5"></label>
 <div class="opt"><button id="snd"></button><button id="vo2"></button></div>
 <div class="opt"><button id="cmp"></button><button id="clean" aria-pressed="false"></button><button id="less" aria-pressed="false"></button></div>
+<div class="opt"><button id="big" aria-pressed="false"></button><button id="hc" aria-pressed="false"></button></div>
 <p id="s_n"></p><div class="acts"><button id="roam2"></button><button id="home"></button><button id="rst"></button></div><p id="s_k"></p></section>
 <section id="album" class="card wide" hidden><button id="cx" class="shut" aria-label="Close">×</button><h2 id="ct"></h2><div id="ptabs" role="tablist"></div><div id="pbody"></div></section>
 <div id="fade" hidden></div>
@@ -158,7 +163,7 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="lib/three.min.js?v=128"></script><script src="light.js?v=2"></script><script>LOAD(0.09)</script>
 <script src="people.js?v=3"></script><script>LOAD(0.5)</script>
 <script src="bag.js"></script><script>LOAD(0.52)</script>
-<script src="human.js?v=4"></script>
+<script src="human.js?v=5"></script>
 <script src="pics.js"></script><script>LOAD(0.73)</script>
 <script src="trees.js"></script><script>LOAD(0.91)</script>
 <script src="nature.js?v=7"></script>
@@ -178,19 +183,22 @@ window.LOAD=k=>{document.documentElement.style.setProperty('--ld',k);document.ge
 <script src="pi-voice.js?v=5"></script>
 <script src="pi.js?v=2"></script>
 <script src="intro.js?v=5"></script>
-<script src="quest/rules.js?v=1"></script>
-<script src="quest/save.js?v=2"></script>
+<script src="themes.js?v=1"></script>
+<script src="quest/rules.js?v=2"></script>
+<script src="quest/save.js?v=3"></script>
+<script src="quest/review.js?v=1"></script>
 <script src="quest/figures.js?v=1"></script>
 <script src="quest/bank-1.js?v=1"></script>
 <script src="quest/bank-2.js?v=1"></script>
-<script src="quest/lessons.js?v=1"></script>
-<script src="quest/words-2.js?v=1"></script>
+<script src="quest/lessons.js?v=2"></script>
+<script src="quest/plus.js?v=1"></script>
+<script src="quest/words-2.js?v=2"></script>
 <script src="quest/island-labs.js?v=1"></script>
 <script src="quest/weather.js?v=1"></script>
-<script src="quest/quest.js?v=1"></script>
-<script src="quest/map.js?v=2"></script>
-<script src="quest/passport.js?v=2"></script>
-<script>LOAD(1)</script><script src="game.js?v=9"></script>
+<script src="quest/quest.js?v=2"></script>
+<script src="quest/map.js?v=3"></script>
+<script src="quest/passport.js?v=3"></script>
+<script>LOAD(1)</script><script src="game.js?v=10"></script>
 <script src="install.js?v=1"></script>
 </body>
 </html>

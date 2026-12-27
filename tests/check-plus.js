@@ -1,0 +1,11 @@
+/* node tests/check-plus.js   Looks at every starting check, explanation, real task and mistake message in quest/plus.js. */
+const P=require('../quest/plus.js'),R=require('../quest/rules.js'),B=require('../quest/bank-1.js');require('../quest/bank-2.js');let bad=0,n=0;
+var bugs={};
+const no=(...a)=>{bad++;if(bad<40)console.log('BAD',...a)},two=(s,w)=>{n++;if(!Array.isArray(s)||s.length!==2||!s[0]||!s[1]||/undefined|NaN/.test(s.join())||/[\u0900-\u097f]/.test(s[0]))no(w,JSON.stringify(s))},tx=(s,w)=>Array.isArray(s)?two(s,w):(typeof s!=='string'||!s)&&no(w,s);
+const rnd={i:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),p:L=>L[Math.floor(Math.random()*L.length)],s:L=>[...L].sort(()=>Math.random()-.5)};
+const ask=(z,w)=>{two(z.q,w);if(z.k==='mcq'||z.o){z.o.forEach(o=>tx(o,w));if(new Set(z.o.map(String)).size!==z.o.length)no(w,'same options')}else for(const p of z.k==='multi'?z.parts:[z])if(!isFinite(p.a))no(w,'answer',p.a);z.h.forEach(h=>two(h,w));two(z.w,w);const A=z.k==='multi'?z.parts.map(p=>p.a):[z.a];for(const[v,m,i]of z.bug||[]){two(m,w);if(Math.abs(v-A[i||0])<1e-6)no(w,'the right answer is called a mistake',v)}};
+for(const{id}of R.islands){const p=P[id];p.mark.forEach(x=>two(x,id));if(p.check.length!==3)no(id,'check');p.check.forEach(c=>ask(c,id+' check'));
+ two(p.say.w,id);if(p.say.s[0].filter(Array.isArray).length!==p.say.s[1].filter(Array.isArray).length)no(id,'gaps');for(const s of p.say.s)for(const g of s)if(Array.isArray(g)&&new Set(g).size!==g.length)no(id,'gap');
+ two(p.task.t,id);for(let i=0;i<60;i++){const t=p.task.make(rnd);two(t.story,id);if(!/^<svg/.test(t.fig()))no(id,'fig');if(t.steps.length!==3)no(id,'steps');t.steps.forEach((s,j)=>ask(s,id+' task '+j))}
+ for(const k in p.bug){const r=B[id].find(r=>r.id===k);if(!r){no(id,'no question',k);continue}for(let i=0;i<150;i++){const z=r.make(rnd),L=p.bug[k](z.v||{});if(r.k==='mcq'){if(L.length!==z.o.length)no(id,k,L.length,'for',z.o.length);L.slice(1).forEach(m=>two(m,id+' '+k))}else{const A=z.parts?z.parts.map(q=>q.a):[z.a];for(const[v,m,j]of L){two(m,id+' '+k);if(Math.abs(v-A[j||0])<=(z.tol||1e-6))bugs[k]=(bugs[k]||0)+1}}}}}
+console.log(n,'texts,',bad,'problems');if(bugs&&Object.keys(bugs).length)console.log('sometimes equal to the right answer (the game then never shows them):',JSON.stringify(bugs));process.exit(bad?1:0);

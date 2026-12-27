@@ -6,7 +6,7 @@ const LESSONS=(()=>{
 const F=typeof Fig!=='undefined'?Fig:require('./figures.js'),{plot,line,txt,pt,vec,fn,poly,tri}=F;
 const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`,rt=a=>`√<span class="rt">${a}</span>`,R=Math.PI/180;
 return[
-/* 1 */{name:['Slope','ढाल'],cls:['Classes 9–11','कक्षा 9–11'],aim:['Measure how steep a line is, and use it to build.','रेखा कितनी खड़ी है, यह नापो और उससे पुल बनाओ।'],
+/* 1 */{name:['Slope','ढाल'],cls:['Classes 9 and 11','कक्षा 9 और 11'],aim:['Measure how steep a line is, and use it to build.','रेखा कितनी खड़ी है, यह नापो और उससे पुल बनाओ।'],
  story:['The bridge to the next island has fallen into the sea. The old builders left only one number on a stone: the slope. Find out what that number means, and we can build the bridge again.','अगले टापू का पुल समुद्र में गिर गया है। पुराने कारीगर पत्थर पर बस एक संख्या छोड़ गए: ढाल। उस संख्या का मतलब खोजो, और हम पुल फिर से बना लेंगे।'],
  guess:{q:['One ramp goes 3 m up over 4 m across. Another goes 6 m up over 8 m across. Which one is steeper?','एक ढलान 4 मीटर आगे जाने पर 3 मीटर चढ़ती है। दूसरी 8 मीटर आगे जाने पर 6 मीटर। कौन-सी ज़्यादा खड़ी है?'],
   o:[['They are equally steep','दोनों बराबर खड़ी हैं'],['The second one','दूसरी'],['The first one','पहली']],
@@ -91,7 +91,7 @@ return[
    p:['A pure sound, the current in your home and the tide in a harbour are close to sine waves. A higher note has a bigger k. A louder one has a bigger A. In India, Aryabhata made a table of these heights more than 1,500 years ago.','शुद्ध ध्वनि, घर की बिजली और बंदरगाह का ज्वार-भाटा लगभग साइन तरंग जैसे हैं। ऊँचे सुर में k बड़ा होता है। तेज़ आवाज़ में A बड़ा होता है। भारत में आर्यभट ने 1,500 से भी ज़्यादा साल पहले इन ऊँचाइयों की तालिका बनाई थी।']}],
  end:['You can read the height, the period and the angles of a sine wave.','अब तुम साइन तरंग की ऊँचाई, आवर्त और कोण पढ़ सकते हो।'],
  skill:{val:['sine as a height','ऊँचाई के रूप में साइन'],max:['the limits of sine','साइन की सीमाएँ'],rad:['degrees and radians','डिग्री और रेडियन'],amp:['the height of a wave','तरंग की ऊँचाई'],period:['the period','आवर्त'],twin:['two angles, one sine','दो कोण, एक साइन'],tide:['changing A and k','A और k बदलना'],arc:['the length of an arc','चाप की लंबाई'],wheel:['heights on a wheel','झूले पर ऊँचाई'],mirror:['why sin(180° − θ) = sin θ','sin(180° − θ) = sin θ क्यों']}},
-/* 7 */{name:['Vectors','सदिश'],cls:['Classes 11–12','कक्षा 11–12'],aim:['Add pushes, and find how much of a push helps you.','धक्कों को जोड़ो, और देखो कि कितना धक्का काम आता है।'],
+/* 7 */{name:['Vectors','सदिश'],cls:['Class 12, and Class 11 physics','कक्षा 12, और कक्षा 11 भौतिकी'],aim:['Add pushes, and find how much of a push helps you.','धक्कों को जोड़ो, और देखो कि कितना धक्का काम आता है।'],
  story:['The wind is strong today, and it does not blow where you want to go. But two pushes always add up to one. Learn to add arrows, and the balloon will go exactly where you say.','आज हवा तेज़ है, और वह उधर नहीं बहती जिधर तुम्हें जाना है। लेकिन दो धक्के मिलकर हमेशा एक धक्का बन जाते हैं। तीर जोड़ना सीखो, और गुब्बारा ठीक वहीं जाएगा जहाँ तुम कहो।'],
  guess:{q:['A push makes a right angle with the path of the boat. How much of that push points along the path?','एक धक्का नाव के रास्ते से समकोण बनाता है। उस धक्के का कितना हिस्सा रास्ते की दिशा में है?'],
   o:[['Nothing','कुछ नहीं'],['Half of it','आधा'],['All of it','पूरा']],

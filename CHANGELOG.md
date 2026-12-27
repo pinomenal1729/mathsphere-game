@@ -1,5 +1,30 @@
 # Changelog
 
+## 28 December 2026: 3.0, a complete way to learn
+
+**Three playtest problems**
+
+- **People and signs can be tapped.** Tap a teacher, an experiment, a notebook or a gate, also its name label: you walk there and it opens.
+- **Clear progress.** The game counts mastered islands ("2 of 9 islands mastered. Next: ...") and never bridges. Each lesson is "Step 3 of 7", and a tap on the goal bar takes you to the next step.
+- **Fly off the curve.** The slide now ends at the x you choose and the flight follows the tangent there. At x = 4 you see the take-off, the tangent line and the straight flight.
+
+**The learning loop, on all nine islands**
+
+- Goal with a 3 question start check, Predict (and how sure you are), Move it, Explain in your own sentence, Practise from easy to hard, a real task at the landmark, the Gate, Remember.
+- A wrong answer gets a hint for that mistake where the mistake is known, then one more question of the same kind with new numbers.
+- Later islands start and end at a higher level (`climb` in `quest/rules.js`).
+- **Remember Gate** (3 old questions before a new island), **Daily Mix** (5 due questions, after 1, 7, 21 and 60 days), **Fix My Mistake** (a mistake leaves the list after right answers on 2 days).
+- **My learning** in the passport: Not started, Learning, Can do, Remembered. "Remembered" needs a right answer 7 or more days later. Points and speed do not count. A backup code moves progress to another device; it does not contain the name.
+
+**The look and feel**
+
+- Questions, experiments and puzzles have their own panel beside the picture (below it on a phone held upright). Nothing covers the 3D any more.
+- Nine landmarks: mountain road with ramps, truss bridge and building site, open-air theatre, survey tower, water garden, music hall, harbour, coaster track, school fair. A short film view shows each one when you arrive.
+- People greet with joined hands, a hand on the heart or a wave, point, show sizes, nod, lean in, and look around when alone.
+- First steps guide, island titles, larger text, strong contrast, keyboard use. The gate clock is off unless you turn it on.
+
+Tested in a test browser: all 9 islands from start to end with right and wrong answers (laptop in English and Hindi, phone size in English), the opening, touch, keyboard, points rules, cards, Hall, hidden numbers, Free roam, reviews after 1 and 8 days, backup code. One picture takes as long as in 2.3 (laptop about 720 ms, phone size about 370 ms on the test computer without a graphics card). About 37,000 generated texts checked for wrong or double answers. Not tested on a real phone, not read by a teacher, not tried with students.
+
 ## 23 December 2026: 2.3, Free roam
 
 - **Free roam**: explore all nine islands and the Hall without solving anything. Every bridge is built, also at the five places that were only rides before. The button is on the start page, on the game screen and in Settings; one tap brings the puzzles back.

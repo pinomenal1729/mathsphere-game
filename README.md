@@ -28,10 +28,12 @@ After the ninth island the Hall of Mathematics rises from the sea. Light its lam
 
 ## How an island works
 
-Discover, Predict, Experiment, Understand, Practise, Challenge, Reward.
+Goal, Predict, Move it, Explain, Practise, Gate, Remember.
 
-- Practice has no clock, takes no points and gives hints.
-- The challenge has 5 questions with 30, 60 or 90 to 120 seconds each. You need 4 of 5. You can pause, or play without a clock. A new try brings new questions.
+- **Goal** starts with 3 quick questions on what you need first, with a short reminder if one is missing.
+- **Practise** has no clock, takes no points, gives hints for the mistake you made, and ends with a real task at the island's landmark.
+- **The gate** has 5 questions. You need 4 of 5. The clock is off unless you turn it on. A new try brings new questions.
+- **Remember**: old questions come back after 1, 7, 21 and 60 days in the Daily Mix, and 3 of them before each new island. Wrong ones go to Fix My Mistake. The passport page "My learning" shows Learning, Can do or Remembered for each island.
 - MathXP: +100 for a right answer at the first try, up to +50 for speed, -10 and a hint for a wrong one. Points never go below zero, and the same question never pays twice. Mastering an island gives +250 and a badge.
 - Mastery is separate from points. You cannot buy or skip a gate in the adventure.
 
@@ -68,6 +70,7 @@ The round pad has four arrows: up and down walk, left and right turn. A finger b
   - `map.js`, `passport.js`, `weather.js`, `figures.js`, `island-labs.js` (new experiments), `words-2.js` (English and Hindi), `quest.css`.
 - `intro.js` is the opening. `toys.js` holds the small things beside the mathematicians.
 - `light.js` is the light picture. `install.js` is the Install button, `sw.js` keeps the game for playing without internet, `manifest.webmanifest` and `app/` are the name, icons and pictures for installing. `lib/` holds the 3D engine and the fonts.
+- `quest/plus.js` holds the start checks, own-sentence texts, real tasks and mistake feedback; `quest/review.js` the memory plan and the backup code; `themes.js` the nine landmarks; `quest/v3.css` the panel and the new screens.
 - `android/` is the Android app: `Main.java` shows the game files that are packed inside the app. `android/build.sh` builds it and says what it needs. Raise `versionCode` in `AndroidManifest.xml` for every new file. The signing key is not here. **Keep it safe and private: without it phones refuse every later update.**
 - `source/make-voices` makes the voices. `source/make-people/people.py` makes `people.js`; the other scripts there are history.
 - `source/old-versions/` holds earlier versions: `v3-race/` is the two-player race, `worlds/` the old Night City, Space and Carnival.

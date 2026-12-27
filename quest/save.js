@@ -5,7 +5,7 @@ const Save=(()=>{
   const LS=()=>{try{return typeof localStorage!=='undefined'?localStorage:null}catch(e){return null}};
   const get=k=>{try{return LS().getItem(k)}catch(e){return null}},put=(k,v)=>{try{LS().setItem(k,v)}catch(e){}};
   const parse=(s,d)=>{try{const o=JSON.parse(s);return o&&typeof o==='object'?o:d}catch(e){return d}};
-  const fresh=()=>({v:2,xp:0,once:{},step:{},mastery:{},badges:{},adv:{},used:{},hall:0,old:0});
+  const fresh=()=>({v:2,xp:0,once:{},step:{},mastery:{},badges:{},adv:{},used:{},skill:{},fix:{},rem:{},daily:{},hall:0,old:0});
   let S=fresh();
   /* Free roam plays on a copy where everything is open. The real one waits, and nothing is written or paid until it is back. */
   let real=null;
@@ -39,9 +39,9 @@ const Save=(()=>{
   const news=[];
   function badge(id){if(real||S.badges[id])return false;S.badges[id]=1;news.push(id);save();return true}
   const step=(i,k,v)=>{const s=S.step[i]=S.step[i]||{};if(v!==undefined){s[k]=v;save()}return s[k]||0};
-  function reset(){const L=LS();if(!L)return;for(const k of Object.keys(L))if(k.startsWith('ganit-')&&!['ganit-lang','ganit-gfx','ganit-vol','ganit-voice','ganit-snd','ganit-calm','ganit-both'].includes(k))L.removeItem(k);S=fresh()}
+  function reset(){const L=LS();if(!L)return;for(const k of Object.keys(L))if(k.startsWith('ganit-')&&!['ganit-lang','ganit-gfx','ganit-vol','ganit-voice','ganit-snd','ganit-calm','ganit-both','ganit-big','ganit-hc'].includes(k))L.removeItem(k);S=fresh()}
   /* the next step on an island: 0 discover 1 predict 2 experiment 3 understand 4 practice 5 challenge 6 done */
-  function at(i){if(mastered(i))return 6;const s=S.step[i]||{};return!s.d?0:!s.p?1:!s.e?2:!s.u?3:(s.q||0)<R.practice.need?4:5}
+  function at(i){if(mastered(i))return 6;const s=S.step[i]||{};return!s.d?0:!s.p?1:!s.e?2:!s.u?3:(s.q||0)<R.practice.need||!s.a?4:5}
   return{load,play,save,earn,lose,answer,rank,attempt,badge,news,step,at,mastered,reset,speedBonus,get S(){return S},count:()=>R.islands.filter((_,i)=>mastered(i)).length}
 })();
 if(typeof module!=='undefined')module.exports=Save;

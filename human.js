@@ -191,40 +191,48 @@ const REACH={
  belly:(H,s)=>({w:[s*.085,H.at.by-.02,H.at.bz+(s>0?.075:.05)],f:[-s*.93,-.25,.12],p:[0,.1,-1],e:[s*.33,H.at.by+.1,-.02]}),
  clap0:(H,s)=>({w:[s*.14,H.jw.chest.y-.03,H.at.bz+.17],f:[-s*.1,.55,.8],p:[-s,0,0],e:[s*.3,H.jw.chest.y-.17,.08]}),
  clap1:(H,s)=>({w:[s*.072,H.jw.chest.y-.03,H.at.bz+.18],f:[s*.09,.55,.8],p:[-s,0,0],e:[s*.27,H.jw.chest.y-.17,.08]}),
+ /* palms together, with a small bow */
+ namaste:(H,s)=>({w:[s*.034,H.jw.chest.y+.075,H.at.bz+.13],f:[s*.02,1,.12],p:[-s,0,0],e:[s*.36,H.jw.chest.y-.02,.08]}),
+ /* one hand on the heart */
+ heart:(H,s)=>s<0?{w:[-.05,H.jw.chest.y+.115,H.at.bz+.05],f:[.85,.45,.05],p:[0,.05,-1],e:[-.32,H.jw.chest.y-.06,.06]}:null,
+ /* an open arm to the side: look over there */
+ point:(H,s)=>s<0?{w:[-.5,H.jw.chest.y+.06,.2],f:[-.85,.16,.45],p:[.1,-.8,.5],e:[-.34,H.jw.chest.y-.09,.07]}:null,
+ /* two hands show a size, wide and narrow */
+ size:(H,s)=>({w:[s*.2,H.jw.chest.y-.07,H.at.bz+.2],f:[s*.08,.12,.98],p:[-s,0,0],e:[s*.3,H.jw.chest.y-.2,.07]}),
  wave:(H,s)=>s<0?{w:[-.36,H.jw.neck.y+.06,.17],f:[-.08,1,.05],p:[0,0,1],e:[-.36,H.jw.chest.y-.02,.1]}:null,
  hint:(H,s)=>s<0?{w:[-.24,H.jw.chest.y+.10,.23],f:[.05,1,.05],p:[.25,0,1],e:[-.3,H.jw.chest.y-.12,.1]}:null,
  show:(H,s)=>s<0?{w:[-.44,H.jw.chest.y-.06,.27],f:[-.75,.12,.6],p:[.1,.75,.5],e:[-.33,H.jw.chest.y-.18,.08]}:null};
-const RH={chin:['loose','loose'],belly:['loose','loose'],clap0:['rest','rest'],clap1:['rest','rest'],hint:['rest','point'],show:['rest','explain']},EU=new THREE.Euler;
+const RH={chin:['loose','loose'],belly:['loose','loose'],clap0:['rest','rest'],clap1:['rest','rest'],hint:['rest','point'],show:['rest','explain'],namaste:['wave','wave'],heart:['loose','rest'],point:['rest','open'],size:['open','open']},EU=new THREE.Euler;
 function reach(H,k,s){const c=H.sol||(H.sol={}),id=k+s;if(id in c)return c[id];const T=REACH[k](H,s);if(!T)return c[id]=null;const L=s>0?'L':'R',V=a=>new THREE.Vector3(...a),J=H.jw,o1=J['fore'+L].clone().sub(J['arm'+L]),o2=J['hand'+L].clone().sub(J['fore'+L]),A=H.ax,o=s>0?0:18,pn=V([A[o+15],A[o+16],A[o+17]]).normalize(),fd=o2.clone().normalize(),w=V(T.w),f=V(T.f).normalize(),p=V(T.p).normalize(),e=V(T.e),q=[0,1,2].map(()=>new THREE.Quaternion),v=new THREE.Vector3,u=new THREE.Vector3;
  /* the palm looks down when the arms are out */if(pn.y>0)pn.negate();
- const cost=a=>{q[0].setFromEuler(EU.set(a[0],a[1],a[2]));u.copy(o1).applyQuaternion(q[0]).add(J['arm'+L]);let z=u.distanceToSquared(e)*1.5;q[1].setFromEuler(EU.set(a[3],a[4],a[5])).premultiply(q[0]);v.copy(o2).applyQuaternion(q[1]).add(u);z+=v.distanceToSquared(w)*90;q[2].setFromEuler(EU.set(a[6],a[7],a[8])).premultiply(q[1]);z+=(1-v.copy(fd).applyQuaternion(q[2]).dot(f))*.12+(1-v.copy(pn).applyQuaternion(q[2]).dot(p))*.12;return z+(a[6]*a[6]+a[7]*a[7]*.5+a[8]*a[8])*.025+(a[4]*a[4])*.004};
+ const cost=a=>{q[0].setFromEuler(EU.set(a[0],a[1],a[2]));u.copy(o1).applyQuaternion(q[0]).add(J['arm'+L]);let z=u.distanceToSquared(e)*1.5;q[1].setFromEuler(EU.set(a[3],a[4],a[5])).premultiply(q[0]);v.copy(o2).applyQuaternion(q[1]).add(u);z+=v.distanceToSquared(w)*90;q[2].setFromEuler(EU.set(a[6],a[7],a[8])).premultiply(q[1]);z+=(1-v.copy(fd).applyQuaternion(q[2]).dot(f))*(k==='namaste'?.45:.12)+(1-v.copy(pn).applyQuaternion(q[2]).dot(p))*.12;return z+(a[6]*a[6]+a[7]*a[7]*.5+a[8]*a[8])*.025+(a[4]*a[4])*.004};
  let a=[-.5,0,-s*(H.A0-.2),-1.4,0,0,0,0,0],b=cost(a),d=.5;for(let n=0;n<90&&d>.004;n++){let g=false;for(let i=0;i<9;i++)for(const z of[d,-d]){a[i]+=z;const c=cost(a);if(c<b-1e-7){b=c;g=true;break}a[i]-=z}if(!g)d*=.6}
  return c[id]=[0,3,6].map(i=>new THREE.Quaternion().setFromEuler(EU.set(a[i],a[i+1],a[i+2])))}
-/* start a gesture: act(person,'clap'|'chin'|'belly'|'hint'|'show',seconds) */
+/* start a gesture: act(person,'clap'|'chin'|'belly'|'hint'|'show'|'namaste'|'heart'|'point'|'size',seconds) */
 function act(H,k,d){H.act={k,t:0,d,u:H.act&&H.act.u||0};}
 /* Walking, talking, waving. mv: 0 standing, 1 walking fast. */
-const SPEED=4.6,AQ=new THREE.Quaternion,BQ=new THREE.Quaternion,ZA=new THREE.Vector3(0,0,1);
+const SPEED=4.6,AQ=new THREE.Quaternion,BQ=new THREE.Quaternion,ZA=new THREE.Vector3(0,0,1),YA=new THREE.Vector3(0,1,0);
 function pose(H,mv,dt){
  const b=H.b,S=Math.sin,C=Math.cos,cl=THREE.MathUtils.clamp,mix=THREE.MathUtils.lerp;H.t+=dt;H.mv=mix(H.mv||0,mv,Math.min(1,dt*8||1));const m=H.mv,run=cl((m-.75)/.25,0,1);{const v=m*SPEED;H.ph+=dt*6.2832*v/(.9+.36*v)};
  const p=H.ph,t=H.t,big=H.robe?.62:1,rot=(n,x,y,z)=>b[n].rotation.set(x,y,z);
  const leg=(s,q)=>{const sw=S(q),k=Math.max(0,S(q+1.25)),thigh=(-.52*sw-.08)*m*big*(1+.25*run),knee=(.12+.98*k*k*(1+.25*run))*m*(H.robe?.75:1)+.03,z=s*-(H.L0-.035);rot(s>0?'thighL':'thighR',thigh-.05*Math.max(0,-s*(H.wq||0)),s*.05,z+.055*(H.wq||0));rot(s>0?'shinL':'shinR',knee+.13*Math.max(0,-s*(H.wq||0)),0,0);rot(s>0?'footL':'footR',-(thigh+knee)*.55+(sw>0?-.16*sw:.22*sw*-1)*m,0,-z*.9-.02*(H.wq||0))};
  leg(1,p);leg(-1,p+Math.PI);
  b.hips.position.y=H.jw.hips.y-.012*m-.022*m*C(2*p+.4)*(1+run)-.004;const wt=S(t*.31+S(t*.17)*1.4),wq=Math.sign(wt)*Math.pow(Math.abs(wt),.45)*(1-m);H.wq=mix(H.wq||0,wq,Math.min(1,dt*1.6));b.hips.position.x=.012*S(p)*m+.020*H.wq;
- const br=S(t*1.7)*.012;rot('hips',.03*m+.05*run,.09*S(p)*m,.03*S(p)*m-.035*H.wq);rot('spine',.02+.03*m+br*.4,-.07*S(p)*m,-.02*S(p)*m+.022*H.wq);rot('chest',.01-br,-.10*S(p)*m,-.012*S(t*.7)*(1-m));
+ const br=S(t*1.7)*.012,A0=H.act,bow=A0?(A0.k==='namaste'?.2:A0.k==='heart'?.11:0)*A0.u*cl(S(Math.min(A0.t,2.2)/2.2*Math.PI)*1.6,0,1):0;H.ln=mix(H.ln||0,(H.lean||0)*(1-m),Math.min(1,dt*1.8));rot('hips',.03*m+.05*run,.09*S(p)*m,.03*S(p)*m-.035*H.wq);rot('spine',.02+.03*m+br*.4+.05*H.ln+bow*.6,-.07*S(p)*m,-.02*S(p)*m+.022*H.wq);rot('chest',.01-br+.03*H.ln+bow*.4,-.10*S(p)*m+.05*H.ln*S(t*.37),-.012*S(t*.7)*(1-m));
  // arms
- const T=H.talk=mix(H.talk,H.talking?1:0,Math.min(1,dt*4||0)),wv=H.wave=Math.max(0,H.wave-dt);
+ const T0=H.talk=mix(H.talk,H.talking?1:0,Math.min(1,dt*4||0)),wv=H.wave=Math.max(0,H.wave-dt);
  const down=H.A0-.07,arm=(s,q)=>{const L=s>0?'L':'R',sw=S(q);let ax=.42*sw*m*(1+.3*run)+.02,ay=0,az=-s*(down-.02*S(t*.9)*(1-m)-(H.robe?.05:.01)),fx=-(.09+.35*m+.25*Math.max(0,-sw)*m+.55*run),fy=0,fz=-s*.1,hx=0,hy=0,hz=0;
-  if(T>.01){// explaining with the hands: one leads, the other answers
-   const g=t*1.15+(s>0?0:2.2),e=.5+.5*S(g),o=.5+.5*S(g*1.7+1),beat=S(t*4.1+s)*.07;ax=mix(ax,-.42-.30*e,T);az=mix(az,-s*(down-.10-.20*o),T);fx=mix(fx,-1.15-.42*e+beat,T);fy=mix(fy,s*(-.15+.75*o),T);hx=mix(hx,-.15+.35*S(g*2.1),T);hy=mix(hy,s*.9*e,T);hz=mix(hz,s*-.2*o,T)}
+  if(T0>.01){// explaining with the hands: one leads, the other answers
+   const T=T0*(.2+.8*cl(.62+.75*S(t*.71+(s>0?2.3:0)+S(t*.23)*1.3),0,1)),g=t*1.15+(s>0?0:2.2),e=.5+.5*S(g),o=.5+.5*S(g*1.7+1),beat=S(t*4.1+s)*.07;ax=mix(ax,-.42-.30*e,T);az=mix(az,-s*(down-.10-.20*o),T);fx=mix(fx,-1.15-.42*e+beat,T);fy=mix(fy,s*(-.15+.75*o),T);hx=mix(hx,-.15+.35*S(g*2.1),T);hy=mix(hy,s*.9*e,T);hz=mix(hz,s*-.2*o,T)}
   rot('clav'+L,0,-s*.03*sw*m,0);rot('arm'+L,ax,ay,az);rot('fore'+L,fx,fy,fz);rot('hand'+L,hx,hy,hz);
-  let hp=wv>.15&&s<0?'wave':T>.4?['explain','open','explain','pinch'][(t*.42+(s>0?1.4:0)|0)%4]:m>.6?'loose':'rest';
-  if(G&&G.u>.002&&!(wv>0&&s<0)){const c=G.k==='clap',k=c?.5+.5*S(G.t*15):0,A_=reach(H,c?'clap0':G.k,s),B_=c?reach(H,'clap1',s):null;if(A_){const u=G.u;['arm','fore','hand'].forEach((n,i)=>{AQ.copy(A_[i]);if(B_)AQ.slerp(B_[i],k);if(G.k==='hint'&&i===1)AQ.multiply(BQ.setFromAxisAngle(ZA,.13*S(G.t*7)*Math.min(1,G.t)));b[n+L].quaternion.slerp(AQ,u)});if(u>.35)hp=RH[c?'clap0':G.k][s>0?0:1]}}
+  let hp=wv>.15&&s<0?'wave':T0>.4?['explain','open','explain','pinch'][(t*.42+(s>0?1.4:0)|0)%4]:m>.6?'loose':'rest';
+  if(G&&G.u>.002&&!(wv>0&&s<0)){const c=G.k==='clap',k=c?.5+.5*S(G.t*15):0,A_=reach(H,c?'clap0':G.k,s),B_=c?reach(H,'clap1',s):null;if(A_){const u=G.u;['arm','fore','hand'].forEach((n,i)=>{AQ.copy(A_[i]);if(B_)AQ.slerp(B_[i],k);if(G.k==='size'&&!i)AQ.premultiply(BQ.setFromAxisAngle(YA,s*(.12+.2*S(G.t*1.9))));if(G.k==='hint'&&i===1)AQ.multiply(BQ.setFromAxisAngle(ZA,.13*S(G.t*7)*Math.min(1,G.t)));b[n+L].quaternion.slerp(AQ,u)});if(u>.35)hp=RH[c?'clap0':G.k][s>0?0:1]}}
   if(wv>0&&s<0){let k=cl(Math.min(wv*2.2,(2.4-wv)*2.2),0,1);k=k*k*(3-2*k);const A_=reach(H,'wave',s);['arm','fore','hand'].forEach((n,i)=>{AQ.copy(A_[i]);if(i)AQ.premultiply(BQ.setFromAxisAngle(ZA,(i>1?.12:.24)*S(t*8.5-(i>1?.5:0))));b[n+L].quaternion.slerp(AQ,k)})}
   H.hp[L]=H.hold||hp};
  const G=H.act;if(G){G.t+=dt;const to=G.t<G.d&&m<.3?1:0;G.u=cl(G.u+(to?1:-1)*dt*1.9,0,1);if(!to&&G.u<=0)H.act=null;G.e=G.u;G.u=G.u*G.u*(3-2*G.u)}
  arm(1,p+Math.PI);arm(-1,p);if(G)G.u=G.e;fingers(H,dt);
  // head, eyes, mouth
- const lk=H.look,nod=T*S(t*2.3)*.05+(G?(G.k==='clap'?.09*S(G.t*6.5)*G.u:G.k==='chin'?.06*G.u:0):0),sh=G&&G.k==='hint'&&G.t<1.6?.16*S(G.t*7)*G.u:0,tl=G&&G.k==='chin'?.09*G.u:0;rot('neck',lk.x*.4+.02*S(t*.8),lk.y*.45-.02*S(p)*m,0);rot('head',lk.x*.6+nod+.02*S(t*.53)-.03*m,lk.y*.55+.05*S(t*.41)*(1-m*.7)+.03*S(p)*m+sh,T*S(t*1.1)*.05+tl);
+ const lk=H.look,T=T0,nod=T*S(t*2.3)*.05+(G?(G.k==='clap'?.09*S(G.t*6.5)*G.u:G.k==='chin'?.06*G.u:0):0)+bow*.5+H.ln*(1-T)*.045*Math.max(0,S(t*2.6))*cl(S(t*.47)*3-1.4,0,1),sh=G&&G.k==='hint'&&G.t<1.6?.16*S(G.t*7)*G.u:0,tl=(G&&G.k==='chin'?.09*G.u:0)+.06*H.ln*(1-T)*S(t*.29);rot('neck',lk.x*.4+.02*S(t*.8),lk.y*.45-.02*S(p)*m,0);rot('head',lk.x*.6+nod+.02*S(t*.53)-.03*m,lk.y*.55+.05*S(t*.41)*(1-m*.7)+.03*S(p)*m+sh,T*S(t*1.1)*.05+tl);
  rot('jaw',H.lip!=null?.012+.155*H.lip:T*Math.max(0,.05+.075*S(t*13)*S(t*5.3+1)+.035*S(t*21)),0,0);
  H.blink-=dt;if(H.blink<-.16)H.blink=1.5+Math.random()*3.5;const bl=H.blink<0?S(-H.blink/.16*Math.PI):0;rot('lidL',.1+bl*.5,0,0);rot('lidR',.1+bl*.5,0,0);
  if((H.sac=(H.sac||0)-dt)<0){H.sac=.5+Math.random()*2;const f=lk.on?.35:1;H.gz=[(Math.random()-.5)*.09*f,(Math.random()-.5)*.26*f]}const g=H.gz||[0,0],q=Math.min(1,dt*22);H.ez=H.ez||[0,0];H.ez[0]=mix(H.ez[0],g[0]+(lk.ex||0),q);H.ez[1]=mix(H.ez[1],g[1]+(lk.ey||0),q);for(const e of H.eyes)e.rotation.set(H.ez[0]+.02,H.ez[1],0)}
