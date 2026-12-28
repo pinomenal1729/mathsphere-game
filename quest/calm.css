@@ -49,3 +49,12 @@ body:has(#coach:not([hidden])) #toast,body:has(#coach:not([hidden])) #pr{bottom:
 @media(max-width:700px){#top{justify-content:flex-start}#goal{order:-1}#coach{top:calc(env(safe-area-inset-top) + 84px);right:12px;width:auto;bottom:auto}}
 @media(max-height:520px){#coach{top:74px;bottom:auto;width:min(340px,44%)}}
 #setc .opt button,#home{background:var(--soft)}#hd,#is,#s_n,#s_k{color:var(--mut)}
+/* ---------- steps of help, check-up, puzzles ---------- */
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:5px}.steps li{padding-left:10px;border-left:3px solid #d8c9b0;line-height:1.35}.steps li.now{border-color:var(--sun)}#lqb .steps li{background:#fbf0d3;border-radius:0 10px 10px 0;padding:8px 12px;counter-increment:h}#lqb .steps{counter-reset:h}
+.hid{display:inline-block;min-width:26px;text-align:center;background:var(--ink);color:#fff;border-radius:7px;padding:0 7px;font-weight:800}.op.gone{opacity:.45;text-decoration:line-through}
+.kind{justify-self:start;font:700 14px/1.2 Mukta,sans-serif;border-radius:20px;padding:5px 13px;background:#dcecef;color:#0b4a59}.kind.a{background:#fbf0d3;color:#6a4300}.kind.t{background:#ecdfe6;color:#6a1836}
+.kinds{display:grid;gap:7px}.kinds>div{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 14px}.kinds>div.ok{background:var(--ok)}.kinds em{font:700 16px/1 Mukta,sans-serif}.kinds .gems{margin:0;gap:5px}
+.pzl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.pzl button{display:grid;gap:2px;text-align:left;background:var(--soft);padding:11px 15px;min-height:64px}.pzl b{font:800 18px/1.25 "Baloo 2",Mukta,sans-serif}.pzl span{font-size:14.5px;font-weight:600;color:var(--mut)}.pzl .ok{background:var(--ok)}.pzl .lock{opacity:.6}
+.know{background:var(--soft);border-radius:12px;padding:3px 12px 6px}.know summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.know summary::before{content:"▸";margin-right:8px}.know[open] summary::before{content:"▾"}.know .learn li{background:#fff;font-size:15px;padding:3px 10px}.know .learn .l2{background:var(--ok)}.know .learn .l3{background:#ffe08a}.know .learn .l1{background:#dfe6f1}
+/* ---------- garden: the guess ---------- */
+#gpz{display:grid;gap:10px;font-size:18px;line-height:1.4}#gpz[hidden]{display:none}.opts3{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opts3 button{background:var(--soft);min-height:50px}#gard.ask>:not(#gn,#gpz,.shut){display:none!important}

@@ -8,7 +8,7 @@ const RULES={
     wrong:-10,        // a wrong first answer in a challenge; the total never goes below 0
     retry:30,         // right on the second try, after the teaching note
     island:250,       // island mastered
-    predict:10,experiment:20,understand:10,practice:10,explain:20,task:60,daily:30,remember:20, // first time only
+    predict:10,experiment:20,understand:10,practice:10,explain:20,task:60,daily:30,remember:20,checkup:40,puzzle:40, // first time only
     meet:5,lab:20,number:10,card:50,advanced:150,hall:500
   },
   challenge:{questions:5,pass:4,plan:[1,1,2,2,3]}, // how many, how many right to pass, their levels (this plan is for playing an open gate again)

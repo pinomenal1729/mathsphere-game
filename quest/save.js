@@ -5,7 +5,7 @@ const Save=(()=>{
   const LS=()=>{try{return typeof localStorage!=='undefined'?localStorage:null}catch(e){return null}};
   const get=k=>{try{return LS().getItem(k)}catch(e){return null}},put=(k,v)=>{try{LS().setItem(k,v)}catch(e){}};
   const parse=(s,d)=>{try{const o=JSON.parse(s);return o&&typeof o==='object'?o:d}catch(e){return d}};
-  const fresh=()=>({v:2,xp:0,once:{},step:{},mastery:{},badges:{},adv:{},used:{},skill:{},fix:{},rem:{},daily:{},hall:0,old:0});
+  const fresh=()=>({v:2,xp:0,once:{},step:{},mastery:{},badges:{},adv:{},used:{},skill:{},fix:{},rem:{},daily:{},chk:{},puz:{},hall:0,old:0});
   let S=fresh();
   /* Free roam plays on a copy where everything is open. The real one waits, and nothing is written or paid until it is back. */
   let real=null;
