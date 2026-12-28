@@ -71,6 +71,7 @@ The round pad has four arrows: up and down walk, left and right turn. A finger b
 - `intro.js` is the opening. `toys.js` holds the small things beside the mathematicians.
 - `light.js` is the light picture. `install.js` is the Install button, `sw.js` keeps the game for playing without internet, `manifest.webmanifest` and `app/` are the name, icons and pictures for installing. `lib/` holds the 3D engine and the fonts.
 - `quest/plus.js` holds the start checks, own-sentence texts, real tasks and mistake feedback; `quest/review.js` the memory plan and the backup code; `themes.js` the nine landmarks; `quest/v3.css` the panel and the new screens.
+- `quest/calm.css` is the look since 3.1, `quest/exhibits.js` the texts of the exhibits, `quest/checkup.js` the check-up questions and the puzzles, `quest/tour.js` the film window. `video/` holds the film; `source/make-video/` makes it (voice, pictures from the game, mix).
 - `android/` is the Android app: `Main.java` shows the game files that are packed inside the app. `android/build.sh` builds it and says what it needs. Raise `versionCode` in `AndroidManifest.xml` for every new file. The signing key is not here. **Keep it safe and private: without it phones refuse every later update.**
 - `source/make-voices` makes the voices. `source/make-people/people.py` makes `people.js`; the other scripts there are history.
 - `source/old-versions/` holds earlier versions: `v3-race/` is the two-player race, `worlds/` the old Night City, Space and Carnival.
@@ -80,8 +81,8 @@ When you change a `.js` file, raise its `?v=` number in `index.html`, so that pl
 
 ## Tests
 
-- `tests/check-bank.py` works out the answers a second way. `tests/check-lessons.js` checks the lessons.
-- `tests/play/run.js` opens the game in a test browser and runs a plan: `node run.js 390 844 name play.js hi`. `play.js` plays all islands, `rules.js` checks points, locks, clock and saves, `hall.js` the ending, `touch.js` touch.
+- `tests/check-bank.py` works out the answers a second way. `tests/check-lessons.js` checks the lessons, `tests/check-checkup.js` the check-ups and puzzles.
+- `tests/play/run.js` opens the game in a test browser and runs a plan: `node run.js 390 844 name play.js hi`. `play.js` plays all islands, `rules.js` checks points, locks, clock and saves, `hall.js` the ending, `touch.js` touch, `hall-unlock.js` the last requirement of the Hall in any order, `target.js` that a prompt opens what it says (`ISLES=0,1`), `learn31.js` garden, check-ups and puzzles, `tour.js` the film, `old-save.js` a save from 3.0.
 
 To run it on your computer: `python3 -m http.server`, then open http://localhost:8000
 

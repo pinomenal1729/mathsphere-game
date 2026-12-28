@@ -1,5 +1,21 @@
 # Changelog
 
+## 28 December 2026: 3.1, clearer and calmer (nine playtest points)
+
+1. **Hall of Mathematics.** It opened only when the player stood at stage 9, so old saves with 9/9 islands and 9/9 cards stayed locked. Now 9 islands and 9 cards are enough, in any order, also after a reload. The map lists what is missing and has an "Open the Hall now" button. No progress is reset.
+2. **One target.** Prompt, E key and tap use the same choice, with a gold ring around it. People win over things close by, and the choice does not flicker while you move.
+3. **Exhibits** have a panel with a question, what to see, why, Replay and Close. It stays open until you close it (button, Escape, Android back, or going to another island).
+4. **Calm view.** One goal card, gold dots on the way, one label for the goal and at most two quiet ones. Extra things appear when the lesson of the island is done. Leaves fade near the camera. Fainter light beam, fewer flowers and bushes, one colour theme (`quest/calm.css`).
+5. **A film "How to play"** (41 s English, 53 s Hindi), offered once to a new player, always in Settings: Skip, Pause, Watch again, words on or off. Then three first steps in the game. Without internet its words are shown as a list.
+6. **Explanations** made complete: HCF of 48 and 36, endless primes, convex polyhedron, f(f(1)), angle of elevation, and "at least one bridge must remain uncrossed".
+7. **Equation garden** starts with a guess (cos 3θ has 3 petals, how many has cos 4θ?), then a plain circle. No example button shows the shape of the task. Sliders are as before.
+8. **Learning.** Aim on arrival and on the map, "What you can do here" for every idea, help in three steps with the answer covered. Fix My Mistake, Daily Mix and My learning are from 3.0.
+9. **Check-up** after each gate, by choice: 6 questions (idea, using the rule, new place), a hint and a second try, a list of what to look at again. **12 puzzles** with three hints; the solution needs two taps.
+
+Tested in a test browser: all 9 islands from start to end with right and wrong answers (laptop: islands 1-3 and 7-9 English, 4-6 Hindi; phone size: 1-3 and 7-9 Hindi, 4-6 English), the Hall in both orders and after reload, 120 presses of prompts on all 9 islands, all panels, the film, garden, check-ups, puzzles, touch, keyboard, points, cards, reviews, backup, a save from 3.0, bridges in 15 puzzle versions, hidden numbers. A picture takes as long as in 3.0 or less.
+
+Not tested: a real phone, the film inside the Android app (the app file is still 3.0), Safari. A teacher has not read the maths and the Hindi, and no students have tried it. We do not know yet if students learn more with it.
+
 ## 28 December 2026: 3.0, a complete way to learn
 
 **Three playtest problems**

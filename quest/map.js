@@ -58,8 +58,7 @@ const IslandMap=G=>{
  function hallList(L){const n=NEWW[G.lang()],k=k_(),A=RI.map((r,i)=>i).filter(i=>!Save.mastered(i)),B=RI.filter(r=>(G.cards[r.who]||0)<3),row=(ok,x)=>el('li',ok?'ok':'',x);
   const u=el('ul','has');u.append(row(!A.length,n.hallI(9-A.length)),row(!B.length,n.hallK(9-B.length)));L.push(u);if(G.hall())return;
   if(!A.length&&!B.length){L.push(btn(n.hallGo,()=>{G.hallCheck();draw();panel()},1));return}
-  const d=el('div','miss');for(const i of A){const b=btn(n.missI(LESSONS[i].name[k]),()=>G.travel(i));if(i>G.reach())b.disabled=true;d.append(b)}for(const r of B){const i=RI.indexOf(r),b=btn(n.missK(G.t().who[r.who][0]),()=>G.quiz(r.who));if(i>G.reach())b.disabled=true;d.append(b)}
-  L.push(el('b','',n.left),d)}
+  /* only what can be done now, at most four buttons */const d=el('div','miss'),M=[...A.map(i=>[i,btn(n.missI(LESSONS[i].name[k]),()=>G.travel(i))]),...B.map(r=>[RI.indexOf(r),btn(n.missK(G.t().who[r.who][0]),()=>G.quiz(r.who))])].filter(x=>x[0]<=G.reach()).slice(0,4);d.append(...M.map(x=>x[1]));if(M.length)L.push(el('b','',n.left),d)}
  function panel(){const w=W(),i=sel,st=state(i),k=k_(),q=QW[G.lang()],a=el('div','acts'),L=[];
   L.push(el('h2','',(i<9?`<small>${w.island(i+1)}</small> ${LESSONS[i].name[k]}`:w.hall)),el('p','stt s'+st,(st?'':icon('lock'))+w.st[st]+(i<9?' · '+LESSONS[i].cls[k]:'')));
   L.push(el('p','',i<9?`<b>${w.aim}:</b> ${LESSONS[i].aim[k]}`:w.hallA));if(i===9)hallList(L);

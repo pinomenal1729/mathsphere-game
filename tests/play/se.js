@@ -8,7 +8,6 @@ const pick=async q=>{const was=await p.evaluate(()=>LITE);const re=await p.evalu
 for(const q of (process.env.QS||'low,mid,auto').split(','))await pick(q);
 await p.click('#two');await p.click('#clean');await p.keyboard.press('Escape');await go(.3);console.log('closed',await p.evaluate(()=>ganit.mode));
 await p.evaluate(()=>{const s=ganit.spots.find(s=>s.id==='euclid');ganit.travel(s.i);ganit.me.x=s.x-Math.sign(s.x)*2;ganit.me.s=s.s-1.4;ganit.go(1.5)});await shot('clean');
-console.log('prompt',await p.evaluate(()=>[document.getElementById('pr').hidden,document.getElementById('pr').textContent,document.getElementById('info').hidden]+''));
-await p.click('#pr');await go(2);await shot('open');console.log('open',await p.evaluate(()=>document.getElementById('info').hidden+' '+document.querySelectorAll('.o2').length));
-await p.keyboard.press('Escape');await p.click('#ix');await go(.4);await shot('walk');await p.keyboard.press('v');await go(.2);console.log('v',await p.evaluate(()=>document.body.className+'|'+ganit.mode));
+await go(.5);console.log('prompt',await p.evaluate(()=>[document.getElementById('pr').hidden,document.getElementById('pr').textContent,document.getElementById('info').hidden]+''));
+await p.click('#pr');await go(2);await shot('open');console.log('open',await p.evaluate(()=>ganit.mode+' both languages '+document.querySelectorAll('.o2').length));await p.keyboard.press('Escape');await go(.4);console.log('closed',await p.evaluate(()=>ganit.mode));await p.keyboard.press('v');await go(.2);console.log('v',await p.evaluate(()=>document.body.className+'|'+ganit.mode));
 await p.keyboard.press('p');console.log('p',await p.evaluate(()=>ganit.mode));await p.keyboard.press('p');await p.keyboard.press('m');console.log('m',await p.evaluate(()=>ganit.mode));await p.keyboard.press('m');console.log('m',await p.evaluate(()=>ganit.mode));
