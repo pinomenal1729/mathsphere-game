@@ -144,6 +144,7 @@ public class Main extends Activity {
         if (p.endsWith(".webmanifest")) return "application/manifest+json";
         if (p.endsWith(".png")) return "image/png";
         if (p.endsWith(".jpg")) return "image/jpeg";
+        if (p.endsWith(".mp4")) return "video/mp4";
         if (p.endsWith(".woff2")) return "font/woff2";
         return "application/octet-stream";
     }
