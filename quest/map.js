@@ -54,10 +54,16 @@ const IslandMap=G=>{
  function fit(all){const b=$('msv').getBoundingClientRect(),r=b.width/Math.max(1,b.height),w=all?Math.max(full[2],full[3]*r):Math.min(Math.max(full[2],full[3]*r),b.width*1.12),p=P[sel];vb[2]=w;vb[3]=w/r;if(all||vb[2]>=full[2]&&vb[3]>=full[3]){vb[0]=(full[2]-vb[2])/2;vb[1]=(full[3]-vb[3])/2}else{vb[0]=vb[2]>=full[2]?(full[2]-vb[2])/2:Math.min(full[2]-vb[2],Math.max(0,p.x-vb[2]/2));vb[1]=vb[3]>=full[3]?(full[3]-vb[3])/2:Math.min(full[3]-vb[3],Math.max(0,p.y-vb[3]*.5))}view()}
  function pick(i){sel=i;G.sound('look');draw();panel()}
  const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e},btn=(x,g,main)=>{const b=el('button',main?'main':'');b.type='button';b.textContent=x;b.onclick=()=>{G.sound('click');g()};return b};
+ /* the Hall: what is done, and a button for each thing that is still missing */
+ function hallList(L){const n=NEWW[G.lang()],k=k_(),A=RI.map((r,i)=>i).filter(i=>!Save.mastered(i)),B=RI.filter(r=>(G.cards[r.who]||0)<3),row=(ok,x)=>el('li',ok?'ok':'',x);
+  const u=el('ul','has');u.append(row(!A.length,n.hallI(9-A.length)),row(!B.length,n.hallK(9-B.length)));L.push(u);if(G.hall())return;
+  if(!A.length&&!B.length){L.push(btn(n.hallGo,()=>{G.hallCheck();draw();panel()},1));return}
+  const d=el('div','miss');for(const i of A){const b=btn(n.missI(LESSONS[i].name[k]),()=>G.travel(i));if(i>G.reach())b.disabled=true;d.append(b)}for(const r of B){const i=RI.indexOf(r),b=btn(n.missK(G.t().who[r.who][0]),()=>G.quiz(r.who));if(i>G.reach())b.disabled=true;d.append(b)}
+  L.push(el('b','',n.left),d)}
  function panel(){const w=W(),i=sel,st=state(i),k=k_(),q=QW[G.lang()],a=el('div','acts'),L=[];
   L.push(el('h2','',(i<9?`<small>${w.island(i+1)}</small> ${LESSONS[i].name[k]}`:w.hall)),el('p','stt s'+st,(st?'':icon('lock'))+w.st[st]+(i<9?' · '+LESSONS[i].cls[k]:'')));
-  L.push(el('p','',i<9?`<b>${w.aim}:</b> ${LESSONS[i].aim[k]}`:w.hallA));if(i===9)L.push(el('p','mxp',NEWW[G.lang()].hallL(Save.count(),RI.filter(r=>(G.cards[r.who]||0)>2).length)));
-  if(!st)L.push(el('p','lockd',`<b>${w.how}:</b> ${i===9?w.hallH:G.t().locked(i)}`));
+  L.push(el('p','',i<9?`<b>${w.aim}:</b> ${LESSONS[i].aim[k]}`:w.hallA));if(i===9)hallList(L);
+  if(!st&&(i<9||Save.count()<1))L.push(el('p','lockd',`<b>${w.how}:</b> ${i===9?w.hallH:G.t().locked(i)}`));
   if(G.roam()&&i<9){const u=el('ul','has');for(const s of signs(i))if(s.s!=='gate')u.append(el('li','',icon(s.s)+`<span>${esc(s.s==='who'?s.n.split(' · ')[0]:s.n)}</span>`));L.push(el('b','',w.acts),u);a.append(btn(w.lesson,()=>G.lesson(i)));if(i===0)a.append(btn(w.garden,()=>G.garden()))}
   else if(i<9&&st){const at=Save.at(i),o=el('ol','stp');q.steps.forEach((n,j)=>o.append(el('li',j<at||at>5?'ok':j===at?'now':'',n)));L.push(o);const m=Save.S.mastery[i];L.push(el('p','mxp',`<b>${xpOf(i)}</b> ${w.xp}${m?' · '+w.best(m.best,RULES.challenge.questions):''}`));
    const u=el('ul','has');for(const s of signs(i))u.append(el('li',s.d?'ok':'',icon(s.s)+`<span>${esc(s.n)}</span>`));L.push(el('b','',w.acts),u);

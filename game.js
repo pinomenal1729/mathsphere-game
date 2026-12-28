@@ -513,8 +513,9 @@ const reach=()=>hallO?9:Math.max(Math.min(8,stage),Math.min(8,Save.S.old|0));
 function cur(){if(stage<8||stage===8&&!Save.mastered(8))return stage;if(stage===8)return 8;return RI.findIndex((_,i)=>!Save.mastered(i))}
 /* what to do now: {t: words, x, s, y: the place, go(): what happens there} */
 function obj(){if(oC)return oC;if(roam)return oC={free:1,x:me.x,s:me.s,y:me.y};const w=QW[lang].obj,i=cur(),at=(p,m)=>{const l=Math.abs(p.x)||1,x=p.x*(1-Math.min(l,m)/l);return{x,s:p.s,y:p.y,p}},H=IS[9];
- if(i<0){const c=RI.find(r=>(cards[r.who]||0)<3);if(c){const p=spotOf('who',c.who);return oC={...at(p,.95),t:w.card(t.who[c.who][0]),go(){openQuiz(p)}}}
-  if(hallO&&(Save.S.hall|0)<9)return oC={x:0,s:H.s-2.6,y:H.y+.4,t:w.hall,go:openHall};return oC={free:1,x:me.x,s:me.s,y:me.y}}
+ if(hallO&&(Save.S.hall|0)<9)return oC={x:0,s:H.s-2.6,y:H.y+.4,t:w.hall,go:openHall,hall:1};
+ if(i<0||stage<8&&Save.count()>8){const c=RI.find(r=>(cards[r.who]||0)<3);if(c){const p=spotOf('who',c.who);return oC={...at(p,.95),t:w.card(t.who[c.who][0]),go(){openQuiz(p)}}}
+  if(i<0)return oC={free:1,x:me.x,s:me.s,y:me.y}}
  const a=Save.at(i),far=stage>8,lab=spotOf('obj',RI[i].lab),who=spotOf('who',RI[i].who),n=t.who[RI[i].who][0],T_=s=>far?w.master(Q_.name(i)):s;
  if(a===6)return oC=i<NL?{x:0,...LV[i].sta,t:t.p[i].t,go:openPuzzle}:{x:0,s:L8.ramp+L8.rl-.3,y:L8.y+L8.rh,t:t.starG,star:1};
  if(a===2)return oC={...at(lab,lab.b+.35),t:T_(w.lab(t.obj[lab.id][0])),go(){openLab(lab)}};
@@ -545,9 +546,11 @@ const Q_=Quest({$,lang:()=>lang,both:()=>both,toast,sound:(n,v)=>Sound.play(n,v)
  clock(v){if(v){clockM=v;store.set('clock',v)}return clockM},pi(k){piVoice(k,PW()[k])},
  cheer(i){const h=i>=0&&people[RI[i].who];if(h)act(h,'clap',2.2);if(pi)pi.jump=1.4;talkT=0},think(i){const h=i>=0&&people[RI[i].who];if(h)act(h,'hint',2.6);if(pi)pi.sad=1.4},
  gems(i,n){const g=gates[i];if(!g)return;g.n=Save.mastered(i)?5:n;g.gems(g.n)},
- opened(i,first){const g=gates[i];g.n=5;g.gems(5);g.open(1);confetti(V(0,g.s,g.y+3));Sound.play('whoosh');if(first&&i===8)toast(t.starNow,6);hallCheck()}});
+ opened(i,first){const g=gates[i];g.n=5;g.gems(5);g.open(1);confetti(V(0,g.s,g.y+3));Sound.play('whoosh');if(first&&i===8&&!hallReady())toast(t.starNow,6);hallCheck()}});
 /* the tenth island comes out of the sea when all nine are mastered and their nine teachers gave their cards */
-function hallCheck(){if(hallO||stage<9||Save.count()<9||RI.some(r=>(cards[r.who]||0)<3))return;raiseHall(!Save.S.hallUp);Save.S.hallUp=1;Save.save()}
+/* only these two things count: 9 islands and 9 cards. Bridges and the star do not, so an old save opens too. */
+const hallReady=()=>Save.count()>8&&RI.every(r=>(cards[r.who]||0)>2);
+function hallCheck(){if(hallO||roam||!hallReady())return;raiseHall(!Save.S.hallUp);Save.S.hallUp=1;Save.save();oC=null;mapCount()}
 function raiseHall(show_){const y=L8.y,R_=12,e=L8.s+L8.r-.1,s=e+R_+8.8,r=9,z=new THREE.Group;world.add(z);const I=IS[9]={s,y,r,i:9};Nature.isle(z,0,s,y,r,57,0);isles.push({s,y,r:r-.4});SW.isl[14].set(0,-s,r*.92);AL.I.value[9].set(s,r,1,0);hallO=Extra.hall(z,s,y,blocks);hallO.light(Save.S.hall|0);bridge(e,y,R_,0,z);
  const L=[];for(let i=0;i<6;i++)for(const sd of[-1,1])if(i<5)L.push({k:'light',x:sd*(6.7+(i%2)*.6),y:y-.05,s:s-4.8+i*2.4,z:.62,a:i});Nature.plant(z,L,innerWidth<700);Life.flowers(z,0,s,y,r,30,(x,q)=>Math.hypot(x,q)>6&&Math.abs(x)>1.6,4);zones.push({g:z,s,i:9});
  if(show_){z.position.y=-26;const seeIt=mode==='free'||mode==='learn';run(calm?1:6,q=>{z.position.y=-26*(1-ease(q))},()=>{z.position.y=0});Sound.play('wake');toast(t.hallUp,9);if(seeIt)piVoice('hall',PW().hall)}}
@@ -565,16 +568,17 @@ const HC=new THREE.Color;function weather(dt){const Y=intro?SKY.day:SKY[skyK],m=
  const dw=intro?intro.dawn:0;U.dw.value=dw;if(dw>0){scene.fog.color.lerp(DF,dw);SW.m.uniforms.fogC.value.copy(scene.fog.color);sun.color.lerp(DS,dw);sun.intensity*=1-.25*dw;scene.fog.density=.0034+.0022*dw}return dw}
 const CN=new THREE.Color(.55,.70,1),CR=new THREE.Color(.82,.90,1);
 /* ---------- Map and passport ---------- */
-const MAP=IslandMap({$,lang:()=>lang,t:()=>t,sound:n=>Sound.play(n),store,isles:()=>IS,reach,cur,stage:()=>stage,roam:()=>roam,me,found,cards,stars,color:()=>COL[me.c],close:shutMap,spots:()=>spots,hall:()=>hallO,travel(i){$('mapc').hidden=true;if(!travel(i)){$('mapc').hidden=false;mode='map';ui()}},play(i){$('mapc').hidden=true;travel(i);Q_.gate(i)},lesson(i){$('mapc').hidden=true;travel(i);Q_.talk(i)},garden(){shutMap();travelTo(spots.find(p=>p.k==='garden'))}});
+const MAP=IslandMap({$,lang:()=>lang,t:()=>t,sound:n=>Sound.play(n),store,isles:()=>IS,reach,cur,stage:()=>stage,roam:()=>roam,me,found,cards,stars,color:()=>COL[me.c],close:shutMap,spots:()=>spots,hall:()=>hallO,hallCheck,quiz(w){const p=spotOf('who',w);$('mapc').hidden=true;travel(p.i);openQuiz(p)},travel(i){$('mapc').hidden=true;if(!travel(i)){$('mapc').hidden=false;mode='map';ui()}},play(i){$('mapc').hidden=true;travel(i);Q_.gate(i)},lesson(i){$('mapc').hidden=true;travel(i);Q_.talk(i)},garden(){shutMap();travelTo(spots.find(p=>p.k==='garden'))}});
 const PASS=Passport({$,lang:()=>lang,t:()=>t,sound:n=>Sound.play(n),store,cards,found,me,COL,stage:()=>stage,reach,stars,WHO,hall:()=>hallO,total:NO,
  meet(w){const i=PLACES.findIndex(q=>q.some(a=>a[0]===w));$('album').hidden=true;if(!travel(i)){$('album').hidden=false;mode='pass';ui();return}const p=spotOf('who',w);me.x=p.x*.45;me.s=p.s-1;const y=ground(me.x,me.s);if(y!==null)me.y=y},
  objects(w){const a=PLACES.flat().find(q=>q[0]===w)[1],i=leadOf(w);return i<0||RI[i].lab===a?[a]:[a,RI[i].lab]},next:()=>{oC=null;const o=obj();return o.free?t.free:o.t},goNext(){shutPass();goNext()},daily(){$('album').hidden=true;mode='free';if(!Q_.daily()){$('album').hidden=false;mode='pass'}},fix(){$('album').hidden=true;mode='free';if(!Q_.fix()){$('album').hidden=false;mode='pass'}},one(k){$('album').hidden=true;mode='free';Q_.one(k)},reload(){mode='intro';stage=-1;location.reload()},adv(w){$('album').hidden=true;Q_.advanced(w,()=>openPass('book',w))},island:w=>PLACES.findIndex(q=>q.some(a=>a[0]===w))});
-function openMap(){rest('map');$('mapc').hidden=false;MAP.open();ui()}
+function openMap(){hallCheck();rest('map');$('mapc').hidden=false;MAP.open();ui()}
 /* ---------- What comes next: the step line, the title of an island, the first steps ---------- */
 const N3=()=>NEWW[lang];function markLook(i){const m=marks[i];see(V(m.x,m.s,m.y),m.a,14,4.3);focus.k=(i===8||i===3?15.5:14.5)*clamp(1.35*VH/VW,1,1.7);focus.near=11;cam.pos=null}
 function arrEnd(){arr=0;if(mode!=='look')return;mode='free';focus=null;cam.pos=null;document.body.classList.remove('film');ui()}for(const e of['pointerdown','keydown'])addEventListener(e,x=>{if(mode==='look'&&arr<2.5&&!x.repeat)arrEnd()},{capture:true});let trkK='',onI=-1,isT=0,arr=0,seenM=[],big=store.get('big')==='1',hc=store.get('hc')==='1';
 const looks=()=>{document.body.classList.toggle('big',big);document.body.classList.toggle('hc',hc)};looks();
-function goNext(){const o=obj();if(o.free)return;const i=cur();if(i>=0&&Math.abs(o.s-me.s)>24)travel(Math.min(i,reach()));if(mode!=='free')return;const q=obj();shut=false;goSpot(q.p||{goal:1,x:q.x,s:q.s,y:q.y,k:'goal'})}
+const isleAt=s=>IS.reduce((b,I,i)=>Math.abs(I.s-s)<Math.abs(IS[b].s-s)?i:b,0);
+function goNext(){const o=obj();if(o.free)return;if(Math.abs(o.s-me.s)>24)travel(Math.min(isleAt(o.s),reach()));if(mode!=='free')return;const q=obj();shut=false;goSpot(q.p||{goal:1,x:q.x,s:q.s,y:q.y,k:'goal'})}
 $('goal').onclick=()=>{if(!roam)goNext()};$('goal').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();goNext()}};
 $('day').onclick=()=>{Sound.play('click');Q_.daily()};
 function nextTick(dt){const on=mode==='free'&&!roam&&!clean&&!intro;$('left').hidden=!on;$('coach').hidden=!coach||!on||!!info;if(arr>0&&((arr-=dt)<=0||mode!=='look')){document.body.classList.remove('film');arrEnd()}if(isT>0&&((isT-=dt)<=0||mode!=='free'&&mode!=='look')){isT=0;$('isle').hidden=true}if(mode!=='free')return;

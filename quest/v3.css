@@ -39,3 +39,5 @@ body.hc{--paper:#fff;--ink:#000;--red:#a30f00;--soft:#e4e4e4;--mut:#222;--ok:#c9
 @media(prefers-reduced-motion:reduce){#learn>*,#panel>*,#lab>*,#quiz>*,#isle,#trk i.now{animation:none}}
 #learn:focus{outline:none}
 body.docked .shut{z-index:3;animation:none!important}
+
+.miss{display:flex;flex-wrap:wrap;gap:8px}.miss button{min-height:44px;font-size:16px;padding:4px 12px;background:var(--soft)}
