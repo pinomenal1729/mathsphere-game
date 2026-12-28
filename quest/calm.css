@@ -1,0 +1,51 @@
+/* The look of MATHSPHERE 3.1: calmer and clearer. One dark, one paper, and one meaning for each strong colour:
+   gold = the next step, plum = teachers and main buttons, teal = exhibits, slate = gates. Loaded last. */
+:root{--ink:#2b1d28;--paper:#fdfaf4;--red:#8a2342;--sun:#f2b634;--soft:#f0e9dd;--mut:#6a5650;--brand:#7f1735;--teal:#0f6275;--slate:#44546a;--line:#e2d8c8;--lift:0 1px 0 rgba(43,29,40,.05),0 8px 26px rgba(43,29,40,.18)}
+button.main:hover,.acts button.main:hover{background:#6f1833}
+.card,#info,#coach,#toast,#tip{box-shadow:var(--lift);border:1px solid var(--line)}
+.acts button{background:var(--soft)}
+/* a close button that nobody can miss */
+.shut,body.docked .shut{background:var(--ink);color:#fff;border-radius:50%;width:44px;min-height:44px;right:12px;top:12px;font-size:25px;line-height:1;display:grid;place-items:center;z-index:5}.shut:hover{background:var(--brand)}
+#panel h2,#lab h2,#quiz h2,#toy h2,#gard h2,#info h2,#pc,#qc,#tc{padding-right:58px}
+/* ---------- top bar: one goal, then map, passport and settings ---------- */
+#top{align-items:flex-start;gap:8px}
+#goal{background:rgba(43,29,40,.94);border-radius:16px;padding:9px 16px 10px 14px;max-width:min(460px,60vw);box-shadow:var(--lift);gap:2px;align-items:center;border-left:5px solid var(--sun)}#goal:hover{background:#3b2937}
+#goal>div{display:grid;gap:3px;min-width:0}#goals{font:600 14px/1.25 Mukta,sans-serif;color:#e9d9c0}#goals:empty{display:none}#goalt{font:800 20px/1.2 "Baloo 2",Mukta,sans-serif;text-wrap:balance}#goald{font:700 14px/1 Mukta,sans-serif;color:#f6d483;margin-left:12px;white-space:nowrap}#goald:empty{display:none}
+#trk{display:flex;gap:4px;margin-top:2px;background:none;padding:0;border-radius:0}#trk[hidden]{display:none}#trk i,#goal #trk i{display:block;flex:1;min-width:14px;width:auto!important;height:5px!important;border:0;border-radius:3px!important;background:rgba(255,255,255,.24)!important;margin:0!important;animation:none}#goal #trk i.ok{background:#79c39b!important}#goal #trk i.now{background:var(--sun)!important}
+#top button{background:rgba(253,250,244,.95);box-shadow:var(--lift)}#cb{position:relative}#cb.due::after{content:"";position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}
+/* ---------- names: the shape before the name says what it is ---------- */
+.lb{background:rgba(253,250,244,.95);color:var(--ink);border-radius:9px;padding:3px 10px 4px;box-shadow:0 2px 8px rgba(43,29,40,.22);font-weight:700}.lb b{font-size:16px}
+.lb b::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--teal);border-radius:2px;vertical-align:0}.lb.who b::before{background:#a52d55;border-radius:50%}.lb.gate b::before{background:var(--slate);border-radius:6px 6px 0 0}.lb.goal b::before{display:none}
+.lb.goal{background:var(--sun);color:#2b1d28}.lb.who:not(.goal):not(.on),.lb.thing:not(.on),.lb.gate:not(.on){background:rgba(253,250,244,.9);color:var(--ink)}
+.lb.on{background:var(--ink);color:#fff}.lb.on.thing b::before{background:#58c1d4}.lb.on.who b::before{background:#f08fb1}.lb.on.gate b::before{background:#a9bbd3}.lb.dim b{font-size:14px}.lb.dim{padding:2px 8px 3px;opacity:.92}
+/* ---------- the one prompt ---------- */
+#pr{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;box-shadow:var(--lift);border-radius:16px;min-height:54px;padding:6px 18px 6px 16px;font-size:19px}#pr[hidden]{display:none}#pr i{flex:none;width:13px;height:13px;border-radius:3px;background:#58c1d4}#pr[data-k=who] i,#pr[data-k=host] i{border-radius:50%;background:#f08fb1}#pr[data-k=gate] i{border-radius:8px 8px 0 0;background:#a9bbd3}#pr kbd{font:700 14px/1 Mukta,sans-serif;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:5px 8px}#pr:hover{background:#44303f}@media(pointer:coarse){#pr kbd{display:none}}
+#info,#info.who{border:1px solid var(--line);box-shadow:var(--lift)}
+/* ---------- docked panels ---------- */
+body.docked{background:var(--ink)}
+#toy{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:var(--ph,57%);max-height:none!important;transform:none!important;align-content:start}body.side #toy{left:auto!important;top:0!important;width:var(--pw,440px)!important;height:auto}
+#panel,#lab,#quiz,#learn,#toy{border:0;border-radius:0!important;box-shadow:inset 0 5px 0 var(--brand)!important;padding-top:18px;animation:none}
+body.side #panel,body.side #lab,body.side #quiz,body.side #learn,body.side #toy{box-shadow:inset 5px 0 0 var(--brand)!important;padding:20px 22px 20px 28px}
+body #learn{padding:5px 0 0!important}body.side #learn{padding:0 0 0 5px!important}#learn header,#lqa{background:#f6f0e5;border-color:var(--line)}
+#toy{gap:10px}#tc{font-size:15px;font-weight:700;color:var(--mut);margin-bottom:-6px}#tb{display:grid;gap:10px}#tb .row{border-left:4px solid var(--teal);padding:2px 0 2px 12px}#tb .row b{font:800 17px/1.25 "Baloo 2",Mukta,sans-serif;color:var(--teal)}#tb .row p{font-size:18px;line-height:1.42;margin:0}#tb .think{background:#fbf0d3;border-left-color:var(--sun);border-radius:0 12px 12px 0;padding:9px 12px;display:grid;gap:7px;justify-items:start}#tb .think b{color:#7a4c00}#tb .think button{background:#fff;min-height:46px;border:1px solid #d8c08a}#tb .ans{font-weight:700}
+#toy .acts{position:sticky;bottom:-20px;background:var(--paper);padding:10px 0 12px;margin:0;display:grid;grid-template-columns:auto 1fr}#toy .acts button{min-height:50px;font-size:18px;width:100%}
+#lf{font-size:16px;line-height:1.4;color:var(--mut)}
+@media(max-width:899px) and (min-height:521px){body:not(.side) #tb .row p{font-size:16.5px;line-height:1.36}body:not(.side) #lf{display:none}}
+/* ---------- arrival ---------- */
+#isle{text-shadow:0 2px 14px rgba(25,12,22,.75),0 1px 2px rgba(25,12,22,.6)}#isle span:first-child{color:#f6d483;letter-spacing:.12em}#isle b{font-size:clamp(34px,5.4vw,58px)}#isle span:last-child{max-width:34ch}
+#isle::before{content:"";position:absolute;inset:-18px -46px;z-index:-1;background:radial-gradient(closest-side,rgba(30,16,28,.5),transparent)}
+#coach{box-shadow:var(--lift);border-top:5px solid var(--sun)}
+#toast{background:rgba(253,250,244,.97)}
+#gain{background:rgba(43,29,40,.94)}
+#roam,#roam2,#rg{background:var(--teal)}
+@media(max-width:700px){#top{gap:6px;padding:8px}#goal{flex:1;max-width:none;padding:7px 10px 8px;margin-right:0}#goalt{font-size:16px}#goals{font-size:12.5px}#goald{display:none}#top button{min-width:46px;min-height:46px}#mp span,#cb span{display:none}#top button svg{margin:0}#pr{left:max(200px,38%)!important;right:12px;transform:none!important;animation:none;font-size:17px;padding:6px 12px}#roam{top:calc(env(safe-area-inset-top) + 86px)!important}.lb b{font-size:14.5px}.lb.dim b{font-size:13px}.lb span{font-size:13px}#info{top:88px}#ib{top:16px}}
+@media(max-height:520px){#goal{padding:6px 12px}#goalt{font-size:17px}#goals{font-size:13px}#pr{left:56%}#toy{gap:6px}#tb .row p{font-size:16px}.shut,body.docked .shut{top:6px;right:8px}}
+body.hc .lb,body.hc .lb.goal,body.hc .lb.on{background:#fff;color:#000;border:2px solid #000}body.hc #goal,body.hc #pr{background:#000}body.big #goalt{font-size:23px}body.big #goals{font-size:16px}body.big #pr{font-size:22px}
+@media(prefers-reduced-motion:reduce){#toy>*{animation:none}}
+body.clean #goal,body.clean #pr kbd{display:none!important}
+/* ---------- first steps: one small task at a time, under the goal, so that the picture stays free ---------- */
+#coach{left:max(12px,env(safe-area-inset-left));bottom:auto;top:calc(env(safe-area-inset-top) + 92px);transform:none;width:min(360px,calc(100% - 24px));border-top:0;border-left:5px solid var(--teal);padding:9px 10px 11px 14px;gap:2px 10px}#coacht{font:700 14px/1.2 Mukta,sans-serif;color:var(--mut)}#coachx{min-height:40px;font-size:15px;grid-row:1/3;grid-column:2}#coachl{display:block;grid-column:1;line-height:1.3;font-size:16px}#coachl b{display:block;font:800 19px/1.2 "Baloo 2",Mukta,sans-serif}
+body:has(#coach:not([hidden])) #toast,body:has(#coach:not([hidden])) #pr{bottom:max(26px,env(safe-area-inset-bottom))}
+@media(max-width:700px){#top{justify-content:flex-start}#goal{order:-1}#coach{top:calc(env(safe-area-inset-top) + 84px);right:12px;width:auto;bottom:auto}}
+@media(max-height:520px){#coach{top:74px;bottom:auto;width:min(340px,44%)}}
+#setc .opt button,#home{background:var(--soft)}#hd,#is,#s_n,#s_k{color:var(--mut)}
