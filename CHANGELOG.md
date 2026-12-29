@@ -14,7 +14,7 @@
 
 Tested in a test browser: all 9 islands from start to end with right and wrong answers (laptop: islands 1-3 and 7-9 English, 4-6 Hindi; phone size: 1-3 and 7-9 Hindi, 4-6 English), the Hall in both orders and after reload, 120 presses of prompts on all 9 islands, all panels, the film, garden, check-ups, puzzles, touch, keyboard, points, cards, reviews, backup, a save from 3.0, bridges in 15 puzzle versions, hidden numbers. A picture takes as long as in 3.0 or less.
 
-Not tested: a real phone, the film inside the Android app (the app file is still 3.0), Safari. A teacher has not read the maths and the Hindi, and no students have tried it. We do not know yet if students learn more with it.
+Not tested: a real phone, the film inside the Android app (app file 3.1, versionCode 5), Safari. A teacher has not read the maths and the Hindi, and no students have tried it. We do not know yet if students learn more with it.
 
 ## 28 December 2026: 3.0, a complete way to learn
 

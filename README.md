@@ -4,7 +4,7 @@ A 3D maths adventure for classes 9 to 12, by Anupam Nigam.
 
 **Play it: https://pinomenal1729.github.io/mathsphere-game/**
 
-**Android app: [MathSphere.apk](https://pinomenal1729.github.io/mathsphere-game/download/MathSphere.apk)** (10 MB, Android 7 or newer, plays without internet)
+**Android app: [MathSphere.apk](https://pinomenal1729.github.io/mathsphere-game/download/MathSphere.apk)** (23 MB, Android 7 or newer, plays without internet)
 
 ![The opening](screenshots/start.jpg)
 
