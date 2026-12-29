@@ -1,5 +1,17 @@
 # Changelog
 
+## 29 December 2026: 3.2, real faces and a round joystick
+
+1. **New people.** All 14 are made again: the 11 mathematicians, the boy, the girl and Anupam Nigam. Each mathematician follows the best known picture (list in README). New skin, hair, beards, turbans, caps, robes, shawls, suit, shirts and jeans. For the ancient ones no true picture exists, so the most accepted one is used. The boy and the girl look like Indian students of classes 9 to 12.
+2. **Living faces.** Blinking, small eye movements, eyes on the player, eyebrows that move with the words, a smile and a nod for a right answer, a kind look for a wrong one, a thinking face while the student solves, joy when an island is finished. The lips follow the letters of the English or Hindi text: round for o and u, wide for e and i, closed for m, b and p.
+3. **Old faults gone.** Empty eyes, red lips on the beard, dark patches in the mouth, plastic skin, wig line, painted shawl, finger inside the shawl, stiff dress.
+4. **Round joystick** in place of the four arrows: push any way, as seen on the screen, a little for slow and fully for fast, let go to stop. In the first joystick (2.1) the camera swung round while you pushed sideways, so people walked in circles, and a resting finger already moved the player. Now the camera comes round only slowly, a resting finger does nothing, nearly straight counts as straight, and the finger may leave the ring. Tapping the ground, dragging the picture and the arrow keys work as before.
+5. **First steps and the film** show the joystick and the new people.
+
+Tested in a test browser on the final version: all 9 islands from start to end with right answers (laptop size: islands 1-4 and 7-9 English; phone size: 4-7 Hindi), the joystick (19 checks on each of two phone sizes: direction, slow and fast, resting finger, finger outside the ring, let go, menus), touch, keyboard, the first steps and the film in both languages, the Hall in different orders, target and exhibits, lessons, check-ups, puzzles, reviews, points rules, Free roam, hidden numbers, all talks and quizzes, an old save, back button. The faces were looked at in the studio and in the game. Speed on the test computer without a graphics card, compared with 3.1: phone size about 443, 345 and 244 ms a picture on islands 1, 5 and 9 (3.1: 494, 371, 267), laptop size on High about 2698, 2550 and 2533 ms (3.1: 2818, 2658, 2701).
+
+Not tested: a real phone, Safari. The Android app file is still 3.1. The likeness was judged by eye next to the pictures. A teacher has not read the maths and the Hindi, and no students have tried it.
+
 ## 28 December 2026: 3.1, clearer and calmer (nine playtest points)
 
 1. **Hall of Mathematics.** It opened only when the player stood at stage 9, so old saves with 9/9 islands and 9/9 cards stayed locked. Now 9 islands and 9 cards are enough, in any order, also after a reload. The map lists what is missing and has an "Open the Hall now" button. No progress is reset.

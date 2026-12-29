@@ -1,0 +1,26 @@
+import json
+E='expression/units/caucasian/'
+ym='young_caucasian_male_bare';ym2='young_caucasian_male2_bare';mm='middleage_caucasian_male_bare';om='old_caucasian_male_bare';am='young_asian_male_bare';mam='middleage_asian_male_bare';yf='young_caucasian_female_bare';af='young_asian_female_bare'
+KIM=dict(id='outfit_mindfront_kimono')
+S={
+'boy':dict(sex='male',age=0,shape=dict(sex='male',race='S',age=0,fat=-.12,thin=.72,t={'head/head-age-decr':.55,'head/head-oval':.3,'eyes/*-eye-scale-incr':.35,'eyes/*-eye-height2-incr':.3,'nose/nose-width3-decr':.12,'nose/nose-volume-decr':.15,'chin/chin-width-decr':.2,'chin/chin-prominent-decr':.15,'mouth/mouth-upperlip-volume-incr':.25,'mouth/mouth-lowerlip-volume-incr':.3,'cheek/*-cheek-volume-incr':.15,E+'mouth-corner-puller':.25}),tone='#b27a55',lip='#a0604e',hair='#15100d',skin={ym:.6,am:.4},brow=dict(w=.95,k=.85),stub=.10,flush=.4,scalp=.9,line=7.62,
+  wear=[dict(id='outfit_male_casualsuit04',parts=[0],mat='tee'),dict(id='outfit_male_casualsuit04',parts=[1],mat='jeans'),dict(id='shoes_shoes05',mat='shoe5'),dict(id='hair_culturalibre_hair_02',follow='head',mat='hair02')]),
+'girl':dict(sex='female',age=0,shape=dict(sex='female',race='S',age=0,fat=-.1,thin=.6,t={'head/head-age-decr':.4,'head/head-oval':.35,'eyes/*-eye-scale-incr':.4,'eyes/*-eye-height2-incr':.3,'nose/nose-volume-decr':.1,'mouth/mouth-upperlip-volume-incr':.25,'mouth/mouth-lowerlip-volume-incr':.3,'cheek/*-cheek-volume-incr':.12,'chin/chin-width-decr':.15,E+'mouth-corner-puller':.3}),tone='#b9825e',lip='#a9594f',hair='#17100d',skin={yf:.55,af:.45},brow=dict(w=.72,k=.8),flush=.45,scalp=.9,line=7.62,mark='bindi',socket=.3,
+  wear=[dict(id='outfit_female_casualsuit01',parts=[0],mat='fshirt'),dict(id='outfit_female_casualsuit01',parts=[1],mat='fjeans'),dict(id='shoes_shoes05',mat='shoe5'),dict(id='hair_ponytail01',follow='hair',mat='hairpony')]),
+'pythagoras':dict(sex='male',age=.4,tone='#c4926f',lip='#a4665a',hair='#a39a8c',skin={mm:.7,om:.3},brow=dict(w=1.05,c='#6d6357'),beard=.75,scalp=.8,wear=[dict(KIM,mat='robe')]),
+'euclid':dict(sex='male',age=.55,tone='#bd8a68',lip='#9c6456',hair='#6a5a48',skin={mm:.5,om:.5},brow=dict(w=1.25,c='#4a3d31'),beard=.8,scalp=.8,wear=[dict(KIM,mat='robe')]),
+'archimedes':dict(sex='male',age=.6,tone='#c18d6b',lip='#a4685a',hair='#8d8172',skin={mm:.35,om:.65},brow=dict(w=1.3,c='#6b6053'),beard=.75,scalp=.8,wear=[dict(KIM,mat='robe'),dict(id='hair_short02',follow='head',mat='hairs02')]),
+'aryabhata':dict(sex='male',age=.05,tone='#a06c49',lip='#8d5445',hair='#17110e',skin={ym:.6,am:.4},brow=dict(w=.95),scalp=.9,line=7.75,add={E+'mouth-corner-puller':.2},wear=[dict(id='hair_culturalibre_hair_01',follow='hair',mat='hair01')]),
+'brahmagupta':dict(sex='male',age=.42,tone='#7f5338',lip='#70443a',hair='#2a2320',skin={mm:.6,mam:.4},brow=dict(w=1.05,c='#1d1714'),scalp=1.,line=7.75,stub=.28,mark='tilak',add={E+'mouth-corner-puller':.2},wear=[]),
+'khwarizmi':dict(sex='male',age=.36,tone='#b8855f',lip='#9a6152',hair='#4b3324',skin={mm:.7,mam:.3},brow=dict(w=1.3,c='#33231a'),beard=.85,scalp=.8,wear=[dict(KIM,mat='robe')]),
+'newton':dict(sex='male',age=.3,tone='#d8a88c',lip='#b4685a',hair='#a89c8c',skin={ym2:.4,mm:.6},brow=dict(w=.8,c='#7a6450'),flush=.8,scalp=.5,portrait=dict(lm='newton',crop='/tmp/por/crop_newton.jpg',k=.5,own=.3),wear=[dict(KIM,mat='robe'),dict(id='hair_long01',follow='hair',mat='hairlong',fn='wavy')]),
+'euler':dict(sex='male',age=.35,tone='#dba487',lip='#b8695b',hair='#8a7763',skin={mm:.8,ym2:.2},brow=dict(w=.75,c='#8a6f58',k=.7),flush=.95,scalp=.6,portrait=dict(lm='euler',crop='/tmp/por/crop_euler.jpg',k=.45,own=.2,soft=2.),wear=[dict(KIM,mat='robe')]),
+'gauss':dict(sex='male',age=.62,tone='#d9ab8c',lip='#b06e60',hair='#d8d0c0',skin={mm:.35,om:.65},brow=dict(w=1.05,c='#b7aa98',k=.75),flush=.7,scalp=.5,portrait=dict(lm='gauss',crop='/tmp/por/crop_gauss.jpg',k=.55,own=.3),wear=[dict(KIM,mat='robe')]),
+'noether':dict(sex='female',age=.02,tone='#dcae93',lip='#b3695f',hair='#33241b',skin={yf:.7,'middleage_caucasian_female_bare':.3},brow=dict(w=.85,c='#3a2a20'),flush=.6,scalp=.85,line=7.7,portrait=dict(lm='noether',crop='/tmp/por/crop_noether.jpg',k=.45,own=.25),wear=[dict(id='outfit_female_elegantsuit01',parts=[1],mat='blouse'),dict(id='hair_rehmanpolanski_hair_bun_brown',follow='head',mat='hairbun')]),
+'ramanujan':dict(sex='male',age=.03,tone='#8f5e40',lip='#7f4b3f',hair='#14100e',skin={ym:.5,mam:.2,am:.3},brow=dict(w=1.2),stub=.14,scalp=.95,line=7.55,portrait=dict(lm='ramanujan2',i=1,crop='/tmp/por/crop_ramanujan2.jpg',k=.4,own=.25,soft=1.6),wear=[dict(id='outfit_male_elegantsuit01',mat='suit'),dict(id='hair_culturalibre_hair_05',follow='head',mat='hair05')]),
+'anupam':dict(sex='male',age=.08,tone='#a5714d',lip='#925a4b',hair='#120e0c',skin={ym:.55,am:.45},brow=dict(w=1.2,k=.92),beard=0,jaw=1,scalp=.95,line=7.8,flush=.35,wear=[dict(id='outfit_male_casualsuit01',mat='shirt01'),dict(id='hair_short04',follow='head',mat='hair04')]),
+}
+for k,p in S.items():
+    for w in p['wear']:
+        if w.get('fn')=='wavy':w['fn']="P+np.stack([np.sign(n0[:,0])*SS(7.6,6.3,n0[:,1])*(.32+.13*np.sin(n0[:,1]*4.2+n0[:,2]*2)),.0*n0[:,0],.14*SS(7.4,6,n0[:,1])*np.sin(n0[:,1]*5+n0[:,0]*3)],1)"
+json.dump(S,open('spec2.json','w'),indent=1)

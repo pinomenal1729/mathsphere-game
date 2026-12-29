@@ -3,6 +3,8 @@ const V='mathsphere-1',HERE=new URL('./',self.location).href;
 /* the page itself tells which files the game needs, so no list has to be kept here */
 async function files(){const h=await(await fetch('./',{cache:'no-cache'})).clone().text();return[...h.matchAll(/(?:src|href)="([^"#:]+\.(?:js|css|png|webmanifest)(?:\?[^"]*)?)"/g)].map(m=>m[1])}
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(V),L=await files();await c.addAll(['./',...new Set(L)]);
+ /* the pictures of faces, hair and clothes */
+ const P=await(await fetch('people/list.json',{cache:'no-cache'})).json();await Promise.all(P.map(n=>c.add('people/'+n)));
  const css=await(await c.match(L.find(f=>f.startsWith('lib/fonts.css')))).text();await Promise.all([...css.matchAll(/url\(([^)]+)\)/g)].map(m=>c.add('lib/'+m[1]).catch(()=>{})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('mathsphere-')&&k!==V)await caches.delete(k);await self.clients.claim()})()));
 const keep=async(q,r)=>{if(r.ok&&r.status===200){const c=await caches.open(V);/* an old version of the same file is not needed any more */if(new URL(q.url).search)for(const k of await c.keys(q,{ignoreSearch:true}))if(k.url!==q.url)await c.delete(k);await c.put(q,r)}};

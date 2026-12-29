@@ -58,7 +58,7 @@ Phones always use a light picture (`light.js`): the same world with cheaper ligh
 
 ## Walking
 
-The round pad has four arrows: up and down walk, left and right turn. A finger between two arrows presses both. The arrow keys do the same. You can also tap the ground to walk there, and drag the picture to look around.
+The round, see-through joystick walks the way you push it, as you see it on the screen. A little push is a slow walk, a full push is a fast one, and letting go stops. The camera comes round only slowly while you walk; drag the picture to turn it yourself. On a keyboard, the up and down arrows walk and the left and right arrows turn. You can also tap the ground to walk there, and drag the picture to look around.
 
 ## Files
 
@@ -73,7 +73,7 @@ The round pad has four arrows: up and down walk, left and right turn. A finger b
 - `quest/plus.js` holds the start checks, own-sentence texts, real tasks and mistake feedback; `quest/review.js` the memory plan and the backup code; `themes.js` the nine landmarks; `quest/v3.css` the panel and the new screens.
 - `quest/calm.css` is the look since 3.1, `quest/exhibits.js` the texts of the exhibits, `quest/checkup.js` the check-up questions and the puzzles, `quest/tour.js` the film window. `video/` holds the film; `source/make-video/` makes it (voice, pictures from the game, mix).
 - `android/` is the Android app: `Main.java` shows the game files that are packed inside the app. `android/build.sh` builds it and says what it needs. Raise `versionCode` in `AndroidManifest.xml` for every new file. The signing key is not here. **Keep it safe and private: without it phones refuse every later update.**
-- `source/make-voices` makes the voices. `source/make-people/people.py` makes `people.js`; the other scripts there are history.
+- `source/make-voices` makes the voices. `source/make-people/people-3.2` makes `people.js`, `human.js` and the pictures in `people/` (`sh bp.sh`, then `sh mk.sh`); the other scripts there are history.
 - `source/old-versions/` holds earlier versions: `v3-race/` is the two-player race, `worlds/` the old Night City, Space and Carnival.
 - `CHANGELOG.md` lists what changed, what was tested and the known limits.
 
@@ -92,8 +92,22 @@ To run it on your computer: `python3 -m http.server`, then open http://localhost
 - Photo textures: ambientCG (CC0)
 - Trees: EZ-Tree by Daniel Greenheck (MIT)
 - Fox: model by PixelMannen (CC0), rig and animation by tomkranis (CC BY 4.0), glTF by AsoboStudio and scurest (CC BY 4.0), from the Khronos glTF samples
-- Body shapes: MakeHuman base mesh (CC0)
+- Body shapes: MakeHuman base mesh (CC0). Skin, hair and clothes: MakeHuman community files (CC0) from the ara3d-data package, by Data Collection AB, Joel Palmius, Jonas Hauquier, Margaret Toigo, Elvaerwyn, culturalibre, RehmanPolanski, aethelraed, mindfront and wdg
 - Letters: Baloo 2 and Mukta by Ek Type (SIL Open Font License 1.1)
 - Computer voices: Kokoro (Apache 2.0)
 
-The people are artistic reconstructions: the mathematicians' faces are guesses, and their speeches were written for this game.
+The people are artistic reconstructions, and their speeches were written for this game. The faces follow these pictures:
+
+| Person | Picture | True likeness? |
+|---|---|---|
+| Ramanujan | his photographs | yes, real photos |
+| Emmy Noether | photograph, about 1900 | yes, real photo |
+| Gauss | painting by C. A. Jensen, 1840 | painted from life |
+| Euler | pastel by Handmann, 1753 | painted from life |
+| Newton | painting by Godfrey Kneller, 1689 | painted from life |
+| Al-Khwarizmi | Soviet stamp, 1983 | no, imagined later |
+| Aryabhata | statue at IUCAA, Pune | no, imagined later |
+| Brahmagupta | 19th century engraving of a Hindu astronomer | no, imagined later |
+| Archimedes | painting by Domenico Fetti, 1620, and an old bust | no, imagined later |
+| Pythagoras | marble bust, Capitoline Museums, Rome | no, imagined later |
+| Euclid | old print after André Thevet | no, imagined later |

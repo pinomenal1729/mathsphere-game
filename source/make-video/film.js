@@ -16,8 +16,8 @@ const READY = { 0: 9, 1: 1, 6: 1, 8: 1, 9: 9 };
 const SCENES = {
   0: [[0, () => { begin(); window.fly = 1; }]],
   9: [[0, () => { begin(); ganit.go(3.4); window.fly = 2; }]],
-  1: [[0, () => { begin(); ganit.go(.5); const s = $$('stick'); s.hidden = false; put(0, 9.5); follow('pythagoras'); }],
-    [line(1, 2) - .3, () => { ganit.me.walk = null; }], [line(1, 2) + .1, () => { ganit.keys.r = 1; }], [line(1, 2) + 1.2, () => { ganit.keys.r = 0; }]],
+  1: [[0, () => { begin(); ganit.go(.5); const s = $$('stick'); s.hidden = false; put(0, 9.5); push(0, .001); }], [line(1, 1) - .1, () => { window.steer = 'pythagoras'; }],
+    [line(1, 2) - .3, () => { window.steer = null; push(); }], [line(1, 2) + .1, () => { ganit.keys.r = 1; }], [line(1, 2) + 1.2, () => { ganit.keys.r = 0; }]],
   2: [[0, () => { begin(); stand('who', 0, -1.6, 2); }], [1.1, () => { tap('#pr', false); ganit.openSpot(ganit.spots.find(p => p.k === 'who')); ganit.go(.7); }],
     [line(2, 1) + .2, () => { ganit.Quest.shut(); Save.step(0, 'd', 1); Save.step(0, 'c', 1); ganit.Quest.talk(0); ganit.go(.8); }], [line(2, 1) + 1.0, () => tap('#lqb .op')],
     [line(2, 1) + 1.9, () => { ganit.Quest.shut(); ganit.openLab(ganit.spots.find(p => p.k === 'obj' && p.id === RULES.islands[0].lab)); ganit.go(.8); window.slide = 1; }]],
@@ -42,9 +42,12 @@ function helpers() {
   window.stand = (k, i, x, back) => { const p = g.spots.filter(p => p.k === k)[i]; g.me.x = p.x + x; g.me.s = p.s - back; g.cam.yaw = Math.atan2(p.x - g.me.x, p.s - g.me.s); g.me.h = g.cam.yaw; g.cam.pos = null; g.go(.4); };
   window.put = (i, d) => { const m = g.me; m.x = 0; m.s = g.isles[i].s + d; m.y = g.ground(0, m.s); m.h = 0; g.cam.yaw = 0; g.cam.pos = null; g.go(.3); };
   window.follow = (who = 'euclid') => { const p = g.spots.find(p => p.k === 'who' && p.id === who); g.me.walk = { x: p.x - 1, s: p.s - 1.6, t: 0 }; };
+  // a finger on the round joystick: push(right, ahead) from -1 to 1, push() lets go
+  window.push = (x, y) => { const s = $$('stick'), b = s.getBoundingClientRect(), r = b.width / 2, go = (n, x, y) => s.dispatchEvent(new PointerEvent(n, { pointerId: 7, bubbles: true, cancelable: true, clientX: b.left + r + x, clientY: b.top + r - y })); if (x === undefined) { window.held = 0; return go('pointerup', 0, 0); } if (!window.held) { window.held = 1; go('pointerdown', 0, 0); } go('pointermove', x * r * .72, y * r * .72); };
   window.tap = (el, press = true) => { const e = typeof el === 'string' ? document.querySelector(el) : el; if (!e) { console.log('nothing to press: ' + el); return; } const r = e.getBoundingClientRect(); c.style.left = r.left + r.width / 2 + 'px'; c.style.top = r.top + r.height / 2 + 'px'; c.style.display = 'block'; left = .45; if (press) e.click(); };
   window.frame = (t, len, dt) => {
     if (window.slide) { const r = document.querySelector('#lx input[type=range]'); if (r) { const u = Math.sin((window.slideT = (window.slideT || 0) + dt) * 1.6) * .5 + .5; r.value = +r.min + (r.max - r.min) * u; r.dispatchEvent(new Event('input', { bubbles: true })); } }
+    if (window.steer) { const p = g.spots.find(p => p.k === 'who' && p.id === window.steer), a = Math.atan2(p.x - 1 - g.me.x, p.s - 1.6 - g.me.s) - g.cam.yaw; window.pushed = Math.min(.95, (window.pushed || .2) + dt * .5); push(Math.sin(a) * window.pushed, Math.cos(a) * window.pushed); }
     let eye = null;
     if (window.fly) { const S = g.isles, u = t / len; if (window.fly === 1) { const s = S[0].s - 24 + u * 16; g.me.s = s + 14; g.me.x = 0; eye = [-13 + u * 4, s, 12 - u * 2, 0, S[1].s - 6, 0]; } else { const H = S[9]; g.me.s = H.s - 9; eye = [17 - u * 3, H.s - 17 + u * 3, H.y + 7 - u * 2, 0, H.s, H.y - 3 + u * 4]; } }
     g.go(dt); if (left > 0 && (left -= dt) <= 0) c.style.display = 'none';
