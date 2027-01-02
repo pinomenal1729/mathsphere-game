@@ -247,27 +247,46 @@ function chestPatch(name,root,y,add){
  const tag=add(g,m,false,false);tag.name='MathSphere • '+names[name];
 }
 // Pullover upper, with the jeans left on the original combined clothing mesh.
+// Anchor both lines in the shirt's bind space. The letters move with
+// the fabric and never require a second plane in front of the chest.
 function pullover(m){
+ const cv=document.createElement('canvas');cv.width=1024;cv.height=384;
+ const ctx=cv.getContext('2d');
+ ctx.fillStyle='#000';ctx.fillRect(0,0,1024,384);
+ ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font='bold 137px Arial, sans-serif';ctx.fillText(names.anupam,512,121,968);
+ ctx.font='bold 95px Arial, sans-serif';ctx.fillText('MathSphere',512,274,750);
+ const thread=new THREE.CanvasTexture(cv);thread.anisotropy=LITE?2:8;
+ m.addEventListener('dispose',()=>thread.dispose());
  const compile=m.onBeforeCompile,key=m.customProgramCacheKey();
- m.customProgramCacheKey=()=>key+'-pullover';
+ m.customProgramCacheKey=()=>key+'-host-fleece';
  m.onBeforeCompile=s=>{
   compile(s);
+  s.uniforms.hostThread={value:thread};
   s.vertexShader='varying vec3 garment;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ngarment=position;');
-  s.fragmentShader='varying vec3 garment;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+  s.fragmentShader='uniform sampler2D hostThread; varying vec3 garment;\n'+s.fragmentShader.replace('#include <map_fragment>',`
 #include <map_fragment>
+float embroidery=0.;
 if(garment.y>.936){
  float hem=1.-smoothstep(.965,.969,garment.y);
  float rib=.72+.08*sin(garment.x*1390.);
  float knit=n3(garment*86.);
- diffuseColor.rgb=vec3(.022,.070,.109)*(.89+.21*knit)*mix(1.,rib,hem);
-}`);
+ diffuseColor.rgb=vec3(.012,.013,.017)*(.89+.21*knit)*mix(1.,rib,hem);
+ vec2 stitchUV=(garment.xy-vec2(0.,1.224))/vec2(.264,.099)+.5;
+ embroidery=texture2D(hostThread,stitchUV).r*step(.08,garment.z);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.865,.84),embroidery);
+}else{
+ float denim=dot(diffuseColor.rgb,vec3(.21,.72,.07));
+ diffuseColor.rgb=vec3(.006,.0065,.008)+denim*vec3(.115,.12,.14);
+}`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+totalEmissiveRadiance+=vec3(.19)*embroidery;`);
  };
 }
 function hoodie(jw,on,addSleeve){
- const fleece=new THREE.MeshStandardMaterial({color:lin('#274b5e'),roughness:.96,side:THREE.DoubleSide});
- const cuff=new THREE.MeshStandardMaterial({color:lin('#193544'),roughness:.91,side:THREE.DoubleSide});
- const lace=new THREE.MeshStandardMaterial({color:lin('#eadfcb'),roughness:.88});
- const gold=new THREE.MeshStandardMaterial({color:lin('#ce9f52'),metalness:.53,roughness:.39});
+ const fleece=new THREE.MeshStandardMaterial({color:lin('#1d1e23'),roughness:.96,side:THREE.DoubleSide});
+ const cuff=new THREE.MeshStandardMaterial({color:lin('#15161b'),roughness:.91,side:THREE.DoubleSide});
+ const lace=new THREE.MeshStandardMaterial({color:lin('#202126'),roughness:.88});
+ const gold=new THREE.MeshStandardMaterial({color:lin('#363639'),metalness:.53,roughness:.39});
  const pipe=(pts,r,m,loop=false)=>on('chest',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,loop),loop?56:20,r,7,loop),m,V3(0,0,0));
  // Draped hood, high at the nape and folded down between the shoulder blades.
  const hood=new THREE.PlaneGeometry(1,1,48,14),a=hood.attributes.position,rim=[];
@@ -275,7 +294,7 @@ function hoodie(jw,on,addSleeve){
   const t=i*Math.PI/24,c=Math.cos(t),s=Math.sin(t),back=(1-c)/2;
   for(let j=0;j<=14;j++){
    const u=j/14,roll=Math.sin(u*Math.PI),r=.096+.045*roll+.021*u+.005*Math.sin(4*t+u*5);
-   const q=V3(r*s*(1+.28*back),1.424+.088*back-.038*u-.215*u*back*back+.014*roll+.008*Math.cos(3*t+4*u),
+   const q=V3(r*s*(1+.28*back),1.422+.095*back-.066*u-.197*u*back*back+.014*roll+.008*Math.cos(3*t+4*u),
     .022+r*c-.092*back*roll-.064*u*back);
    a.setXYZ(j*49+i,q.x,q.y,q.z);if(!j&&i<48)rim.push(q);
   }
@@ -299,10 +318,10 @@ function hoodie(jw,on,addSleeve){
   const material=fleece.clone();material.skinning=true;addSleeve(cloth,material);
   const dir=hand.clone().sub(elbow).normalize(),band=new THREE.CylinderGeometry(.043,.049,.055,24);
   band.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),dir)));on('fore'+side,band,cuff,hand.clone().addScaledVector(dir,-.024));
-  const x=.063*sign;
-  on('chest',new THREE.TorusGeometry(.007,.002,6,16),gold,V3(x,1.406,.155));
-  pipe([V3(x,1.406,.156),V3(x*1.1,1.39,.172),V3(sign*.117,1.365,.17),V3(sign*.151,1.303,.168)],.0035,lace);
-  on('chest',new THREE.CylinderGeometry(.004,.004,.024,10),gold,V3(sign*.151,1.292,.168));
+  const x=.053*sign;
+  on('chest',new THREE.TorusGeometry(.007,.002,6,16),gold,V3(x,1.406,.148));
+  pipe([V3(x,1.406,.149),V3(x*1.02,1.375,.144),V3(sign*.059,1.337,.152),V3(sign*.06,1.301,.168)],.0035,lace);
+  on('chest',new THREE.CylinderGeometry(.004,.004,.024,10),gold,V3(sign*.06,1.293,.169));
  }
  // Kangaroo pocket, turned edges and inset openings.
  const pocket=new THREE.PlaneGeometry(1,1,18,9),pp=pocket.attributes.position;
@@ -375,7 +394,7 @@ return function Human(name,opt={}){
  const on=(bone,g,m,pos,sh=true)=>{const o=new THREE.Mesh(g,m);o.position.copy(pos).sub(jw[bone]);o.castShadow=sh;o.receiveShadow=true;b[bone].add(o);return o};
  const tone=lin(p.tone),hcol=lin(p.hair),wait=[],tx=(n,c)=>{const t=pic(n,c);wait.push(t.ok);return t};
  // skin: the head has its own picture, the rest shares one picture and takes the colour of the person
- const profile=PORTRAITS[name], skin=tx(name,p.tone);
+ const profile=PORTRAITS[name], skin=tx(name==='anupam'?'anupam-host':name,p.tone);
  const baseHead=geo([TRI.head],P,N,null);
  const face=add(baseHead,profile?portraitMat(skin,p.e,profile):skinMat(skin,'#ffffff',1));
  add(geo(SKIN.slice(1).map(k=>TRI[k]),P,N,hid),skinMat(tx('body','#dadada'),tone.clone().multiplyScalar(1.35)));
@@ -404,9 +423,10 @@ return function Human(name,opt={}){
   else if(t==='tee'||t==='fshirt'){mat=clothMat({map:tx(t,'#dddddd'),color:lin('#3b7dd8'),crease:.42,weave:170});user.push(mat)}
   else mat=clothMat({map:tx(t,'#777777'),color:c||'#ffffff',crease:w.cr??.12,rough:t==='shoe5'?.6:t==='suit'?.85:.9,tint:w.tint});
   if(name==='anupam'&&t==='shirt01')pullover(mat);
+  if(name==='anupam'&&t==='shoe4')mat.color.copy(lin('#68696c'));
   add(g,mat)}
  if(name==='aryabhata'||name==='brahmagupta')wrapChest(name,jw,add);
- if(profile)chestPatch(name,root,jw.armL.y-(name==='anupam' ? .142 : name==='noether' ? .123 : name==='euclid' ? .174 : .153),add);
+ if(profile&&name!=='anupam')chestPatch(name,root,jw.armL.y-(name==='noether' ? .123 : name==='euclid' ? .174 : .153),add);
  if(name==='anupam')hoodie(jw,on,add);
  // beard and moustache: locks of strands that start in the skin; the lips stay free
  const rib=[],B=BEARDS[name],addL=(G,c)=>{if(!G)return;const o=add(G,hairMat(lockPic(),c,profile&&!LITE?{str:.32,rough:.71}:{}),false);o.userData.n=G.index.count;rib.push(o)};
@@ -424,8 +444,8 @@ return function Human(name,opt={}){
  function sprout(){const L=LOCKS[name];if(!L)return;const c=lin(L.c||p.hair).multiplyScalar(L.k||1.5);let G=HEADG,PP=P,NN=N,M=null;
   if(L.on){const[m,g]=hairOn;G={T:m.tri,si:m.si,sw:m.sw,q:(i,k)=>m.q[i*3+k]};PP=g.attributes.position.array;NN=g.attributes.normal.array;M=Array.from({length:m.q.length/3},(_,i)=>L.on(m.q[i*3],m.q[i*3+1],m.q[i*3+2])*255)}else M=Array.from(HAIR,(v,i)=>v*L.at(Math.abs(n0(i,0)),n0(i,1),n0(i,2)));
   addL(locks(PP,NN,M,L.n,31,(q,n,R,k)=>{const g=R()-.5,o=L.out??.4;return{len:L.len*(.6+.6*R())*(L.lenAt?L.lenAt(q):1),dir:[n.x*o+g*.35,-1+Math.max(0,n.y)*.6,n.z*o+(R()-.5)*.35-(L.back||0)],lift:L.lift*(.5+.8*R()),w:L.w*(.7+.5*R()),curl:(L.curl||0)*(.6+.6*R()),turns:L.turns||0,fall:.25,twist:1.1}},L.S||6,G),c)}
- function specs(){const m=new THREE.MeshStandardMaterial({color:'#050506',metalness:.1,roughness:.3}),z=p.e[2]+p.e[3]+.015,W2=.033,H2=.0219,xe=Math.max(.0362,Math.abs(p.e[0]));let hx=.05;for(let i=0;i<D.n;i++){const y=P[i*3+1],d=z-P[i*3+2];if(Math.abs(y-ey)<.02&&d>.05&&d<.085&&n0(i,1)>7&&n0(i,2)>0)hx=Math.max(hx,Math.abs(P[i*3]))}
-  for(const s of[-1,1]){const pt=[];for(let i=0;i<48;i++){const a=i/48*6.2832,e=x=>Math.sign(x)*Math.pow(Math.abs(x),.5);const X=e(Math.cos(a))*W2,Y=e(Math.sin(a))*H2;pt.push(V3(s*xe+X*(1.0+.07*Y/H2-.02),ey-.0052+Y,z-Math.abs(s*xe+X)*.16))}on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt,true),72,.00122,8,true),m,V3(0,0,0));on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt.slice(3,22)),30,.00195,8),m,V3(0,0,0));
+ function specs(){const m=new THREE.MeshStandardMaterial({color:'#050506',metalness:.1,roughness:.3}),z=p.e[2]+p.e[3]+.015,W2=.034,H2=.0212,xe=Math.max(.0362,Math.abs(p.e[0]));let hx=.05;for(let i=0;i<D.n;i++){const y=P[i*3+1],d=z-P[i*3+2];if(Math.abs(y-ey)<.02&&d>.05&&d<.085&&n0(i,1)>7&&n0(i,2)>0)hx=Math.max(hx,Math.abs(P[i*3]))}
+  for(const s of[-1,1]){const pt=[];for(let i=0;i<48;i++){const a=i/48*6.2832,e=x=>Math.sign(x)*Math.pow(Math.abs(x),.5);const X=e(Math.cos(a))*W2,Y=e(Math.sin(a))*H2;pt.push(V3(s*xe+X*(1.0+.102*Y/H2-.02),ey-.004+Y,z-Math.abs(s*xe+X)*.16))}on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt,true),72,.00122,8,true),m,V3(0,0,0));on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt.slice(3,22)),30,.00195,8),m,V3(0,0,0));
    const sh=new THREE.Shape(pt.map(v=>new THREE.Vector2(v.x,v.y))),gl=on('head',new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({color:'#dfeaf2',transparent:true,opacity:.07,roughness:.04,metalness:.1,depthWrite:false}),V3(0,0,z-.005),false);gl.receiveShadow=false;gl.renderOrder=4;
    const ex=s*(xe+W2),tm=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(ex,ey+.008,z-Math.abs(ex)*.16),V3(s*(hx+.002),ey+.008,z-.034),V3(s*(hx+.005),ey+.006,z-.075),V3(s*(hx+.004),ey-.004,z-.105)]),20,.0019,6);on('head',tm,m,V3(0,0,0))}
   const n=xe-W2*1.02;on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(-n-.001,ey+.003,z-.001),V3(0,ey+.0065,z+.003),V3(n+.001,ey+.003,z-.001)]),12,.0019,8),m,V3(0,0,0))}
