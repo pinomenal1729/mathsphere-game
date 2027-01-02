@@ -1,5 +1,9 @@
 # Changelog
 
+## 2 January 2027: 3.4.1, the buttons stay
+
+ANUPAM's screenshot: Map, Passport and Settings were not visible while playing. Closing any learning panel (teacher, practice, gate, check-up, question bank, puzzle, boss battle) did not show the buttons, the joystick and the goal again; they came back only after another panel. Now they come back at once, and the game also checks this all the time. `tests/play/hud.js` opens and closes 19 panels; 10 of them failed before the fix.
+
 ## 2 January 2027: 3.4, mixed boss battles
 
 ANUPAM chose this as the next step: big battles that mix topics, so students must choose the method.
