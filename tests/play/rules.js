@@ -21,7 +21,7 @@ for(let k=0;k<3;k++){const w=await ev(()=>{const q=ganit.Quest.S.q;if(q.k==='mcq
 s=await S();ok('1 of 5 fails, island not mastered',s.k==='end'&&!(await ev(()=>Save.mastered(0))),s.k);
 await next();s=await S();const again=s.used;ok('retry gives another set of questions',s.k==='play'&&again!==first,first+' → '+again);
 for(let k=0;k<5;k++){await right();await next()}ok('then mastered',await ev(()=>Save.mastered(0)));xp=await ev(()=>Save.S.xp);await next();
-for(let t=0;t<12;t++){await ev(()=>ganit.Quest.play(0));for(let k=0;k<5;k++){await right();await next()}}const max=await ev(()=>BANK.slope.length*240);r=await ev(()=>Save.S.xp);await ev(()=>{});for(let t=0;t<6;t++){await ev(()=>ganit.Quest.play(0));for(let k=0;k<5;k++){await right();await next()}}ok('playing again and again stops paying',await ev(()=>Save.S.xp)===r&&r<=xp+max,`${xp} → ${r} → ${await ev(()=>Save.S.xp)}`);await ev(()=>ganit.Quest.shut());
+for(let t=0;t<24;t++){await ev(()=>ganit.Quest.play(0));for(let k=0;k<5;k++){await right();await next()}}const max=await ev(()=>(BANK.slope.length+Pool.island(0).length)*240);r=await ev(()=>Save.S.xp);await ev(()=>{});for(let t=0;t<6;t++){await ev(()=>ganit.Quest.play(0));for(let k=0;k<5;k++){await right();await next()}}ok('playing again and again stops paying',await ev(()=>Save.S.xp)===r&&r<=xp+max,`${xp} → ${r} → ${await ev(()=>Save.S.xp)}`);await ev(()=>ganit.Quest.shut());
 // 5. never below zero
 r=await ev(()=>{const k=Save.S.xp;Save.S.xp=4;Save.lose('zz',-10);const v=Save.S.xp;Save.S.xp=k;return v});ok('points never below 0',r===0,r);
 // 6. clock off

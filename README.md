@@ -66,6 +66,7 @@ The round, see-through joystick walks the way you push it, as you see it on the 
 - `quest/` holds the learning part. Data is separate from drawing:
   - `rules.js`: points, ranks, times, which question belongs to which island. Change numbers here.
   - `bank-1.js`, `bank-2.js`: 118 recipes that make questions. `lessons.js`: the text of the nine lessons.
+  - `pool-1.js`, `pool-2.js`, `pool-3.js`: the big question bank, 221 kinds (easy, tricky, puzzle, logic, olympiad type); how to write one stands at the top of `pool-1.js`. `pool.js` decides which question comes next: always one that was shown the fewest times.
   - `save.js`: saving, and moving old saves to the new form. `quest.js`: the lesson and challenge card.
   - `map.js`, `passport.js`, `weather.js`, `figures.js`, `island-labs.js` (new experiments), `words-2.js` (English and Hindi), `quest.css`.
 - `intro.js` is the opening. `toys.js` holds the small things beside the mathematicians.
@@ -81,7 +82,7 @@ When you change a `.js` file, raise its `?v=` number in `index.html`, so that pl
 
 ## Tests
 
-- `tests/check-bank.py` works out the answers a second way. `tests/check-lessons.js` checks the lessons, `tests/check-checkup.js` the check-ups and puzzles.
+- `tests/check-bank.py` works out the answers a second way. `tests/check-lessons.js` checks the lessons, `tests/check-checkup.js` the check-ups and puzzles. `tests/check-pool.js` checks the big question bank, `tests/play/bank.js` that questions do not repeat.
 - `tests/play/run.js` opens the game in a test browser and runs a plan: `node run.js 390 844 name play.js hi`. `play.js` plays all islands, `rules.js` checks points, locks, clock and saves, `hall.js` the ending, `touch.js` touch, `hall-unlock.js` the last requirement of the Hall in any order, `target.js` that a prompt opens what it says (`ISLES=0,1`), `learn31.js` garden, check-ups and puzzles, `tour.js` the film, `old-save.js` a save from 3.0.
 
 To run it on your computer: `python3 -m http.server`, then open http://localhost:8000

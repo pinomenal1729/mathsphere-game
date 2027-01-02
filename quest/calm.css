@@ -69,3 +69,7 @@ body:has(#coach:not([hidden])) #toast,body:has(#coach:not([hidden])) #pr{bottom:
 /* on a tall phone the words stand below the film, so they never cover it */
 @media(max-width:600px) and (min-height:521px){#tvb{overflow:visible;aspect-ratio:auto;max-height:none;background:none}#tvh{height:auto}#tv{aspect-ratio:16/9;height:auto;border-radius:14px}#tvp{top:26vw}#tvc{position:static;margin-top:8px;max-width:100%;min-height:54px;display:grid;place-items:center}#tvc:empty{display:none}}
 @media(max-height:520px){#pr{left:auto!important;right:14px;transform:none!important;animation:none}}
+.bnk .mix{background:#ffe9b0}
+.bnk span:last-child{font-size:13.5px;opacity:.85}
+/* four answers stand two by two */
+#qo:has(button:nth-child(4)){grid-template-columns:1fr 1fr}

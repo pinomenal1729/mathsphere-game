@@ -1,5 +1,19 @@
 # Changelog
 
+## 2 January 2027: 3.3, a big question bank, and questions that change
+
+ANUPAM's words: the same questions come every time. The reason: each mathematician had only three fixed questions in a fixed order, a gate had 10 or 11 kinds of question for each island, and the check-up had four fixed ones.
+
+1. **Question bank.** 221 new kinds of question in English and Hindi: 61 easy, 47 tricky, 36 puzzles, 26 logic, 51 olympiad type. Most of them make new numbers each time; 24 always have the same words. They come on top of the 118 recipes and 33 fixed questions from before.
+2. **Nothing comes back early.** The game remembers in the browser how often each kind was shown, and takes the one shown the fewest times. This works for the mathematicians, practice, gates and check-ups.
+3. **Mathematicians** ask three questions each time: an easy one, a tricky or logical one, then a puzzle or an olympiad type one, and the answers stand in a new order. A new player gets the three classic ones first. Stars and cards stay as they are.
+4. **Gates and practice** take at most two of their questions from the bank, all about that island.
+5. **Passport, page Puzzles:** the question bank with Mix, Easy, Tricky, Puzzle, Logic and Olympiad type. Five new questions each time, no clock, hints, the reason after each answer, and "seen" counters. The 12 long puzzles are below.
+
+Tested: `tests/check-pool.js` makes 66,300 questions; 188 of the 221 kinds are worked out a second way (mostly by counting or trying), the other 33 have no number to compute and were read. In the test browser (laptop size English, phone size Hindi): five talks with each of the 11 mathematicians give 15 different questions, a gate played four times never repeats a question from the time before, everything is seen once before anything is seen twice. All older tests ran again on this version.
+
+Not tested: a real phone, Safari. The Android app file is still 3.1. No teacher has read the new maths and the Hindi, and no students have tried it. The advanced challenges, the nine lamps of the Hall and the 12 long puzzles are still fixed questions.
+
 ## 29 December 2026: 3.2, real faces and a round joystick
 
 1. **New people.** All 14 are made again: the 11 mathematicians, the boy, the girl and Anupam Nigam. Each mathematician follows the best known picture (list in README). New skin, hair, beards, turbans, caps, robes, shawls, suit, shirts and jeans. For the ancient ones no true picture exists, so the most accepted one is used. The boy and the girl look like Indian students of classes 9 to 12.
