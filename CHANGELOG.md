@@ -1,5 +1,20 @@
 # Changelog
 
+## 2 January 2027: 3.4, mixed boss battles
+
+ANUPAM chose this as the next step: big battles that mix topics, so students must choose the method.
+
+1. **The Tangle**, a living knot, floats over the sea beside islands 3, 6 and 9. It has 5, 7 and 9 crossings (a real (2, n) torus knot). Each solved question opens one crossing; at the end two free golden rings are left and the face smiles.
+2. **Three battles.** They open when islands 1 to 3, 1 to 6 and 1 to 9 are mastered. Nothing is blocked without them. A battle uses only topics the student has mastered, never the same topic twice in a row.
+3. **First the method, then the answer.** The question does not name its topic. The student chooses one of 3 or 4 method cards. After a wrong card the game says when that method helps; a button gives a clue; after the second wrong card it shows the method. Another method that also works is never counted as wrong. Then the student solves the question, with hints.
+4. **Three lamps.** A lamp goes out when a question is not solved in two tries or its solution is shown, and the topic comes back later with another question. With no lamp left the knot pulls tight again. No clock, no points lost.
+5. **Last page:** right methods at the first try, questions solved without help, which topics were mixed up and the sign that tells them apart, and a button to read that lesson again. 150 MathXP for the first win of each battle, 10 for each kind of question solved alone, a badge for all three.
+6. **Where to start:** the stone with three lamps on the island, the last page of gates 3, 6 and 9, and Passport > Puzzles.
+
+Tested: `tests/check-boss.js` makes 10,800 questions: no story or clue names its topic, and the answers of the 38 new stories are worked out a second way (the other 16 are checked by `tests/check-pool.js`). `tests/play/boss.js`: 24 checks at laptop size in English, 22 at phone size in Hindi, among them 36 whole battles with mistakes, lost lamps, free roam, reload and a save from before 3.4. All older play tests passed again.
+
+Not tested: a real phone, Safari. The Android app file is still 3.1. No teacher has read the new stories and the Hindi, and no students have tried the battles.
+
 ## 2 January 2027: 3.3, a big question bank, and questions that change
 
 ANUPAM's words: the same questions come every time. The reason: each mathematician had only three fixed questions in a fixed order, a gate had 10 or 11 kinds of question for each island, and the check-up had four fixed ones.

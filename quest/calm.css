@@ -73,3 +73,10 @@ body:has(#coach:not([hidden])) #toast,body:has(#coach:not([hidden])) #pr{bottom:
 .bnk span:last-child{font-size:13.5px;opacity:.85}
 /* four answers stand two by two */
 #qo:has(button:nth-child(4)){grid-template-columns:1fr 1fr}
+
+/* boss battles */
+.bst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.bst>b{font:800 15px/1.2 "Baloo 2",Mukta,sans-serif;padding:5px 11px;border-radius:99px;background:var(--soft);color:var(--mut)}.bst>b.now{background:var(--ink);color:#fff}.bst>b.ok{background:#d7efdc;color:#14532d}
+.lmp{display:inline-flex;gap:7px;margin-left:auto;padding:0 2px}.lmp i{width:24px;height:22px;position:relative;opacity:.55}.lmp i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;border-radius:2px 2px 14px 14px;background:#a9522c}.lmp i.on{opacity:1}.lmp i.on::before{content:"";position:absolute;left:8px;top:0;width:8px;height:12px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#ff9d1e;box-shadow:0 0 7px 2px #ffc94a}
+.mth{justify-self:start;font:800 16px/1.2 "Baloo 2",Mukta,sans-serif;background:#eaf4f5;color:#0a5668;border-radius:10px;padding:6px 12px}.crd .op.yes{background:#d7efdc;box-shadow:inset 0 0 0 3px #2c8a4b}.bss button{justify-self:start;margin-top:6px}
+.crd{grid-template-columns:1fr 1fr}body.side .crd{grid-template-columns:1fr}body:not(.side) .crd .op{min-height:52px;padding:6px 11px;line-height:1.2!important}body:not(.side) .crd .op>i{display:none}body:not(.side) .bst.tight{display:none}
+@media(max-height:520px){body.side .crd{grid-template-columns:1fr 1fr}body.side .crd .op{min-height:48px;padding:5px 10px;line-height:1.2!important}body.side .crd .op>i{display:none}body.side .bst.tight{display:none}}

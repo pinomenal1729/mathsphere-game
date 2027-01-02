@@ -9,7 +9,7 @@ const RULES={
     retry:30,         // right on the second try, after the teaching note
     island:250,       // island mastered
     predict:10,experiment:20,understand:10,practice:10,explain:20,task:60,daily:30,remember:20,checkup:40,puzzle:40, // first time only
-    meet:5,lab:20,number:10,card:50,advanced:150,hall:500
+    meet:5,lab:20,number:10,card:50,advanced:150,boss:150,hall:500
   },
   challenge:{questions:5,pass:4,plan:[1,1,2,2,3]}, // how many, how many right to pass, their levels (this plan is for playing an open gate again)
   practice:{questions:4,need:3,plan:[1,1,2,3]},
@@ -41,6 +41,7 @@ const RULES={
     ['collector','All the great minds','सभी महान दिमाग','Win all 11 cards','सभी 11 कार्ड जीतो'],
     ['deep','Deep diver','गहरा गोताखोर','Solve 3 advanced challenges','3 कठिन चुनौतियाँ हल करो'],
     ['numbers','Friend of the fox','लोमड़ी का दोस्त','Find all 9 hidden numbers','छिपी हुई सभी 9 संख्याएँ ढूँढो'],
+    ['tangle','Knot master','गाँठ खोलने वाला','Free the Tangle in all three boss battles','तीनों महामुकाबलों में उलझन सुलझाओ'],
     ['hall','Hall of Mathematics','गणित भवन','Light the great lamp','महादीप जलाओ']
   ]
 };
