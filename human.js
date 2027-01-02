@@ -153,7 +153,7 @@ function eyeMat(c){const k=lin(c);return mk({roughness:.16},'eye'+c,[.25,.2,.18]
   ir*=.84+.16*smoothstep(.18,.26,r);vec3 c=mix(vec3(.004),ir,smoothstep(.13,.165,r));diffuseColor.rgb=mix(c,w,smoothstep(.39,.425,r));
   /* shade under the upper lid and at the corners */ float sh=(1.-smoothstep(.10,.62,e.y+.10*e.x*e.x));diffuseColor.rgb*=mix(.34,1.,sh)*mix(.72,1.,(1.-smoothstep(.55,.98,abs(e.x))));`)
  .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-  {vec3 N=normalize(vNormalE),Vv=normalize(vPosE),R=reflect(-Vv,N);float a=dot(R,normalize(vec3(-.42,.62,.66))),b=dot(R,normalize(vec3(.55,.25,.80)));totalEmissiveRadiance+=vec3(1.,.98,.94)*(1.25*smoothstep(.993,.998,a)+.15*smoothstep(.946,.998,a)+.10*smoothstep(.965,.996,b))*(1.-smoothstep(.6,1.2,r));}`).replace('void main() {','varying vec3 vNormalE,vPosE;\nvoid main() {');
+  {vec3 N=normalize(vNormalE),Vv=normalize(vPosE),R=reflect(-Vv,N);float a=dot(R,normalize(vec3(-.42,.62,.66))),b=dot(R,normalize(vec3(.55,.25,.80)));totalEmissiveRadiance+=vec3(1.,.98,.94)*(1.15*smoothstep(.988,.997,a)+.15*smoothstep(.946,.998,a)+.10*smoothstep(.965,.996,b))*(1.-smoothstep(.6,1.2,r));}`).replace('void main() {','varying vec3 vNormalE,vPosE;\nvoid main() {');
  s.vertexShader='varying vec3 vNormalE,vPosE;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvNormalE=normalize(normalMatrix*objectNormal);vPosE=-mvPosition.xyz;')})}
 
 /* ---------- What each person wears ---------- */
@@ -174,10 +174,10 @@ const BEARDS={
  pythagoras:{len:.115,n:900,w:.0085,side:.026,fall:.10,curl:.0055,turns:8},
  archimedes:{len:.062,n:1150,w:.0068,side:.026,fall:.05,curl:.0060,turns:9},
  khwarizmi:{len:.036,n:950,w:.0070,side:.013,fall:.12,curl:.0025,turns:5},
- anupam:{len:.014,n:6800,w:.00135,side:.004,fall:.05,trim:1}};
+ anupam:{len:.010,n:5000,w:.00074,side:.003,fall:.05,trim:1}};
 /* a short beard: a clean line from the corner of the mouth to the ear */
 const TL=[0,.03,.06,.09,.32,.43,.52,.62,.72,.80],TY=[6.55,6.55,6.47,6.42,6.43,6.53,6.70,6.92,7.22,7.5],TRIMB=q=>{const x=Math.min(.7999,Math.abs(q.x));let i=0;while(x>TL[i+1])i++;const l=TY[i]+(TY[i+1]-TY[i])*(x-TL[i])/(TL[i+1]-TL[i]),m=6.2+1.2*(1-S_(q.z,.74,.96));return 1-S_(q.y,Math.max(l,m)-.10,Math.max(l,m)+.01)};
-const HSTR={hairlong:1.3},HEADSET=new Set(HP0);
+const HSTR={hairlong:1.3,hair04:.73},HEADSET=new Set(HP0);
 // Tailoring is done in the bind pose. The badge inherits the skin weights of
 // the outermost fabric at each sample so it bends with a greeting or bow.
 const names={anupam:'Anupam Nigam',euclid:'Euclid',pythagoras:'Pythagoras',
@@ -282,7 +282,7 @@ if(garment.y>.936){
 totalEmissiveRadiance+=vec3(.19)*embroidery;`);
  };
 }
-function hoodie(jw,on,addSleeve){
+function hoodie(jw,on){
  const fleece=new THREE.MeshStandardMaterial({color:lin('#1d1e23'),roughness:.96,side:THREE.DoubleSide});
  const cuff=new THREE.MeshStandardMaterial({color:lin('#15161b'),roughness:.91,side:THREE.DoubleSide});
  const lace=new THREE.MeshStandardMaterial({color:lin('#202126'),roughness:.88});
@@ -293,29 +293,20 @@ function hoodie(jw,on,addSleeve){
  for(let i=0;i<=48;i++){
   const t=i*Math.PI/24,c=Math.cos(t),s=Math.sin(t),back=(1-c)/2;
   for(let j=0;j<=14;j++){
-   const u=j/14,roll=Math.sin(u*Math.PI),r=.096+.045*roll+.021*u+.005*Math.sin(4*t+u*5);
-   const q=V3(r*s*(1+.28*back),1.422+.095*back-.066*u-.197*u*back*back+.014*roll+.008*Math.cos(3*t+4*u),
+   const u=j/14,roll=Math.sin(u*Math.PI),r=.096+.025*roll+.013*u+.005*Math.sin(4*t+u*5);
+   const q=V3(r*s*(1+.28*back),1.436+.078*back-.055*u-.2*u*back*back+.025*Math.abs(s)+.014*roll+.008*Math.cos(3*t+4*u),
     .022+r*c-.092*back*roll-.064*u*back);
    a.setXYZ(j*49+i,q.x,q.y,q.z);if(!j&&i<48)rim.push(q);
   }
  }
+ // Inset fabric under the collar covers the shirt's V even when leaning.
+ const inset=new THREE.SphereGeometry(1,28,12);
+ inset.scale(.091,.063,.044);
+ on('chest',inset,fleece,V3(0,1.391,.103));
  hood.computeVertexNormals();on('chest',hood,fleece,V3(0,0,0));pipe(rim,.009,cuff,true);
  for(const sign of [-1,1]){
   const side=sign>0?'L':'R',arm=jw['arm'+side],elbow=jw['fore'+side],hand=jw['hand'+side];
-  // Smooth elbow weighting on both halves of each sleeve.
-  const cloth=new THREE.PlaneGeometry(1,1,24,26),pos=cloth.attributes.position,si=[],sw=[];
-  const bend=hand.clone().sub(arm).normalize(),axis=V3(0,0,1).cross(bend).normalize(),other=bend.clone().cross(axis).normalize();
-  for(let j=0;j<=26;j++){
-   const t=j/26,center=t<.5?arm.clone().lerp(elbow,t*2):elbow.clone().lerp(hand,t*2-1);
-   const f=S_(t,.37,.63),end=S_(t,.88,1);
-   for(let i=0;i<=24;i++){
-    const b=i*Math.PI/12,r=.087-.039*t+.005*Math.sin(j*1.89+2*b)*Math.sin(Math.PI*t)-.008*end;
-    const q=center.clone().addScaledVector(axis,r*Math.cos(b)).addScaledVector(other,r*Math.sin(b));
-    pos.setXYZ(j*25+i,q.x,q.y,q.z);si.push(sign>0?9:13,sign>0?10:14,0,0);sw.push(1-f,f,0,0);
-   }
-  }
-  cloth.setAttribute('skinIndex',new THREE.Uint8BufferAttribute(si,4));cloth.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sw,4));cloth.computeVertexNormals();
-  const material=fleece.clone();material.skinning=true;addSleeve(cloth,material);
+  // The original skinned shirt already has complete sleeves.
   const dir=hand.clone().sub(elbow).normalize(),band=new THREE.CylinderGeometry(.043,.049,.055,24);
   band.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),dir)));on('fore'+side,band,cuff,hand.clone().addScaledVector(dir,-.024));
   const x=.053*sign;
@@ -335,7 +326,7 @@ function hoodie(jw,on,addSleeve){
 // Small offsets in millimetres over the original fitted heads.
 // cheek width, jaw width, nasal bridge depth, brow ridge, chin projection
 const sculpt={
- anupam:[3.4,2.4,1.7,1.1,1.8],ramanujan:[4.6,2.4,1.2,.8,1.5],
+ anupam:[4.8,3.7,.4,1.1,1.4],ramanujan:[4.6,2.4,1.2,.8,1.5],
  newton:[-1.8,-1.6,3.1,1.6,2.2],noether:[3.8,1.5,.8,.3,1.1],
  gauss:[3.2,2.6,1.5,1.4,1.3],euler:[2.8,1.8,2.6,1.2,1.5],
  euclid:[-1.2,1.4,2.3,2.1,2.6],pythagoras:[-2.1,-1.4,3.2,1.8,1.3],
@@ -397,6 +388,10 @@ return function Human(name,opt={}){
  const profile=PORTRAITS[name], skin=tx(name==='anupam'?'anupam-host':name,p.tone);
  const baseHead=geo([TRI.head],P,N,null);
  const face=add(baseHead,profile?portraitMat(skin,p.e,profile):skinMat(skin,'#ffffff',1));
+ if(name==='anupam'){
+  face.material.color.setRGB(.89,.85,.84);
+  face.material.emissiveIntensity=.04;
+ }
  add(geo(SKIN.slice(1).map(k=>TRI[k]),P,N,hid),skinMat(tx('body','#dadada'),tone.clone().multiplyScalar(1.35)));
  // inside of the mouth, teeth and tongue
  {const G=[],o={idx:[],pos:[],nor:[],si:[],sw:[],col:[]},put=(T,un,c,dz=0,dy=0)=>{const NN=normals(P,[un]),map=new Map;for(const i of un){let j=map.get(i);if(j===undefined){j=o.pos.length/3;map.set(i,j);const z=n0(i,2),k=S_(z,.5,1.42)*.62+.38;for(let a=0;a<3;a++){o.pos.push(P[i*3+a]+(HEADSET.has(i)?0:a===2?dz:a===1?dy:0));o.nor.push(NN[i*3+a])}o.col.push(c[0]*k,c[1]*k,c[2]*k);for(let a=0;a<4;a++){o.si.push(SI[i*4+a]);o.sw.push(SW[i*4+a]/255)}}o.idx.push(j)}};
@@ -413,10 +408,10 @@ return function Human(name,opt={}){
     const a=g.attributes.position;
     for(let i=0;i<a.count;i++){
      const f=S_(a.getY(i)-p.e[1],.043,.098),sweep=S_(a.getZ(i),.018,.114);
-     a.setXYZ(i,a.getX(i)+.009*f*sweep,a.getY(i)+.017*f*sweep,a.getZ(i)-.006*f);
+     a.setXYZ(i,a.getX(i)-.006*f*sweep,a.getY(i)-.004*f+.006*f*sweep-.002*f*Math.sin(33*a.getX(i)),a.getZ(i)+.004*f);
     }
     g.computeVertexNormals();
-   }if(t==='hair05'){add(g,hairMat(tx('plain','#ffffff'),HCOL(w.c),{solid:1,den:150}));continue}const T=tx(t),h=c||HCOL().multiplyScalar((w.k||1.5)*(LITE&&!w.k?1.7:1));hairOn=[m,g];add(g,hairMat(T,h,{cut:w.cut,str:HSTR[t],rough:t==='hair04'?.8:0}));if(!LITE){const o=add(g.clone(),hairMat(T,h,{soft:1,cut:w.cut,str:HSTR[t]}),false);o.renderOrder=2}continue}
+   }if(t==='hair05'){add(g,hairMat(tx('plain','#ffffff'),HCOL(w.c),{solid:1,den:150}));continue}const T=tx(t),h=c||HCOL().multiplyScalar((w.k||1.5)*(LITE&&!w.k?1.7:1));hairOn=[m,g];add(g,hairMat(T,h,{cut:w.cut,str:HSTR[t],rough:t==='hair04'?.94:0}));if(!LITE){const o=add(g.clone(),hairMat(T,h,{soft:1,rough:t==='hair04'?.94:0,cut:w.cut,str:HSTR[t]}),false);o.renderOrder=2}continue}
   if(t==='strand'){add(g,hairMat(tx('plain','#ffffff'),HCOL(w.c),{solid:1,den:w.den||60}));continue}
   if(t==='plain')mat=clothMat({map:tx('plain','#ffffff'),color:c,crease:w.cr??.35,tint:w.tint,rough:w.rough});
   else if(t==='robe')mat=clothMat({map:tx('robe','#cccccc'),color:c||lin('#d9cdb4'),crease:w.cr??.5,tint:w.tint,fn:w.fnx});
@@ -427,13 +422,13 @@ return function Human(name,opt={}){
   add(g,mat)}
  if(name==='aryabhata'||name==='brahmagupta')wrapChest(name,jw,add);
  if(profile&&name!=='anupam')chestPatch(name,root,jw.armL.y-(name==='noether' ? .123 : name==='euclid' ? .174 : .153),add);
- if(name==='anupam')hoodie(jw,on,add);
+ if(name==='anupam')hoodie(jw,on);
  // beard and moustache: locks of strands that start in the skin; the lips stay free
  const rib=[],B=BEARDS[name],addL=(G,c)=>{if(!G)return;const o=add(G,hairMat(lockPic(),c,profile&&!LITE?{str:.32,rough:.71}:{}),false);o.userData.n=G.index.count;rib.push(o)};
- if(B){const bc=lin(B.c||p.hair).multiplyScalar(1.55);
+ if(B){const bc=lin(B.c||p.hair).multiplyScalar(B.trim?1.9:1.55);
   addL(locks(P,N,Array.from(BEARD,(v,i)=>n0(i,1)>6.70&&n0(i,2)>1.12||n0(i,1)>6.72&&n0(i,2)<.46&&!B.trim?0:B.trim&&Math.abs(n0(i,0))>.5&&n0(i,2)<1&&n0(i,1)>6.4&&n0(i,1)<7.35&&n0(i,2)>(n0(i,1)>6.82?.62:.42)?255:v),B.n,11,(q,n,R,k)=>{const front=S_(q.z,.55,1.3),chin=S_(6.98-q.y,.12,.62)*front,g=R()-.5,L=(B.side+(B.len-B.side)*chin)*(.62+.5*R())*(.35+.65*k);
    if(B.trim?R()>TRIMB(q)*1.05:Math.abs(q.x)<.27&&q.y>6.51)return null;return{len:L,dir:[-q.x*.55*chin+n.x*(B.trim?.15:.30-.2*chin)+g*.25,-.95,.10+.20*front+g*.12],lift:(B.trim?.0026:.003+.022*chin*Math.min(1,B.len/.1))*(.4+.8*R())*(.3+.7*k),w:B.w*(.7+.5*R()),curl:B.curl?B.curl*(.6+.6*R()):0,turns:(B.turns||0)*(.4+.6*L/B.len),fall:B.fall,twist:B.trim?.5:1.2}},B.trim?2:B.len>.09?8:5),bc);
-  addL(locks(P,N,Array.from(BEARD,(v,i)=>n0(i,1)>6.62&&Math.abs(n0(i,0))<.55&&n0(i,2)>1.0?v:0),B.trim?1500:330,23,(q,n,R,k)=>{if(B.trim&&(Math.abs(q.x)>.35||q.y<6.62||q.y+.1*Math.abs(q.x)>6.815||R()>k*1.2-.1))return null;const s=Math.sign(q.x+(R()-.5)*.03)||1,a=Math.min(1,Math.abs(q.x)/.34),up=S_(q.y,6.66,6.84);const dy=1-.35*a,dx=s*(B.trim?.25+.55*a:.60+1.1*a),room=((q.y-6.715)*.1+.0015)*Math.hypot(dx,dy,.14)/dy;return{len:Math.min((B.trim?.0052+.005*a:.0080+.014*a)*(.75+.4*R())*(.55+.45*up),a>.85?1:Math.max(.0025,room)),dir:[dx,-dy,.14],lift:B.trim?.0020:.0055,w:B.trim?.0013:.0045,curl:B.curl?B.curl*.35:0,turns:5,fall:.2+.4*a,twist:.7}},4),bc)}
+  addL(locks(P,N,Array.from(BEARD,(v,i)=>n0(i,1)>6.62&&Math.abs(n0(i,0))<.55&&n0(i,2)>1.0?v:0),B.trim?430:330,23,(q,n,R,k)=>{if(B.trim&&(Math.abs(q.x)>.35||q.y<6.62||q.y+.1*Math.abs(q.x)>6.815||R()>k*1.2-.1))return null;const s=Math.sign(q.x+(R()-.5)*.03)||1,a=Math.min(1,Math.abs(q.x)/.34),up=S_(q.y,6.66,6.84);const dy=1-.35*a,dx=s*(B.trim?.25+.55*a:.60+1.1*a),room=((q.y-6.715)*.1+.0015)*Math.hypot(dx,dy,.14)/dy;return{len:Math.min((B.trim?.0034+.002*a:.0080+.014*a)*(.75+.4*R())*(.55+.45*up),a>.85?1:Math.max(.0025,room)),dir:[dx,-dy,.14],lift:B.trim?.0012:.0055,w:B.trim?.00052:.0045,curl:B.curl?B.curl*.35:0,turns:5,fall:.2+.4*a,twist:.7}},4),bc)}
  sprout();
  // measure the head
  const hb=new THREE.Box3;for(let i=0;i<D.n;i++)if(HAIR[i]>200)hb.expandByPoint(V3(P[i*3],P[i*3+1],P[i*3+2]));const ey=p.e[1];
@@ -444,8 +439,8 @@ return function Human(name,opt={}){
  function sprout(){const L=LOCKS[name];if(!L)return;const c=lin(L.c||p.hair).multiplyScalar(L.k||1.5);let G=HEADG,PP=P,NN=N,M=null;
   if(L.on){const[m,g]=hairOn;G={T:m.tri,si:m.si,sw:m.sw,q:(i,k)=>m.q[i*3+k]};PP=g.attributes.position.array;NN=g.attributes.normal.array;M=Array.from({length:m.q.length/3},(_,i)=>L.on(m.q[i*3],m.q[i*3+1],m.q[i*3+2])*255)}else M=Array.from(HAIR,(v,i)=>v*L.at(Math.abs(n0(i,0)),n0(i,1),n0(i,2)));
   addL(locks(PP,NN,M,L.n,31,(q,n,R,k)=>{const g=R()-.5,o=L.out??.4;return{len:L.len*(.6+.6*R())*(L.lenAt?L.lenAt(q):1),dir:[n.x*o+g*.35,-1+Math.max(0,n.y)*.6,n.z*o+(R()-.5)*.35-(L.back||0)],lift:L.lift*(.5+.8*R()),w:L.w*(.7+.5*R()),curl:(L.curl||0)*(.6+.6*R()),turns:L.turns||0,fall:.25,twist:1.1}},L.S||6,G),c)}
- function specs(){const m=new THREE.MeshStandardMaterial({color:'#050506',metalness:.1,roughness:.3}),z=p.e[2]+p.e[3]+.015,W2=.034,H2=.0212,xe=Math.max(.0362,Math.abs(p.e[0]));let hx=.05;for(let i=0;i<D.n;i++){const y=P[i*3+1],d=z-P[i*3+2];if(Math.abs(y-ey)<.02&&d>.05&&d<.085&&n0(i,1)>7&&n0(i,2)>0)hx=Math.max(hx,Math.abs(P[i*3]))}
-  for(const s of[-1,1]){const pt=[];for(let i=0;i<48;i++){const a=i/48*6.2832,e=x=>Math.sign(x)*Math.pow(Math.abs(x),.5);const X=e(Math.cos(a))*W2,Y=e(Math.sin(a))*H2;pt.push(V3(s*xe+X*(1.0+.102*Y/H2-.02),ey-.004+Y,z-Math.abs(s*xe+X)*.16))}on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt,true),72,.00122,8,true),m,V3(0,0,0));on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt.slice(3,22)),30,.00195,8),m,V3(0,0,0));
+ function specs(){const m=new THREE.MeshStandardMaterial({color:'#050506',metalness:.1,roughness:.3}),z=p.e[2]+p.e[3]+.015,W2=.035,H2=.0223,xe=Math.max(.0362,Math.abs(p.e[0]));let hx=.05;for(let i=0;i<D.n;i++){const y=P[i*3+1],d=z-P[i*3+2];if(Math.abs(y-ey)<.02&&d>.05&&d<.085&&n0(i,1)>7&&n0(i,2)>0)hx=Math.max(hx,Math.abs(P[i*3]))}
+  for(const s of[-1,1]){const pt=[];for(let i=0;i<48;i++){const a=i/48*6.2832,e=x=>Math.sign(x)*Math.pow(Math.abs(x),.5);const X=e(Math.cos(a))*W2,Y=e(Math.sin(a))*H2;pt.push(V3(s*xe+X*(1.0+.102*Y/H2-.02),ey-.003+Y,z-Math.abs(s*xe+X)*.16))}on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt,true),72,.00122,8,true),m,V3(0,0,0));on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt.slice(3,22)),30,.00195,8),m,V3(0,0,0));
    const sh=new THREE.Shape(pt.map(v=>new THREE.Vector2(v.x,v.y))),gl=on('head',new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({color:'#dfeaf2',transparent:true,opacity:.07,roughness:.04,metalness:.1,depthWrite:false}),V3(0,0,z-.005),false);gl.receiveShadow=false;gl.renderOrder=4;
    const ex=s*(xe+W2),tm=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(ex,ey+.008,z-Math.abs(ex)*.16),V3(s*(hx+.002),ey+.008,z-.034),V3(s*(hx+.005),ey+.006,z-.075),V3(s*(hx+.004),ey-.004,z-.105)]),20,.0019,6);on('head',tm,m,V3(0,0,0))}
   const n=xe-W2*1.02;on('head',new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(-n-.001,ey+.003,z-.001),V3(0,ey+.0065,z+.003),V3(n+.001,ey+.003,z-.001)]),12,.0019,8),m,V3(0,0,0))}
@@ -511,7 +506,7 @@ function pose(H,mv,dt){
  const T0=H.talk=mix(H.talk,H.talking?1:0,Math.min(1,dt*4||0)),wv=H.wave=Math.max(0,H.wave-dt);
  const down=H.A0-.07,arm=(s,q)=>{const L=s>0?'L':'R',sw=S(q);let ax=.42*sw*m*(1+.3*run)+.02,ay=0,az=-s*(down-.02*S(t*.9)*(1-m)-(H.robe?.05:.01)),fx=-(.09+.35*m+.25*Math.max(0,-sw)*m+.55*run),fy=0,fz=-s*.1,hx=0,hy=0,hz=0;
   if(T0>.01){// explaining with the hands: one leads, the other answers
-   const T=T0*(.2+.8*cl(.62+.75*S(t*.71+(s>0?2.3:0)+S(t*.23)*1.3),0,1)),g=t*1.15+(s>0?0:2.2),e=.5+.5*S(g),o=.5+.5*S(g*1.7+1),beat=S(t*4.1+s)*.07;ax=mix(ax,-.42-.30*e,T);az=mix(az,-s*(down-.10-.20*o),T);fx=mix(fx,-1.15-.42*e+beat,T);fy=mix(fy,s*(-.15+.5*o),T);hx=mix(hx,-.15+.35*S(g*2.1),T);hy=mix(hy,s*.9*e,T);hz=mix(hz,s*-.2*o,T)}
+   const T=(H.name==='anupam'?.63:1)*T0*(.2+.8*cl(.62+.75*S(t*.71+(s>0?2.3:0)+S(t*.23)*1.3),0,1)),g=t*1.15+(s>0?0:2.2),e=.5+.5*S(g),o=.5+.5*S(g*1.7+1),beat=S(t*4.1+s)*.07;ax=mix(ax,-.42-.30*e,T);az=mix(az,-s*(down-.10-.20*o),T);fx=mix(fx,-1.15-.42*e+beat,T);fy=mix(fy,s*(-.15+.5*o),T);hx=mix(hx,-.15+.35*S(g*2.1),T);hy=mix(hy,s*.9*e,T);hz=mix(hz,s*-.2*o,T)}
   rot('clav'+L,0,-s*.03*sw*m,0);rot('arm'+L,ax,ay,az);rot('fore'+L,fx,fy,fz);rot('hand'+L,hx,hy,hz);
   let hp=wv>.15&&s<0?'wave':T0>.4?['explain','open','explain','pinch'][(t*.42+(s>0?1.4:0)|0)%4]:m>.6?'loose':'rest';
   if(G&&G.u>.002&&!(wv>0&&s<0)){const c=G.k==='clap',k=c?.5+.5*S(G.t*15):0,A_=reach(H,c?'clap0':G.k,s),B_=c?reach(H,'clap1',s):null;if(A_){const u=G.u;['arm','fore','hand'].forEach((n,i)=>{AQ.copy(A_[i]);if(B_)AQ.slerp(B_[i],k);if(G.k==='size'&&!i)AQ.premultiply(BQ.setFromAxisAngle(YA,s*(.12+.2*S(G.t*1.9))));if(G.k==='hint'&&i===1)AQ.multiply(BQ.setFromAxisAngle(ZA,.13*S(G.t*7)*Math.min(1,G.t)));b[n+L].quaternion.slerp(AQ,u)});if(u>.35)hp=RH[c?'clap0':G.k][s>0?0:1]}}
@@ -520,7 +515,7 @@ function pose(H,mv,dt){
  const G=H.act;if(G){G.t+=dt;const to=G.t<G.d&&m<.3?1:0;G.u=cl(G.u+(to?1:-1)*dt*1.9,0,1);if(!to&&G.u<=0)H.act=null;G.e=G.u;G.u=G.u*G.u*(3-2*G.u)}
  arm(1,p+Math.PI);arm(-1,p);if(G)G.u=G.e;fingers(H,dt);
  // head, eyes, mouth
- const lk=H.look,T=T0;H.nod=Math.max(0,(H.nod||0)-dt);const nod=(H.nod>0?.15*S((1.1-H.nod)/1.1*12.57)*Math.min(1,H.nod*2.5):0)+T*(H.profile?H.profile[4]*(.032*S(t*2.3)+.022*S(t*3.7+.4)):.05*S(t*2.3))+(G?(G.k==='clap'?.09*S(G.t*6.5)*G.u:G.k==='chin'?.06*G.u:0):0)+bow*.5+H.ln*(1-T)*.045*Math.max(0,S(t*2.6))*cl(S(t*.47)*3-1.4,0,1),sh=G&&G.k==='hint'&&G.t<1.6?.16*S(G.t*7)*G.u:0,tl=(G&&G.k==='chin'?.09*G.u:0)+.06*H.ln*(1-T)*S(t*.29);rot('neck',lk.x*.4+.02*S(t*.8),lk.y*.45-.02*S(p)*m,0);rot('head',lk.x*.6+nod+.02*S(t*.53)-.03*m,lk.y*.55+.05*S(t*.41)*(1-m*.7)+.03*S(p)*m+sh,T*S(t*1.1)*.05+tl);
+ const lk=H.look,T=T0;H.nod=Math.max(0,(H.nod||0)-dt);const nod=(H.nod>0?.15*S((1.1-H.nod)/1.1*12.57)*Math.min(1,H.nod*2.5):0)+T*(H.profile?H.profile[4]*(.032*S(t*2.3)+.022*S(t*3.7+.4)):.05*S(t*2.3))+(G?(G.k==='clap'?.09*S(G.t*6.5)*G.u:G.k==='chin'?.06*G.u:0):0)+bow*.5+H.ln*(1-T)*.045*Math.max(0,S(t*2.6))*cl(S(t*.47)*3-1.4,0,1),sh=G&&G.k==='hint'&&G.t<1.6?.16*S(G.t*7)*G.u:0,tl=(G&&G.k==='chin'?.09*G.u:0)+.06*H.ln*(1-T)*S(t*.29);rot('neck',lk.x*.4+.02*S(t*.8),lk.y*.45-.02*S(p)*m,0);rot('head',lk.x*.6+nod+.02*S(t*.53)-.03*m,lk.y*.55+.05*S(t*.41)*(1-m*.7)+.03*S(p)*m+sh,T*S(t*1.1)*.025+tl);
  face(H,dt,T,m)}
 /* ---------- The living face ----------
    Each shape of the face (smile, open, round, brows …) is a small movement of about thirty face bones; the numbers come from the MakeHuman expressions.
@@ -540,7 +535,7 @@ function face(H,dt,T,m){const S=Math.sin,cl=THREE.MathUtils.clamp,mix=THREE.Math
   E.browUpR=Math.max(0,E.browUpR-bias);
  }
  /* mouth */
- const own=H.lip==null&&T>.02,o=H.lip!=null?H.lip:own?T*Math.max(0,.30+.42*S(t*13)*S(t*5.3+1)+.2*S(t*21)):0,ls=H.lip!=null&&H.ls||(own?[Math.max(0,S(t*3.7))*.5*T,Math.max(0,S(t*4.9+1))*.4*T,0]:[0,0,0]),sp=Math.min(1,o*3+ls[0]+ls[1]);
+ const own=H.lip==null&&T>.02,o=H.lip!=null?H.lip*(H.name==='anupam'?.76:1):own?T*Math.max(0,.30+.42*S(t*13)*S(t*5.3+1)+.2*S(t*21)):0,ls=H.lip!=null&&H.ls||(own?[Math.max(0,S(t*3.7))*.5*T,Math.max(0,S(t*4.9+1))*.4*T,0]:[0,0,0]),sp=Math.min(1,o*3+ls[0]+ls[1]);
  E.smile*=1-.45*Math.min(1,o*1.3+ls[0]);E.press*=1-sp;E.open=Math.max(E.open*(H.lip!=null||own?.35:1),.62*o);E.round+=.85*ls[0];E.wide+=.7*ls[1];E.press+=.55*ls[2];if(sp>.05)E.part+=.35*sp;
  const kf=Math.min(1,dt*(H.fe&&H.fe.k==='joy'?9:6)||1),km=Math.min(1,dt*26||1);for(const u of UN){const q=u==='open'||u==='round'||u==='wide'||u==='press'||u==='part'?km:kf;X[u]=mix(X[u]||0,E[u],q)}
  if(H.expression)H.expression.set(cl((X.browUpL+X.browUpR)*.5,0,1),cl(X.smile,0,1));
@@ -548,11 +543,11 @@ function face(H,dt,T,m){const S=Math.sin,cl=THREE.MathUtils.clamp,mix=THREE.Math
  H.blink-=dt;const BL=.21;if(H.blink<-BL)H.blink=Math.random()<.14?.12:(T>.3?1.1:1.8)+Math.random()*3.4;const bt=H.blink<0?-H.blink/BL:0,bl=bt<=0?0:bt<.34?bt/.34:Math.pow(1-(bt-.34)/.66,1.4);
  /* the eyes: small quick jumps; with a thought they go up and away, then come back */
  if((H.sac=(H.sac||0)-dt)<0){const th=k==='think';H.sac=th?1.1+Math.random()*1.8:.35+Math.random()*1.9;const f=lk.on&&!th?.3:1;H.gz=th&&Math.random()<.72?[-.20-Math.random()*.08,(Math.random()<.5?-1:1)*(.2+.12*Math.random())]:[(Math.random()-.5)*.08*f,(Math.random()-.5)*.26*f];if(Math.abs(H.gz[1]-((H.ez||[0,0])[1]-(lk.ey||0)))>.24&&H.blink>.3&&Math.random()<.5)H.blink=0}
- const g=H.gz||[0,0],q=Math.min(1,dt*24);H.ez=H.ez||[0,0];H.ez[0]=mix(H.ez[0],g[0]+(lk.ex||0),q);H.ez[1]=mix(H.ez[1],g[1]+(lk.ey||0),q);const vg=H.name==='x'?0:.045;H.eyes.forEach((e,i)=>e.rotation.set(H.ez[0]+.015,H.ez[1]+(i?1:-1)*(lk.on?vg*.5:.01),0));
+ const g=H.gz||[0,0],q=Math.min(1,dt*24);H.ez=H.ez||[0,0];H.ez[0]=mix(H.ez[0],g[0]+(lk.ex||0),q);H.ez[1]=mix(H.ez[1],g[1]+(lk.ey||0),q);const vg=H.name==='anupam'?.025:.045;H.eyes.forEach((e,i)=>e.rotation.set(H.ez[0]+.015,H.ez[1]+(i?1:-1)*(lk.on?vg*.5:.01),0));
  /* move the bones */
  FT.fill(0);for(const u of UN){const v=X[u];if(Math.abs(v)<.002)continue;const M=window.PEOPLE.units[u];for(const i in M){const a=M[i];for(let j=0;j<6;j++)FT[i*6+j]+=a[j]*v}}
  for(const i of FB){const o=H.bones[i],r=H.rest[i];o.position.set(r[0]+FT[i*6]*.1,r[1]+FT[i*6+1]*.1,r[2]+FT[i*6+2]*.1);o.rotation.set(FT[i*6+3],FT[i*6+4],FT[i*6+5])}
- const up=cl(H.ez[0]*.55+.055,-.16,.2),shut=bl;H.b.lidL.rotation.x+=up+shut*LIDS;H.b.lidR.rotation.x+=up+shut*LIDS;}
+ const up=cl(H.ez[0]*.55+(H.name==='anupam'?.015:.055),-.16,.2),shut=bl;H.b.lidL.rotation.x+=up+shut*LIDS;H.b.lidR.rotation.x+=up+shut*LIDS;}
 const LIDS=.62;
 /* fewer hairs when the person is far away */
 function hairs(H,d,k=1){if(H.selectHead)H.selectHead(d);if(H.detail)H.detail.value=1-THREE.MathUtils.smoothstep(d,1.5,4.5);if(!H.rib)return;const n=Math.round(clampU(1.12-d*.09)*k*20)/20;if(H.rn===n)return;H.rn=n;for(const o of H.rib){o.visible=n>.05;o.castShadow=n>.5;o.geometry.setDrawRange(0,o.geometry.userData.step*Math.floor(o.userData.n/o.geometry.userData.step*n))}}

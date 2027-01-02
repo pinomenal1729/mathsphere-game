@@ -250,7 +250,7 @@ const see=(p,a,d,up)=>{focus={p:p.clone(),a,d,up}};
 const rest=m=>{$('toast').hidden=true;hideInfo();setPrompt(null);stopStick();me.walk=null;me.mv=0;mode=m};
 /* ---------- Anupam says welcome ---------- */
 let hostT=0;const HELLO=()=>t.host.lines;
-function openHost(){const p=spots.find(p=>p.k==='host');rest('host');host={i:-1,p};see(V(p.x,p.s,p.y),Math.atan2(me.x-p.x,p.s-me.s),2.75,1.445);cam.pos=null;$('host').hidden=false;$('hn').textContent=t.host.n;$('hd').textContent=t.host.d;hostNext();ui();if(people.anupam)people.anupam.wave=2.4}
+function openHost(){const p=spots.find(p=>p.k==='host');rest('host');host={i:-1,p};see(V(p.x,p.s,p.y),Math.atan2(me.x-p.x,p.s-me.s),2.75,1.356);cam.pos=null;$('host').hidden=false;$('hn').textContent=t.host.n;$('hd').textContent=t.host.d;hostNext();ui();if(people.anupam){const h=people.anupam;h.root.rotation.y=focus.a;h.met=1;h.wave=0;h.look.x=h.look.y=0;h.feel("kind",2.2)}}
 function hostNext(){if(!host)return;const L=HELLO();if(host.i>=L.length-1)return;host.i++;const c=L[host.i];caption('hp',c);second('hp',()=>HELLO()[host.i]);$('hg').textContent=t.host.go;talkT=c.length/CPS()+.3;hostT=c.length/CPS()+1.1;if(voiceOn&&!host.quiet){hostT=0;speak(c,'anupam')}hearBtn();if(L[host.i+1])Voice.load(clipName('anupam',L[host.i+1])).catch(()=>{})}
 function shutHost(){if(!host)return;host=null;focus=null;$('host').hidden=true;hush();mode='free';if(resume){const r=Math.min(8,resume);resume=0;travel(r)}cam.yaw=0;ui();coachDraw();if(stage===0&&!coach)$('tip').hidden=false;if(roam)toast(SETW[lang].roamOn,8);Sound.play('click');if(people.anupam)people.anupam.wave=2.4;if(coach&&stage===0&&!roam&&!Save.at(0)&&store.get('tourv')!=='1'&&(!TEST||window.TOURS))openTour(true)}
 $('hg').onclick=shutHost;$('hh').onclick=()=>{if(speaking){host.quiet=true;hush();hostT=2;hearBtn()}else{host.quiet=false;hostT=0;speak(HELLO()[host.i],'anupam')}};
@@ -388,7 +388,7 @@ const blobs=[];function blob(k,o,x,s,y,w){let b=blobs[k];if(!b){if(!blobs.t){con
 function castOff(o){if(o&&!o.userData.co){o.userData.co=1;o.traverse(q=>{q.castShadow=false})}}
 function blobTick(){const g=(x,s,y)=>{const v=ground(x,s);return v===null?y:Math.min(v,y+.2)};castOff(avatar.root);blob(0,intro?null:avatar.root,me.x,me.s,g(me.x,me.s,me.y),1.15);if(pi){castOff(pi.root);blob(1,intro?null:pi.root,pi.x,pi.s,g(pi.x,pi.s,pi.y),1)}if(fox){castOff(fox.root);const f=fox.root.position;blob(2,fox.root,f.x,-f.z,g(f.x,-f.z,f.y),.8)}}
 function crowd(dt){if(LITE)FRU.setFromProjectionMatrix(FM.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse));const LP=lips(dt);{const c=info&&info.k==='who'&&opened===info&&mode==='free'&&me.mv<.05&&!me.walk&&!drag&&!(stick.x||stick.y)&&!keys.u&&!keys.d;still=c?still+dt:0;const on=still>.7;if(on&&(!chat||chat.id!==info.id))chat={p:V(info.x,info.s,info.y),a:Math.atan2(me.x-info.x,info.s-me.s)+.12,d:2.9,up:1.2,id:info.id};else if(!on)chat=null;$('info').classList.toggle('chat',!!chat)}let made=false;for(const p of spots){const d=Math.hypot(p.x-me.x,p.s-me.s);if(p.f&&d<60)p.f(clock);if(p.k!=='who'&&p.k!=='host')continue;let h=people[p.id];if(!h){if(d>70||made||mode==='busy'&&!TEST)continue;h=people[p.id]=Human(p.id);made=true}if(h.root.parent!==zones.find(z=>z.i===p.i&&!z.lv).g){zones.find(z=>z.i===p.i&&!z.lv).g.add(h.root);h.root.position.copy(V(p.x,p.s,p.y));h.root.rotation.y=Math.PI+p.face}
-  h.root.visible=!p.off&&d<(LITE?31:62)&&(!LITE||inSight(p.x,p.y+1,p.s,1.3))&&(mode!=='intro'||!!intro&&intro.flying)&&mode!=='lab'&&!(mode==='quiz'&&p!==quiz.p)&&!(mode==='learn'&&lessonWho&&p.id!==lessonWho);if(d>34||LITE&&d>9&&!h.root.visible)continue;if(d>30)h.met=0;const near=d<7&&mode!=='intro',dx=me.x-p.x,ds=me.s-p.s,to=near?Math.atan2(dx,-ds):Math.PI+p.face,f=turn(h.root.rotation.y,to);
+  h.root.visible=(mode!=='host'||p.k==='host')&&!p.off&&d<(LITE?31:62)&&(!LITE||inSight(p.x,p.y+1,p.s,1.3))&&(mode!=='intro'||!!intro&&intro.flying)&&mode!=='lab'&&!(mode==='quiz'&&p!==quiz.p)&&!(mode==='learn'&&lessonWho&&p.id!==lessonWho);if(d>34||LITE&&d>9&&!h.root.visible)continue;if(d>30)h.met=0;const near=d<7&&mode!=='intro',dx=me.x-p.x,ds=me.s-p.s,to=near?Math.atan2(dx,-ds):Math.PI+p.face,f=turn(h.root.rotation.y,to);
   /* far away: fewer hairs and fewer steps of movement */
   const de=Math.hypot(eye.position.x-p.x,-eye.position.z-p.s);hairs(h,de,HK[Q]);h.dt=(h.dt||0)+dt;if(de>26&&!TEST&&(h.fr=(h.fr||0)+1)%(de>40?5:3))continue;dt=h.dt;h.dt=0;
   /* the eyes find the player first, then the head, then the body with small steps */
@@ -400,6 +400,9 @@ function crowd(dt){if(LITE)FRU.setFromProjectionMatrix(FM.multiplyMatrices(eye.p
   if(h.talking&&!h.act&&h.wave<=0&&(h.gt=(h.gt??2.5)-dt)<0){h.gt=4+Math.random()*4;act(h,TALKS[Math.random()*TALKS.length|0],1.9+Math.random()*1.2)}
   /* what the hands do while nobody speaks */
   if(h.talking&&h.act&&IDLE.includes(h.act.k))h.act.d=0;if(!h.talking&&!h.act&&h.wave<=0&&(h.nx=(h.nx??1.5+Math.random()*4)-dt)<0){h.nx=2+Math.random()*5;const q=mode==='quiz'&&quiz.p===p||mode==='learn'&&lessonWho===p.id;act(h,q||Math.random()<.4?'chin':'belly',q?30:5+Math.random()*5)}
+  if(mode==='host'&&p.k==='host'){
+   h.root.rotation.y=focus.a;h.look.x=-.035;h.look.y=0;h.look.ex=-.012;h.look.ey=0;h.wave=0;h.lean=.12;
+  }
   h.lip=h.talking&&mode!=='quiz'?mix(h.lip||0,LP,Math.min(1,dt*24)):null;if(h.lip!==null){const q=h.ls||(h.ls=[0,0,0]),e=Math.min(1,dt*20);for(let i=0;i<3;i++)q[i]=mix(q[i],LS[i],e)}pose(h,h.tw,dt)}}
 const IDLE=['chin','belly'],TALKS=['point','size','hint','heart','size'],GREET={brahmagupta:'namaste',aryabhata:'namaste',ramanujan:'namaste',host:'namaste',anupam:'namaste',khwarizmi:'heart',euler:'heart'},HK=[1,1,.75,.45];
 /* everyone who is near claps */
@@ -553,7 +556,7 @@ function openIntro(){const lines=()=>{const w=PW();return{pick:w.pick,nick:w.nic
  intro.write($('nick').value);intro.show('title');names2();for(const k of['film','pick','nick','gone'])Voice.load(lang+'-pi-'+k).catch(()=>{})}
 const stand=()=>{me.x=me.g?Intro.PX:-Intro.PX;me.s=Intro.S0;me.y=Intro.Y0+Intro.PH-.02;me.h=Math.PI+(me.g?.22:-.22);me.mv=0};
 function names2(){const n=$('nick').value.trim();$('ok').textContent=n?t.ok:t.skip;$('chg').hidden=!(stage>0||store.get('n'))}
-function enter(){if(!intro)return;const free_=wantRoam;wantRoam=false;const p=eye.position.clone(),a=cam.at?cam.at.clone():null;avatar=intro.close();intro=null;$('start').hidden=true;wakeSync();cam.yaw=0;place(0);pi&&(pi.in=false);resume=free_?0:stage;if(free_){mode='free';setRoam(true)}openHost();if(a&&!calm){const q=spots.find(p=>p.k==='host');cam.pos=p;cam.at=V(q.x,q.s,q.y+1.3)}ui();save()}
+function enter(){if(!intro)return;const free_=wantRoam;wantRoam=false;avatar=intro.close();intro=null;$('start').hidden=true;wakeSync();cam.yaw=0;place(0);pi&&(pi.in=false);resume=free_?0:stage;if(free_){mode='free';setRoam(true)}openHost();ui();save()}
 const depart=()=>{me.name=$('nick').value.trim().slice(0,14);store.set('n',me.name);$('nick').blur();intro.start(!stage)};
 $('rg').onclick=()=>{if(!intro)return;$('go').onclick();wantRoam=true};
 $('go').onclick=()=>{wantRoam=false;Sound.wake();Sound.place();if(!intro)return;if(stage>0)return depart();Sound.play('meet');intro.show('pick');piVoice('pick',PW().pick);if(pi)pi.wave=2;$('g'+me.g).focus({preventScroll:true})};
@@ -748,7 +751,7 @@ for(const l of LV)if(l.tick&&Math.abs(l.e-me.s)<90)l.tick(clock);
  if(view){const fh=Math.max(140,VH-ch-(docked?18:64)),fw=VW,vt=Math.tan(25*RAD),w=view.s1-view.s0,h=view.y1-view.y0,D=Math.max(w/2/(vt*fw/VH),h/2/(vt*fh/VH))*1.03+1.5,c=(view.s0+view.s1)/2,cy=(view.y0+view.y1)/2;at=V(0,c,cy);pos=V(D*.985,c-D*.1,cy+D*.13);off=docked?0:(ch-64)/2}
  else if(ride){const o=ride.o,f=ride.f,d=f.clone().sub(o);d.y*=.4;if(d.lengthSq()<1e-6)d.set(0,0,-1);d.normalize();ride.d=ride.d?ride.d.lerp(d,Math.min(1,dt*.7)):d.clone();const k=V(0,-o.z+(ride.d.z<0?26:-26),5),e=k.sub(o).normalize(),m=ride.d.clone().multiplyScalar(.55).addScaledVector(e,.75).normalize();m.y=clamp(m.y,-.4,.1);const c=Math.cos(cam.yaw),n=Math.sin(cam.yaw);m.set(m.x*c-m.z*n,m.y,m.x*n+m.z*c);pos=o.clone().add(new THREE.Vector3(0,1.8,0)).addScaledVector(new THREE.Vector3(m.x,0,m.z).normalize(),.3);at=pos.clone().addScaledVector(m,10);off=0;cam.pos=null}
  else if(show){const I=show.I,u=clamp(show.t/show.L,0,1),n=W<H,a=mix(1.15,.55,u*u*(3-2*u)),R=(I.r+9)*(n?1.45:1)*(1-.12*u);at=V(0,I.s+1,I.y+.6);pos=V(Math.sin(a)*R,I.s-Math.cos(a)*R,I.y+(n?11:7.5)-1.5*u)}
- else if(focus||chat){const F=focus||chat,ih=chat?$('info').offsetHeight+66:0,wide=WIDE()&&!F.toy&&!docked,fh=Math.max(docked?120:170,chat?H-ih-30:VH-ch-(docked?16:60)),fw=wide?W*(H<=520?.5:1-CARDW()/W):VW,big=F.d>4,portrait=chat&&!focus?people[chat.id]:mode==='learn'&&lessonWho&&!big?people[lessonWho]:null,hh=portrait ? .78:big?F.k||4.2:mode==='host' ? .85 : 1.25,ww=portrait ? .83:big?F.k||4.6:mode==='host' ? .89 : 1.25,vt=Math.tan(25*RAD),D=wide?Math.max(ww/2/(vt*fw/H),hh/2/vt*1.1):Math.max(ww/2/(vt*VW/VH),hh/2/(vt*fh/VH)),height=portrait?portrait.eyeHeight-.17:F.up,dir=new THREE.Vector3(Math.sin(F.a),0,Math.cos(F.a));at=F.p.clone().add(new THREE.Vector3(0,height,0));pos=F.p.clone().addScaledVector(dir,D).add(new THREE.Vector3(0,height+(big?D*.17:.12),0));if(!big)pos.addScaledVector(new THREE.Vector3(dir.z,0,-dir.x),Math.sin(clock*.25)*(portrait ? .055:.3));off=wide?(chat&&H<560?-28:0):chat?-(ih-20)/2:docked?0:(ch-54)/2;cam.ox=wide?(W-fw)/2:0;nearTo=big?Math.max(.1,D-(F.near||3.6)):.08}
+ else if(focus||chat){const F=focus||chat,ih=chat?$('info').offsetHeight+66:0,wide=WIDE()&&!F.toy&&!docked,fh=Math.max(docked?120:170,chat?H-ih-30:VH-ch-(docked?16:60)),fw=wide?W*(H<=520?.5:1-CARDW()/W):VW,big=F.d>4,portrait=chat&&!focus?people[chat.id]:mode==='learn'&&lessonWho&&!big?people[lessonWho]:null,hh=portrait ? .78:big?F.k||4.2:mode==='host' ? .99 : 1.25,ww=portrait ? .83:big?F.k||4.6:mode==='host' ? 1.06 : 1.25,vt=Math.tan(25*RAD),D=wide?Math.max(ww/2/(vt*fw/H),hh/2/vt*1.1):Math.max(ww/2/(vt*VW/VH),hh/2/(vt*fh/VH)),height=portrait?portrait.eyeHeight-.17:F.up,dir=new THREE.Vector3(Math.sin(F.a),0,Math.cos(F.a));at=F.p.clone().add(new THREE.Vector3(0,height,0));pos=F.p.clone().addScaledVector(dir,D).add(new THREE.Vector3(0,height+(big?D*.17:.12),0));if(!big&&mode!=='host')pos.addScaledVector(new THREE.Vector3(dir.z,0,-dir.x),Math.sin(clock*.25)*(portrait ? .055:.3));off=wide?(chat&&H<560?-28:0):chat?-(ih-20)/2:docked?0:(ch-54)/2;cam.ox=wide?(W-fw)/2:0;nearTo=big?Math.max(.1,D-(F.near||3.6)):.08}
  else if(intro){const c=intro.cam();pos=c.pos;at=c.at;off=c.off;if(c.cut)cam.pos=null}
  else{const big=mode==='win',face=false,d=big?4.6:W<H?4.9:4.3,p=big?.1:face?.12:cam.pitch,yw=face?me.h+2.8:cam.yaw,f=[Math.sin(yw),Math.cos(yw)],sx=big?0:.5;at=V(me.x+f[0]*2+f[1]*sx,me.s+f[1]*2-f[0]*sx,me.y+1.5);pos=V(me.x-f[0]*d*Math.cos(p)+f[1]*sx,me.s-f[1]*d*Math.cos(p)-f[0]*sx,me.y+1.55+d*Math.sin(p));if(big){pos=V(1.2,me.s+4.2,me.y+2.5);at=V(0,me.s-6,me.y+.6);off=ch*.42}if(face)off=ch*.42;
   const g=ground(pos.x,-pos.z);if(g!==null&&pos.y<g+.35)pos.y=g+.35}
@@ -758,8 +761,60 @@ for(const l of LV)if(l.tick&&Math.abs(l.e-me.s)<90)l.tick(clock);
  const c=view?V(0,cs,view.y0+2):V(me.x+Math.sin(cam.yaw)*7,me.s+Math.cos(cam.yaw)*7,me.y),ts=LITE?4:38/2048*2;c.x=Math.round(c.x/ts)*ts;c.z=Math.round(c.z/ts)*ts;ringTick();routeTick(dt);sun.target.position.copy(c);sun.position.copy(c).addScaledVector((intro?intro.dawn:0)>0?bv.copy(Nature.SUN).lerp(DD,intro.dawn).normalize():Nature.SUN,60);names()}
 /* the Back button of the Android app: closes what is open. false: nothing was open */
 window.mathBack=()=>{if(mode==='free'&&info){hideInfo();return true}if(mode==='free'||mode==='win'||mode==='intro'&&intro.phase!=='film')return false;if(mode==='puzzle'||mode==='done')$('x').click();else document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return true};
+// Keep the rig live at normal resolution. Capture only the island behind
+// the speaker at low resolution, then diffuse it for a shallow focus effect.
+const renderGreeting=(()=>{
+ let active=null,stamp='',backdrop=null,rig=null;
+ const channel=28;
+ function setup(){
+  const canvas=document.createElement('canvas');
+  backdrop=new THREE.CanvasTexture(canvas);
+  backdrop.encoding=THREE.sRGBEncoding;
+  backdrop.generateMipmaps=false;backdrop.minFilter=THREE.LinearFilter;
+  rig=new THREE.Group();
+  const sky=new THREE.HemisphereLight(0xfff7ef,0xb3c3d9,.61);
+  const key=new THREE.DirectionalLight(0xffedd8,1.03);
+  const rim=new THREE.DirectionalLight(0xc3e4ff,.67);
+  rig.add(sky,key,rim);
+  rig.traverse(o=>o.layers.set(channel));scene.add(rig);
+ }
+ return function(){
+  const h=people.anupam;
+  if(mode!=='host'||!h||!focus){
+   if(active){active.traverse(o=>o.layers.disable(channel));active=null;stamp=''}
+   ren.render(scene,eye);return;
+  }
+  if(!rig)setup();
+  if(active!==h.root){active=h.root;active.traverse(o=>o.layers.enable(channel));stamp=''}
+  const mark=[VW,VH,cam.off|0,cam.sx|0,Math.round(clock*2)].join('/');
+  const saved=scene.background,mask=eye.layers.mask,exposure=ren.toneMappingExposure;
+  try{
+   if(stamp!==mark){
+    active.visible=false;
+    ren.render(scene,eye);
+    active.visible=true;
+    const c=backdrop.image,w=Math.max(64,Math.round(256*VW/Math.max(VW,VH))),ht=Math.max(64,Math.round(256*VH/Math.max(VW,VH)));
+    if(c.width!==w||c.height!==ht){c.width=w;c.height=ht}
+    const ctx=c.getContext('2d');
+    ctx.filter='blur(2.5px)';
+    ctx.drawImage(ren.domElement,-10,-10,w+20,ht+20);
+    ctx.filter='none';ctx.fillStyle='rgba(11,28,42,.28)';ctx.fillRect(0,0,w,ht);
+    backdrop.needsUpdate=true;stamp=mark;
+   }
+   const a=focus.a;
+   rig.children[1].position.set(Math.sin(a-.69),.65,Math.cos(a-.69));
+   rig.children[2].position.set(Math.sin(a+2.4),.48,Math.cos(a+2.4));
+   scene.background=backdrop;eye.layers.set(channel);
+   ren.toneMappingExposure=.94;
+   ren.render(scene,eye);
+  }finally{
+   active.visible=true;eye.layers.mask=mask;scene.background=saved;ren.toneMappingExposure=exposure;
+  }
+ }
+})();
+
 let last=0,stop=TEST;
-function frame(n){if(stop)return;requestAnimationFrame(frame);/* screens with 90 or 120 pictures a second: 60 is enough, and the phone stays cool */if(LITE&&n-last<(half?28:10))return;const raw=(n-last)/1000||.016,dt=Math.min(.05,raw);last=n;size();if(LITE){if(clock>2)pace(raw)}else if(clock>3&&!document.hidden){slow=clamp(slow+(raw>.034?1:-1.2),0,80);fast=raw<.02?fast+1:0;if(slow>=80){slow=0;worse()}else if(fast>720){fast=0;better()}}tick(dt);if(LITE)calmShadow();else ren.shadowMap.needsUpdate=Q<1||fr++%(Q<2?2:Q<3?3:5)===0;ren.render(scene,eye)}
+function frame(n){if(stop)return;requestAnimationFrame(frame);/* screens with 90 or 120 pictures a second: 60 is enough, and the phone stays cool */if(LITE&&n-last<(half?28:10))return;const raw=(n-last)/1000||.016,dt=Math.min(.05,raw);last=n;size();if(LITE){if(clock>2)pace(raw)}else if(clock>3&&!document.hidden){slow=clamp(slow+(raw>.034?1:-1.2),0,80);fast=raw<.02?fast+1:0;if(slow>=80){slow=0;worse()}else if(fast>720){fast=0;better()}}tick(dt);if(LITE)calmShadow();else ren.shadowMap.needsUpdate=Q<1||fr++%(Q<2?2:Q<3?3:5)===0;renderGreeting()}
 /* phones: the shadow picture is drawn again only when the player has walked some metres, or while things move in an experiment */
 let shK='';function calmShadow(){const on=STEP[step][1]&&nt<.97;sun.shadow.radius=on?1:-1;if(!on)return;const c=sun.target.position,k=[c.x,c.y,c.z].map(v=>v.toFixed(1)).join()+'|'+stage+mode+zones.filter(z=>z.near).length;if(k!==shK||mode!=='free'&&mode!=='learn'&&fr++%8===0||fr++%150===0){shK=k;ren.shadowMap.needsUpdate=true}}
 
